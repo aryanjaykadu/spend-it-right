@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.joblib
+*.parquet
+.env
+.venv/
+.claude/
+node_modules/
+*_encode_problem_statement_*.pdf

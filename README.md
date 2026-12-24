@@ -1,0 +1,86 @@
+# Spend It Right
+
+An AI system for the EnCode / Live2.ai challenge. It takes a campaign brief and a budget, and returns a spending plan a brand manager can question, change and approve.
+
+## Set up
+
+You need Python 3.13, about 10 GB of free disk space, 16 GB of memory and [Ollama](https://ollama.com).
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+ollama pull qwen3.5:4b
+$env:ENCODE_DATA = "D:\encode-data"
+```
+
+The last line is for PowerShell and is optional: `ENCODE_DATA` is where the dataset and models go. Without it, a folder called `encode-data` in your home folder is used. Keep it outside OneDrive or Google Drive.
+
+## Reproduce the results
+
+```
+python scripts/reproduce.py dev
+```
+
+This downloads the data, builds the tables, labels company channels (about 35 minutes with the local model), trains every agent, runs every test on the rehearsal weeks, and runs the 105-campaign backtest. Results go to `reports/`.
+
+## Run the app
+
+```
+python -m spendright.server
+```
+
+Then open http://127.0.0.1:8000. Before the Day 12 freeze it uses rehearsal dates, whose outcomes are open, so the Time Machine works. After the freeze it uses the final test dates.
+
+If the language model is not running, the app still works: written rules read the brief, settle disagreements and answer with plain figures.
+
+## Report, video and checks
+
+These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ffmpeg and Windows. Start the app first for the last three.
+
+```
+python scripts/make_report.py dev
+python scripts/make_video.py
+python tests/walkthrough.py pictures
+python tests/browser_edges.py
+```
+
+## How it works
+
+| Part | File | What it does |
+|---|---|---|
+| Trend Scout | `spendright/trends.py` | Forecasts four-week growth for 400 topics from weekly post counts, including the same weeks in earlier years (LightGBM) |
+| Influencer Intel | `spendright/intel.py` | Predicts a post's result against the creator's usual result, with an 80% range (LightGBM plus a ridge model on titles, trained by us) |
+| Campaign Auditor | `spendright/auditor.py` | Estimates the chance of inflated results, missing history or unrelated posts; `spendright/brief.py` checks fit with the brief |
+| Planner | `spendright/planner.py` | Chooses creators and posts with an exact optimiser that treats every limit as a hard rule |
+| Engine | `spendright/engine.py` | Combines the agents, finds disagreements and records how each was settled |
+| Message reader | `spendright/understand.py` | Reads changes to money and limits by exact rules, in English and Hinglish |
+| Time Machine | `spendright/replay.py` | Seals the approved plan, replays 28 days of real results, writes the lessons and compares the next plan |
+| Language model | `spendright/llm.py` | Reads the brief, settles disagreements and explains. It never writes a figure: the app prints those from the plan |
+| App | `spendright/server.py`, `web/` | The page the manager uses |
+
+**Risk.** Each post is valued at 70% of the expected result plus 30% of the low estimate. Of two creators with the same expected result, the steadier one wins. The careful end of the risk dial optimises the worst fifth of simulated outcomes for the whole plan.
+
+**Interface.** Material 3, using Google's own web components, icons, colour engine and Roboto Flex, bundled in `web/` so it works offline. To rebuild the bundle: `cd web/src`, `npm install`, `npm run build`.
+
+## The final test
+
+The last 8 weeks (5 August to 29 September 2019) are in a separate file that the code will not open until Day 12:
+
+1. `python -m spendright.train final`
+2. Commit everything and submit the commit ID.
+3. `python scripts/freeze.py --yes`
+4. `python -m spendright.evaluate final`
+
+5. `python scripts/make_report.py final`
+
+After step 3, change nothing in the code or models.
+
+## Declared tools
+
+- **Data:** YouNiverse by Manoel Horta Ribeiro and Robert West, CC BY 4.0, doi:10.5281/zenodo.4650046. See `docs/data_note.md`.
+- **Models:** LightGBM, scikit-learn ridge regression and truncated SVD, all trained by us; Qwen 3.5 4B (Apache 2.0) through Ollama.
+- **Libraries:** see `requirements.txt`; Material Web, Material Color Utilities and Material Symbols (Apache 2.0), Roboto Flex (OFL), Lit (BSD).
+- **AI coding tool:** Claude Code.
+
+Past posts suggest what may work; they do not prove what will.
