@@ -31,7 +31,8 @@ The demo video shows one brief from input to approved plan.
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("github_link.txt", link); z.writestr("live_prototype.txt", live)
         for n, f in files.items(): z.write(f, n)
-        for f in git("ls-files", "spendright", "web", "scripts", "tests", "docs", "README.md", "requirements.txt").splitlines(): z.write(ROOT / f.strip('"'), f"prototype/{f}")
+        for f in git("ls-files", "spendright", "web", "scripts", "tests", "docs", "README.md", "requirements.txt").splitlines():
+            if f not in ("docs/pitch.md", "docs/video_script.md"): z.write(ROOT / f.strip('"'), f"prototype/{f}")
     print(out, round(out.stat().st_size / 1e6, 1), "MB")
     for i in zipfile.ZipFile(out).infolist():
         if not i.filename.startswith("prototype/"): print("  ", i.filename, i.file_size)
