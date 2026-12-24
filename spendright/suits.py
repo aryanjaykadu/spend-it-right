@@ -1,7 +1,8 @@
 """Does a creator really suit the brief? The language model reads their titles and says yes or no.
 
 Word similarity alone let a safari channel into a baby food plan. This second look applies to the whole candidate list, before any plan
-or baseline is made, and answers are saved so the same creator always gets the same answer for the same topics.
+or baseline is made, and answers are saved so the same creator always gets the same answer for the same topics. The answers behind our
+published results are in docs/title_answers.json, so a rebuild repeats them exactly. `python -m spendright.suits` writes that file.
 """
 import json, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -13,12 +14,15 @@ RULE = """A brand wants to pay YouTube creators to promote a product. For each n
 "yes": the channel is clearly about one of the wanted topics, so its viewers would care about the product.
 "no": it is mainly about something else, only touches the topic by chance, or regularly shows something the brand wants to avoid.
 Judge what the titles are really about, not single words. Answer for every number."""
-FILE, SIZE = WORK / "cache" / "suits.json", 8
+FILE, SAVED, SIZE = WORK / "cache" / "suits.json", ROOT / "docs" / "title_answers.json", 8
 _lock, _known = threading.Lock(), {}
 
 
 def _load():
-    if not _known: _known.update(json.loads(FILE.read_text(encoding="utf8")) if FILE.exists() else {"": True})
+    if not _known:
+        _known[""] = True
+        for f in (FILE, SAVED):                      # the published answers win
+            if f.exists(): _known.update(json.loads(f.read_text(encoding="utf8")))
 
 
 def titles(store, cid, before, n=6):
@@ -53,3 +57,18 @@ def suits(store, ask_for, cids, before, note=lambda s: None, meter=None):
             FILE.parent.mkdir(exist_ok=True); FILE.write_text(json.dumps(_known, ensure_ascii=False), encoding="utf8")
     ans = [_known.get(key(c)) for c in cids]
     return np.array([a is not False for a in ans], bool), sum(a is None for a in ans)
+
+
+def main():
+    """Keeps the answers for the briefs we test on; answers to other people's briefs stay on this computer."""
+    from .campaigns import PRODUCTS
+    from .evaluate import BRIEFS
+    asked = {"|".join((",".join(sorted(t.lower() for t in b.topics)), ",".join(sorted(a.lower() for a in b.avoid)))) for b in [*PRODUCTS.values(), *BRIEFS.values()]}
+    _load()
+    out = {k: v for k, v in sorted(_known.items()) if k and k.split("|", 1)[1].rsplit("|", 1)[0] in asked}
+    SAVED.write_text(json.dumps(out, indent=0, ensure_ascii=False), encoding="utf8", newline="\n")
+    print(len(out), "answers saved")
+
+
+if __name__ == "__main__":
+    main()

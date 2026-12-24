@@ -16,13 +16,20 @@ $env:ENCODE_DATA = "D:\encode-data"
 
 The last line is for PowerShell and is optional: `ENCODE_DATA` is where the dataset and models go. Without it, a folder called `encode-data` in your home folder is used. Keep it outside OneDrive or Google Drive.
 
+On a computer with 16 GB of memory, start Ollama with its prompt cache off. It otherwise keeps old prompts and grows by several gigabytes. Quit Ollama first, then in a second window:
+
+```
+$env:LLAMA_ARG_CACHE_RAM = "0"
+ollama serve
+```
+
 ## Reproduce the results
 
 ```
 python scripts/reproduce.py dev
 ```
 
-This downloads the data, builds the tables, labels company channels (about 35 minutes with the local model), trains every agent, runs every test on the rehearsal weeks, and runs the 105-campaign backtest. Results go to `reports/`.
+This downloads the data, builds the tables, trains every agent, runs every test on the rehearsal weeks, and runs the 105-campaign backtest. Results go to `reports/`. The labels of company channels and the language model's yes or no on each creator's titles are included in `docs/`, so the scores come out the same every time.
 
 ## Run the app
 
@@ -40,6 +47,7 @@ These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ff
 
 ```
 python scripts/make_report.py dev
+python scripts/make_slides.py dev
 python scripts/make_video.py
 python tests/walkthrough.py pictures
 python tests/browser_edges.py

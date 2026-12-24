@@ -22,7 +22,8 @@ for name in dict.fromkeys(("dev", split)):       # the 105 campaigns always use 
   if not (WORK / "models" / f"fusion_{name}.joblib").exists():
     run("-m", "spendright.train", name)
 run("-m", "pytest", "-q", "tests")
-run("-m", "spendright.evaluate", split)
+for part in ("intel", "trends", "auditor", "plan", "llm"):      # one process each, so that memory is freed in between
+    run("-m", "spendright.evaluate", split, part)
 run("-m", "spendright.campaigns", "prepare")
 run("-m", "spendright.campaigns")
 run("-m", "spendright.policy")

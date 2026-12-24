@@ -7,3 +7,4 @@ __pycache__/
 .claude/
 node_modules/
 *_encode_problem_statement_*.pdf
+dist/

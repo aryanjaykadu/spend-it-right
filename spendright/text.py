@@ -55,7 +55,7 @@ class TextIndex:
         n, tagn = Counter(), Counter()
         for a, b in res:
             n.update(a); tagn.update(b)
-        good = [t for t, c in n.most_common() if c >= min_creators and not all(w in GENERIC for w in t.split()) and len(t) > 2 and not t.replace(" ", "").isdigit()]
+        good = [t for t, c in sorted(n.items(), key=lambda x: (-x[1], x[0])) if c >= min_creators and not all(w in GENERIC for w in t.split()) and len(t) > 2 and not t.replace(" ", "").isdigit()]
         self.vocab = {t: i for i, t in enumerate(good[:size])}
         self.names = list(self.vocab)
         self.creators_using = np.array([n[t] for t in self.names])

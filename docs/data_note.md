@@ -31,7 +31,7 @@ Total: 2,645,995 posts. By band: 3,925 creators with 10,000 to 49,999 followers,
 
 **Company channels.** 1,268 of the 8,000 channels belong to companies (MediaTek, Ducati, Parks Canada), which a brand cannot hire. A language model labelled every channel from its name, category and four titles published before 15 April 2019. It got 37 of 39 channels we checked by hand right. These channels still help train the models, but they are left out of every plan and every baseline. The list is frozen with the code.
 
-**Scored brief.** Beginner camera (goal: launch awareness; audience: first-time camera buyers; topics: photography, camera; avoid violent or adult content). We wrote it in the sample format and chose it as the steadiest of 21 products on tuning and rehearsal dates, before opening the final test. Its rehearsal score is therefore a selected result.
+**Scored brief.** Beginner camera (goal: launch awareness; audience: first-time camera buyers; topics: photography, camera; avoid violent or adult content). We wrote it in the sample format and chose it because it was then the steadiest of 21 products on tuning and rehearsal dates, before opening the final test. Its rehearsal score is therefore a selected result.
 
 **Fit rule**, the same for every plan and baseline: (1) not a company channel; (2) at least 50% of a creator's posts in the last 90 days (30 at most) are close in meaning to a brief topic, and no more than 10% contain a term to avoid; (3) if more than 160 creators remain, the 160 closest; (4) a language model reads six of their titles from before the test period and says whether they suit the topics. Its answers are saved, so each creator always gets the same answer.
 
