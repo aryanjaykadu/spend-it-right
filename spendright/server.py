@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from .brief import SAMPLES
 from .campaigns import PRODUCTS
 from .config import *
+from .debate import debate, spoken
 from .engine import Engine
 from .service import Session
 from .store import load, unlocked
@@ -63,7 +64,8 @@ class SayIn(BaseModel):
     session: str
     message: str = Field("", max_length=1000)
     level: int = Field(1, ge=0, le=4)
-    cid: int = 0
+    cid: int | None = 0
+    voice: bool = False
     kind: int = Field(0, ge=0, le=2)
 
 
@@ -150,7 +152,13 @@ def session(sid: str):
 @app.post("/api/say")
 def say(p: SayIn):
     s = find(p)
-    return stream(lambda note: s.say(p.message, note))
+    return stream(lambda note: spoken(s, p.message, note) if p.voice else s.say(p.message, note))
+
+
+@app.post("/api/debate")
+def argue(p: SayIn):
+    s = find(p)
+    return stream(lambda note: debate(s, p.cid))
 
 
 @app.post("/api/approve")

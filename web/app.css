@@ -112,3 +112,6 @@ main{scroll-padding:24px 0 128px}@media(max-width:699px){main{scroll-padding-bot
 /* phones with a notch and a home bar */
 @supports(padding:env(safe-area-inset-bottom)){.sheet,.tune{padding-top:max(16px,env(safe-area-inset-top))}@media(max-width:699px){body{padding-top:env(safe-area-inset-top)}.app{height:calc(100% - env(safe-area-inset-top))}.rail{padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}}}
 button,md-gb-button,md-gb-icon-button,summary{touch-action:manipulation}@media print{#splash{display:none!important}}
+
+.mic{position:relative}.mic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 calc(var(--lv,0)*14px) color-mix(in srgb,var(--p) 30%,transparent);pointer-events:none}.mic[data-state=blocked]{opacity:.5}
+.say{transition:background var(--fx),opacity var(--fx)}.say.now{background:var(--pc);color:var(--opc)}.say.next{opacity:0}.row.say{display:flex;gap:16px;align-items:center}.say .av{flex:none}.av.p{background:var(--p);color:var(--op)}.say.now .av{animation:nod 900ms ease-in-out infinite alternate}@keyframes nod{from{rotate:-7deg}to{rotate:7deg;scale:1.06}}.ruling{display:flex;gap:14px;align-items:center;margin-top:12px;padding:18px 20px;border-radius:calc(24px*var(--r));background:var(--p);color:var(--op);font-size:18px}.ruling small{color:inherit}
