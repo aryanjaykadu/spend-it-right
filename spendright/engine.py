@@ -1,7 +1,7 @@
 """Puts the three agents and the planner together for one brief and one plan date."""
 import numpy as np
 from .auditor import Auditor, alter, centroids, snapshot, unrelated_donor
-from .brief import CLOSEST, expand, fit_scores, fits, recent_posts
+from .brief import CLOSEST, ON_TOPIC, expand, fit_scores, fits, recent_posts
 from .config import *
 from .features import HIST, plan_table
 from .intel import Intel
@@ -103,11 +103,11 @@ class Engine:
         keep = keep[yes]
         return self.people[keep], a[keep], b[keep]
 
-    def topic_split(self, cids, on, d):
-        """Topics that none of these creators is mainly about."""
+    def topic_split(self, cids, on, d, share=.2):
+        """Topics that none of these creators posts about regularly (at least one recent post in five)."""
         q, names = self._posts[d], list(on); D = np.array(list(on.values()), np.float32).T
-        main = {names[int((q["V"][q["who"] == int(np.searchsorted(self.people, c))] @ D).mean(0).argmax())] for c in cids}
-        return [t for t in names if t not in main]
+        part = [(q["V"][q["who"] == int(np.searchsorted(self.people, c))] @ D >= ON_TOPIC).mean(0) for c in cids]
+        return [t for i, t in enumerate(names) if max(p[i] for p in part) < share]
 
     def proof(self, on, cid, d, n=3):
         """The creator's recent titles that match the brief best, so the manager can judge the fit."""

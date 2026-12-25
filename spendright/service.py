@@ -116,6 +116,8 @@ class Session(Answers):
         done = [x for x in done if not re.match(r"(?:added|removed) topic", x)]
         self.notes = ([f"Limits taken from your brief: {'; '.join(done)}."] if done else []) + [x for x in cannot if "already" not in x]
         self.read_limits = self.limits
+        lost = [t for t in named_topics(text) if t not in SEEDS and not any(w in T.vocab for w in (t, *t.split())) and t not in VAGUE and not all(llm.PEOPLE.fullmatch(w) for w in t.split())]
+        if lost: self.notes.append("Our data has too few videos about " + " or ".join(f"“{t}”" for t in lost) + ", so the plan does not cover it.")
         if self.aside: self.notes.append(f"₹{inr(self.aside)} of the budget is kept aside, as your brief asks.")
         if idle: self.notes.append("I did not use " + " and ".join(f"₹{inr(v)}" for v in dict.fromkeys(idle)) + " from your brief. If it is a limit, tell me what it limits, such as “at most ₹" + inr(idle[0]) + " per creator”.")
         if guess: self.notes.insert(0, f"Your brief names no topic, so I looked for creators who post about “{guess}”. Add a topic, such as skincare or gaming, if that is not right.")
@@ -191,7 +193,7 @@ class Session(Answers):
         notes = [n for n in self.notes if not (n.startswith("Limits taken") and replace(self.limits, budget=0) != replace(self.read_limits, budget=0))]          # once they change, the boxes at the top say what applies
         if total["left"] > .1 * self.limits.budget: notes.append(f"₹{inr(total['left'])} stays unspent. Within these limits, no other post was worth buying.")
         for t in self.eng.topic_split([x["cid"] for x in lines], self.cache[1][0], self.d) if len(self.brief.topics) > 1 else []:
-            notes.append(f"None of the chosen creators is mainly about “{t}”: others offered more views for the money. Remove the other topics if this one matters most.")
+            notes.append(f"None of the chosen creators posts much about “{t}”: others offered more views for the money. If this topic matters most, remove the others.")
         full = self._total(plan, cands)
         per_k = lambda c: self._value(c, 1) / c["price"] * 1000
         plan_rate = full / cost * 1000
