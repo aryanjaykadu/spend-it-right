@@ -102,7 +102,7 @@ const say = async (t, o = {}) => opt.speak === 'on' && canSpeak && !ear && !docu
 const CAST = {trend: [1.25, 1.06], intel: [1.02, 1.02], auditor: [.72, .92], planner: [.9, 1]};
 const debate = async (turns, show = () => {}) => { if (!turns?.length || ear) return false; const tellTurn = (i, x) => { try { show(i, x); } catch (e) { console.error(e); } };
   const ok = await perform(async id => { const V = voices(), own = V.length > 3, who = Object.keys(CAST), mine = turns.map(x => x.key || {Trend: 'trend', Influencer: 'intel', Campaign: 'auditor'}[x.agent.split(' ')[0]] || 'planner');
-    for (let i = 0; i < turns.length; i++) { if (id !== talk) return false; tellTurn(i, turns[i]); const [p, r] = CAST[mine[i]], q = who.indexOf(mine[i]); if (!await read(turns[i].text, {voice: V[(q + 1) % 4 % V.length], pitch: own ? 1 + (p - 1) / 3 : p, rate: r * 1.2}, id)) return false; if (!await new Promise(f => { cut = () => f(false); setTimeout(f, 220, true); })) return false; } return true; }); tellTurn(-1); return ok; };
+    for (let i = 0; i < turns.length; i++) { if (id !== talk) return false; tellTurn(i, turns[i]); const [p, r] = CAST[mine[i]], q = who.indexOf(mine[i]); if (!await read(turns[i].text, {voice: V[(q + 1) % 4 % V.length], pitch: own ? 1 + (p - 1) / 3 : p, rate: r * 1.32}, id)) return false; if (!await new Promise(f => { cut = () => f(false); setTimeout(f, 220, true); })) return false; } return true; }); tellTurn(-1); return ok; };
 
 // ---- hands: the microphone button, the space bar, and anything that should stop the talking
 const button = el => { let t0 = 0, was = false, hand = false; el.dataset.voice = ''; el.addEventListener('contextmenu', e => e.preventDefault());
