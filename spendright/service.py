@@ -9,7 +9,7 @@ from .config import *
 from .engine import CERTAIN, DOUBT, Engine
 from .planner import CAUTION, best_plan, blend, chance_to_beat, check, most_followed, simulate, solve, twins
 from .replay import bought, compare_plans, lessons, replay, seal
-from .understand import DROP, bad_sum, brief_by_rules, brief_limits, amounts, follower_limit, named_topics, not_applied, understand
+from .understand import DROP, bad_sum, brief_by_rules, brief_limits, brief_budget, set_aside, follower_limit, named_topics, not_applied, understand
 
 LEVELS = [0.0, CAUTION, .5, .75, .95]          # the risk dial, from boldest to most careful; the second level is the tuned default
 NAMES = ["Boldest", "Balanced", "Careful", "More careful", "Most careful"]
@@ -42,6 +42,9 @@ def plain(reason):
     return re.sub(r",? (?:and )?which overrides the usual policy[^.]*|The evidence from (?=Campaign Auditor)", "", " ".join(keep)).strip() or reason
 
 
+MAKERS = {"samsung", "apple", "iphone", "xiaomi", "redmi", "oneplus", "huawei", "sony", "nike", "adidas", "canon", "nikon", "sephora", "maybelline", "mac", "nyx", "amazon", "walmart", "netflix", "disney", "fortnite", "minecraft", "roblox", "pubg", "tesla", "bmw", "honda", "toyota"}          # other companies' names are no topic for a brand's video
+
+
 VAGUE = {"budget", "money", "price", "prices", "views", "business", "businesses", "product", "products", "brand", "brands", "online", "shop", "shopping", "store", "company", "startup", "marketing", "promotion", "viral", "whatsapp", "something", "thing", "things", "stuff", "sale", "sales", "launch", "campaign", "kuch", "kuchh", "bhi", "bhai", "chalega", "log", "dekhein", "dekhe", "sab", "acha", "accha", "karna", "chahiye", "hamara", "mera", "anything", "whatever", "everyone"}
 
 
@@ -69,7 +72,7 @@ class Session(Answers):
         self.history = []
         self.meter, self.version, self.approved, self.result, self.replayed, self.before = llm.Meter(), 0, None, None, None, None
 
-    read_by, notes = "as given", []
+    read_by, notes, aside, read_limits, earlier = "as given", [], 0, None, None
 
     # ---- build a plan ----------------------------------------------------------------------------
     def read(self, text):
@@ -101,16 +104,19 @@ class Session(Answers):
             raise ValueError("I could not find a topic in that brief. Name at least one, such as skincare, gaming or cooking.")
         fresh = [t for t in b["topics"] if t not in SEEDS]
         self.brief = Brief(b["brand"], b["goal"], b["audience"], b["topics"], b["avoid"], self._words(fresh))
-        budget = llm.rupees(rest)                                # a sum meant for one creator is not the budget
+        budget, idle = brief_budget(rest)                        # a sum meant for one creator, or the price of the product, is not the budget
+        self.aside = set_aside(text)
         if (asked["max_rupees_per_creator"] or 0) >= (budget or self.limits.budget):      # a cap as large as the whole budget is really the budget
             budget, asked["max_rupees_per_creator"] = budget or asked["max_rupees_per_creator"], None
         if self.brief.brand.lower().strip() in VAGUE | {"", "a campaign"}: self.brief = replace(self.brief, brand=self.brief.topics[0].capitalize())
         if budget and budget < 5_000: raise ValueError(f"A budget of ₹{inr(budget)} cannot buy a post. The cheapest one costs ₹5,000.")
-        if budget: self.limits = replace(self.limits, budget=budget)
+        if budget or self.aside: self.limits = replace(self.limits, budget=max((budget or self.limits.budget) - self.aside, 5_000))
+        self.brief = replace(self.brief, brand=re.sub(r"(?i)[\s,]+(?:(?:priced?|costing|costs|sold|selling|available|starting)\s+)*(?:at|for|from|of)?\s*(?:rs\.?|₹|inr)\s*[\d,.]*.*$|^(?:a|an|our|the|new)\s+", "", self.brief.brand).strip() or self.brief.brand)
         done, cannot = self._change(dict(asked, kind="change"))
         done = [x for x in done if not re.match(r"(?:added|removed) topic", x)]
         self.notes = ([f"Limits taken from your brief: {'; '.join(done)}."] if done else []) + [x for x in cannot if "already" not in x]
-        idle = [v for v, _, _ in amounts(text) if v not in (self.limits.budget, self.limits.max_rupees)]
+        self.read_limits = self.limits
+        if self.aside: self.notes.append(f"₹{inr(self.aside)} of the budget is kept aside, as your brief asks.")
         if idle: self.notes.append("I did not use " + " and ".join(f"₹{inr(v)}" for v in dict.fromkeys(idle)) + " from your brief. If it is a limit, tell me what it limits, such as “at most ₹" + inr(idle[0]) + " per creator”.")
         if guess: self.notes.insert(0, f"Your brief names no topic, so I looked for creators who post about “{guess}”. Add a topic, such as skincare or gaming, if that is not right.")
 
@@ -178,11 +184,11 @@ class Session(Answers):
             c = cands[i]; live = sum(c["publish"][:k])
             one = simulate([(i, k)], cands)
             lines.append(dict(cid=c["cid"], channel=c["channel"], name=c["name"], url=f"https://www.youtube.com/channel/{c['channel']}", category=c["category"], followers=c["followers"], band=BANDS[band(c["followers"])], posts=k, price=c["price"],
-                              cost=c["price"] * k, expected=c["per_post"] * live, low=min(one["low"], c["per_post"] * live), high=max(one["high"], c["per_post"] * live), usual=c["usual"], ratio=c["ratio"], doubt=c["doubt"], trend=c["trend"], fit=c["fit"], topics=c["topics"], angle=c["angle"],
+                              cost=c["price"] * k, expected=c["per_post"] * live, low=min(one["low"], c["per_post"] * live), high=max(one["high"], c["per_post"] * live), usual=c["usual"], ratio=c["ratio"], doubt=c["doubt"], trend=c["trend"], fit=c["fit"], topics=c["topics"], angle=c["angle"] if c["angle"] and c["angle"]["topic"] not in MAKERS else None,
                               recent=self._recent(c["cid"]), proof=self.eng.proof(self.cache[1][0], c["cid"], self.d), reasons=self._why(c)))
         cost = sum(x["cost"] for x in lines); sim = simulate(plan, cands)
         total = dict(cost=cost, left=self.limits.budget - cost, posts=sum(x["posts"] for x in lines), creators=len(lines), expected=sim["expected"], low=min(sim["low"], sim["expected"]), high=sim["high"])
-        notes = list(self.notes)
+        notes = [n for n in self.notes if not (n.startswith("Limits taken") and replace(self.limits, budget=0) != replace(self.read_limits, budget=0))]          # once they change, the boxes at the top say what applies
         if total["left"] > .1 * self.limits.budget: notes.append(f"₹{inr(total['left'])} stays unspent. Within these limits, no other post was worth buying.")
         for t in self.eng.topic_split([x["cid"] for x in lines], self.cache[1][0], self.d) if len(self.brief.topics) > 1 else []:
             notes.append(f"None of the chosen creators is mainly about “{t}”: others offered more views for the money. Remove the other topics if this one matters most.")
@@ -223,7 +229,7 @@ class Session(Answers):
         tw = twins(plan, cands, self.caution)
         pair = lambda c, k: dict(cid=c["cid"], name=c["name"], price=c["price"], expected=c["per_post"] * c["publish"][0], low=min(c["low"], c["per_post"]), high=c["high"], chosen=k)
         beat = chance_to_beat(plan, rival, cands)
-        if beat < .5: notes.insert(0, f"Warning: this plan would probably earn fewer views than simply paying the most-followed creators; it wins in only {pct(beat)} of simulations. " + (f"That simple plan backs only {many(len(rival), 'creator')}, which breaks your limit of at least {self.limits.min_creators}. " if len(rival) < self.limits.min_creators else "") + "A larger budget or fewer required creators may help.")
+        if beat < .5: notes.insert(0, f"Warning: this plan would probably earn fewer views than simply paying the most-followed creators; it wins in only {pct(beat)} of simulations. " + (f"That simple plan backs only {many(len(rival), 'creator')}, which breaks your limit of at least {self.limits.min_creators}. " if len(rival) < self.limits.min_creators else "") + (f"It also relies on {many(k, 'creator')} whose numbers the auditor doubts. " if (k := sum(cands[i]["doubt"] >= DOUBT for i, _ in rival)) else "") + "A larger budget or a wider choice of topics may help.")
         base.update(thin=f"Our data is thin here: only {len(cands)} creators truly fit this brief, so there was little to choose from." if len(cands) < 15 else None, matched=getattr(self.eng, "matched", None), beats_obvious=beat, twins=[pair(cands[tw[0]], True), pair(cands[tw[1]], False)] if tw else None)
         change.append(dict(gap=9, text="Confirmation of posting dates: any bought post that does not go out within 28 days counts as zero here."))
         return dict(base, ok=True, lines=lines, total=total, notes=notes, rejected=out_, would_change=[c["text"] for c in sorted(change, key=lambda c: c["gap"])[:5]])
@@ -428,15 +434,17 @@ class Session(Answers):
     def _cap_followers(self, most, rest, note):
         """"Only creators under 5 lakh followers", on its own or with other changes."""
         before, old, big = self._state(), self.result, 0
+        self.guessed = False
         m = self.listen(rest) if re.search(r"\d|budget|topic|remove|add|avoid|risk|post", rest, re.I) else None
-        done, cannot = self._change(m) if m and m["kind"] == "change" else ([], [])
+        done, cannot = self._change(m) if m and m["kind"] == "change" and not self.guessed else ([], [])
         self.ceiling = most
         new = self._try_build(before, note)
         if not new["ok"]:
             self._put_back(); return dict(reply=f"I tried: no creator above {inr(most)} followers. {new['status']} I kept the previous plan.", plan=None, checked="")
         self.history.append(before); new["can_undo"] = True
+        lost = " I did not apply this part: “" + rest.strip(" ,.") + "”." if self.guessed or not done and len(re.findall(r"\w{4,}", re.sub(r"\b(?:only|creators?|influencers?|with|people|please|want|chahiye|sirf|chhote|small|use|from)\b", "", rest))) > 1 else ""
         big = sum(c["followers"] > most for c in self.cache[2])
-        return dict(reply=self._diff(old, new, done + [f"no creator above {inr(most)} followers, which rules out {many(big, 'candidate')}"]) + (" " + " ".join(cannot) if cannot else "") + self._gone(), plan=new, checked="all figures come from the planner")
+        return dict(reply=self._diff(old, new, done + [f"no creator above {inr(most)} followers, which rules out {many(big, 'candidate')}"]) + (" " + " ".join(cannot) if cannot else "") + lost + self._gone(), plan=new, checked="all figures come from the planner")
 
     def _ask_first(self, m):
         """The language model guessed what was meant. Say the guess and wait for a yes."""
@@ -479,7 +487,9 @@ class Session(Answers):
         """Builds with the new settings. If anything goes wrong, the session is exactly as it was."""
         self._safe = (before, {k: (dict(v) if isinstance(v := getattr(self, k, None), dict) and k == "verdicts" else v) for k in self.KEPT})
         try:
-            return self.build(note)
+            old = self.result; new = self.build(note)
+            if new["ok"]: self.earlier = old
+            return new
         except Exception:
             self._put_back()
             raise

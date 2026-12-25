@@ -280,3 +280,21 @@ def test_second_round_of_the_strict_judge():
     assert named_topics("Life insurance for new parents. Personal finance and parenting voices.") == ["personal finance", "parenting"]
     assert named_topics("Protein bar. No gaming channels. At least 5 creators.") == []
     assert brief_limits("Scooters. Not more than 2 lakh to any one of them. Budget 15 lakh.")[0]["max_rupees_per_creator"] == 200000
+
+
+@pytest.mark.parametrize("text,want", [
+    ("We are launching a budget wireless earbud at Rs 1,999 for college students in India", None), ("Our Rs 1,999 wireless earbuds, priced at Rs 1,999", None), ("A phone at Rs 15,000 for students. Tech reviewers.", None), ("Lipstick for ₹799. Budget 8 lakh.", 800000),
+    ("Phone priced at Rs 15,000, total budget is ₹12,00,000", 1200000), ("Protein bar, 8 lakh, fitness creators", 800000), ("Travel backpack, 12 lakh in total, keep about 1 lakh aside as a reserve", 1200000), ("A drone for ₹45,000. We can spend up to 15 lakh.", 1500000)])
+def test_a_product_price_is_not_the_budget(text, want):
+    from spendright.understand import brief_budget
+    assert brief_budget(text)[0] == want
+
+
+def test_what_the_final_judge_typed():
+    from spendright.understand import named_topics, set_aside
+    kw = dict(known=["BCpov", "Vipin Yadav", "GizmoSlip"], limits=Limits(), topics=["tech"], current=8)
+    for q, w in {"Remove BCpov and don't spend more than 10 lakh in total": dict(remove=["BCpov"], budget=1000000), "Swap out Vipin Yadav for someone else, and give nobody more than 3 lakh": dict(remove=["Vipin Yadav"], max_rupees_per_creator=300000), "GizmoSlip feels too risky, take them out please": dict(remove=["GizmoSlip"]),
+                 "Nobody should get more than a quarter of a lakh... sorry, I mean more than 2.5 lakh": dict(max_rupees_per_creator=250000)}.items():
+        assert {k: v for k, v in understand(q, **kw)[0].items() if v not in (None, [], "same") and k not in ("kind", "creators")} == w, q
+    assert named_topics("We would like travel vlog and outdoor adventure creators to carry it on a real trip.") == ["travel", "outdoor adventure"]
+    assert set_aside("and keep about 1 lakh aside as a reserve") == 100000

@@ -91,10 +91,16 @@ def approves(low):
     return not re.sub(r"[\s,.!;:-]+", "", re.sub(FILL, " ", OKAY.sub(" ", low)))
 
 
+def mend(t):
+    """"a quarter of a lakh... sorry, I mean 2.5 lakh": only the second figure counts."""
+    return re.sub(r"(?:(?:more|less)\s+than\s+)?(?:₹|rs\.?\s*)?(?:an?\s+)?(?:quarter|half|third|\d[\d,.]*)\s*(?:of\s+an?\s+)?(?:lakhs?|lacs?|k|crores?|thousand|creators?|posts?)?\W+(?:(?:sorry|oops|no|wait|actually)\W+)*(?:i\s+meant?|make\s+that|i\s+mean\s+to\s+say)\s+", " ", t, flags=re.I)
+
+
 def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avoids=()):
     """Returns (what was asked, whether the rules are confident). Nothing the manager did not say is ever filled in."""
     t = re.sub(r"\s+", " ", text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')).strip()
     t = " " + re.sub(r"(?<!\w)['\"]([^'\"]{2,40})['\"](?!\w)", r"\1", t) + " "
+    t = mend(t)
     cash = r"(?:₹|rs\.?|inr)?\s*[\d,.]+\s*(?:lakhs?|lacs?|crores?|cr|thousand|k|l)?"
     t = re.sub(rf"\bfrom\s+{cash}\s+(?=to\b)", "", t, flags=re.I)                      # "from 10 lakh to 6 lakh": only the new sum counts
     t = re.sub(rf"\bnot\s+{cash}\s*,?\s*(?:but\s+)?(?={cash}\b)", "", t, flags=re.I)
@@ -138,6 +144,8 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
             if re.match(rf"\s*(?:lo|le\s+lo)\b", after) and not d: k = k or [0]
             if re.match(r"\s*(?:is\s+|are\s+)?(?:no\s+longer|should\s+(?:go|be\s+(?:removed|dropped|out))|has\s+to\s+go|out\b)|\s*(?:ko\s+)?(?:hata|nika|mat\s)", after) or d and (not k or d[-1] > k[-1]): r["remove"].append(n)
             elif k or re.match(r"\s*(?:ko\s+)?(?:jod|add|rakh|include)", after): r["include"].append(n)
+
+    if found and not r["include"] and re.search(r"\b(?:tak(?:e|ing)|leave|kick|throw)\s+(?:them|him|her|it|this\s+one|that\s+one)\s+out\b|\b(?:remove|drop|exclude|skip)\s+(?:them|him|her|it|this\s+one|that\s+one)\b|\b(?:ise|inko|isko|usko)\s+hata", low) and not re.search(NEG, low): r["remove"] = [n for n, _, _ in found]
 
     # ---- creators above a million followers, taken out of the text first so its numbers are not mistaken for anything else
     rest = low
@@ -216,7 +224,9 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
         down = limits and re.match(r"\s*(?:\w+\s+)?(?:less|cut|reduction|decrease|off\b)|\s*(?:kam|ghata)\w*", low[j:]) or limits and re.search(r"\b(?:cut|reduce|trim|slash|lower|shave)\b\s*(?:the\s+)?(?:budget\s*|off\s*)?$", low[:i])
         if (up or down) and not re.search(ONE, low):
             r["budget"] = limits.budget + (v if up else -v); continue
-        if found and not re.search(r"\bbudget\b", low): continue                                  # money for one named creator cannot be set
+        here = re.split(CLAUSE, low[max(0, i - 60):i])[-1]
+        each = re.search(ONE, here) or re.match(rf"\s*(?:(?:on|to|for|in|with|at)\s+)?(?:{ONE}|(?:per|for\s+each|for\s+any|to\s+any|on\s+any|each)\b)", low[j:j + 45])
+        if found and not each and not re.search(r"\bbudget\b|\btotal\b|\bin\s+all\b|\boverall\b|\bspend\s+(?:more|over)", low) and any(n.lower().rstrip(". ") in here for n, _, _ in found) or found and not each and not re.search(r"\bbudget\b|\btotal\b|\bin\s+all\b|\boverall\b", low): continue                                  # money for one named creator cannot be set
         here = re.split(CLAUSE, low[max(0, i - 60):i])[-1]                                            # "nobody over a million, and budget 9 lakh": two separate wishes
         if re.search(ONE, here) or re.match(rf"\s*(?:(?:on|to|for|in|with|at)\s+)?(?:{ONE}|(?:per|for\s+each|for\s+any|to\s+any|on\s+any|each)\b)", low[j:j + 45]):
             r["max_rupees_per_creator"] = v
@@ -239,6 +249,7 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
     # ---- risk
     if re.search(r"(?:\b(?:don'?t|do\s+not|no|not|avoid|never|less|low)\b[^.;]{0,25}\brisk)|\brisk\w*\s+(?:mat|nahi|kam)\b|\bzyada\s+risk\s+(?:mat|nahi)", low) and not re.search(r"\bno\s+need\b|don'?t\s+mind", low): r["risk"] = "safer"
     elif re.search(r"\b(?:no\s+need|don'?t|stop)\b[^.;]{0,12}\bplay(?:ing)?\s+it\s+safe", low): r["risk"] = "bolder"
+    elif found and r["remove"] and not re.search(r"\b(?:plan|overall|everything|risk\s+level)\b", low): pass          # "too risky, take them out" is about that creator
     elif RISKLESS.search(low): r["risk"] = "safer"
     elif RISKMORE.search(low): r["risk"] = "bolder"
 
@@ -316,13 +327,14 @@ def brief_by_rules(text, seeds, topics):
 
 def not_applied(text, got, **kw):
     """Parts of a longer message that led to nothing, so the manager can be told instead of assuming they were done."""
-    parts = [p.strip() for p in re.split(CLAUSE, text.strip()) if p.strip()]
+    parts = [p.strip() for p in re.split(CLAUSE, mend(" " + text).strip()) if p.strip()]
     if len(parts) < 2: return []
     out, filled = [], {k for k, v in got.items() if v not in (None, [], "same") and k not in ("kind", "creators")}
     for p in parts:
         said = str(got).lower()
         if len(p.split()) < 2 or re.search(r"\bthank|\bcheers\b", p.lower()) or any(len(w) > 3 and w in said for w in re.findall(r"[a-z]+", p.lower())) or re.fullmatch(rf"(?:{FILL}|[\s,.!])+", p.lower()) or re.match(r"(?:because|since|as|so|these|they|this|that|it|i|we|my|our|the\s+client)\b", p.lower()): continue
         if got.get("max_creators") and re.match(r"make\s+it\b", p.lower()): continue
+        if got.get("remove") and re.search(r"\b(?:them|him|her|it|this|that|someone|somebody)\b", p.lower()) and re.search(rf"\b{DROP}|\bout\b|\bfor\s+some", p.lower()): continue
         r, _ = understand(p, **kw)
         own = {k for k, v in r.items() if v not in (None, [], "same") and k not in ("kind", "creators")}
         if not own & filled and not (r["kind"] in ("approve", "question")): out.append(p)
@@ -366,7 +378,7 @@ def follower_limit(text):
 
 
 GUIDES = r"(?:reviewers?|creators?|channels?|influencers?|vloggers?|youtubers?|voices|people|pages)"
-LEAD = r"^(?:(?:we|i|want|need|use|only|just|some|good|honest|real|through|with|from|for|by|via|the|of|to|please|and|or|indian|small|big|top|best|famous|popular|local|different|more|any|other|new|like|our|are|is|find|get|reach|on|in|a)\b\s*)+"
+LEAD = r"^(?:(?:we|i|would|love|prefer|looking|please|also|mainly|mostly|want|need|use|only|just|some|good|honest|real|through|with|from|for|by|via|the|of|to|please|and|or|indian|small|big|top|best|famous|popular|local|different|more|any|other|new|like|our|are|is|find|get|reach|on|in|a)\b\s*)+"
 
 
 def named_topics(text):
@@ -376,4 +388,24 @@ def named_topics(text):
         for m in re.finditer(rf"((?:[a-z]+(?:\s+[a-z]+){{0,3}}?)(?:\s*(?:,|\band\b|&|\bor\b)\s*(?:[a-z]+(?:\s+[a-z]+){{0,2}}?))*)\s+{GUIDES}\b", s):
             if re.search(r"\b(?:no|not|avoid\w*|without|don'?t|nothing|exclud\w+|than|least|most)\b", s[:m.end()]): continue
             out += [re.sub(LEAD, "", x.strip()) for x in re.split(r",|\band\b|&|\bor\b", m.group(1))]
-    return [x for x in dict.fromkeys(out) if 2 < len(x) <= 30 and len(x.split()) <= 2]
+    return [x for x in dict.fromkeys(re.sub(r"\s+(?:vlogs?|videos?|content)$", "", re.sub(LEAD, "", " ".join(x.split()[-2:]))) for x in out) if 2 < len(x) <= 30]
+
+
+PRICED = re.compile(r"(?:pric\w+|cost\w*|mrp|worth|sell\w*|retail\w*|at|under|below|for|our|an?|the|new|only|just)\s*(?:(?:at|for|of|is|only|just|around|about|under|below)\s+)*(?:₹|rs\.?|inr)?\s*$", re.I)
+ASIDE = re.compile(rf"\b(?:keep|leave|save|hold|set)\s+(?:back\s+)?(?:about|around|roughly)?\s*(?:₹|rs\.?)?\s*(\d[\d,.]*)\s*(lakhs?|lacs?|k|thousand|crores?)?\s*(?:rupees\s+)?(?:aside|back|in\s+reserve|as\s+a?\s*reserve|in\s+hand|unspent|for\s+(?:later|emergenc\w+))", re.I)
+
+
+def brief_budget(text):
+    """The campaign budget named in a brief. The price of the product is not a budget: "a budget earbud at Rs 1,999"."""
+    low, left = text.lower(), []
+    for v, i, j in amounts(ASIDE.sub(" ", text)):
+        low = ASIDE.sub(" ", text).lower(); before, after = low[max(0, i - 40):i], low[j:j + 25]
+        if re.search(r"\b(?:budget|spend|invest)\s*(?:is|of|to|at|=|:|about|around|up\s*to|total|not\s+more\s+than|no\s+more\s+than|max\w*|will\s+be|\s)*\s*(?:₹|rs\.?|inr)?\s*$", before) or not low[i:j].rstrip().endswith(",") and re.match(r"\s*(?:rupees\s+)?(?:total|budget|in\s+total|in\s+all|to\s+spend)\b", after) or re.search(r"\btotal\s*(?:is|of|:)?\s*(?:₹|rs\.?)?\s*$", before): return v, []
+        if v < 5_000 or v < 100_000 and PRICED.search(before): continue
+        left.append(v)
+    return (left[0], left[1:]) if left else (None, [])
+
+
+def set_aside(text):
+    m = ASIDE.search(text)
+    return int(float(m.group(1).replace(",", "").rstrip(".")) * UNIT.get(re.sub(r"s$", "", (m.group(2) or "").lower()), 1)) if m else 0

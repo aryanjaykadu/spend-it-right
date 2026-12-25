@@ -76,6 +76,21 @@ class Answers:
         say = lambda reply, figs=(), src=FROM_PLAN: dict(reply=reply, figures=list(figs), plan=None, checked=src)
         if not R or not R["ok"]: return None
         t, L = R["total"], R["lines"]
+        n = {"two": 2, "three": 3, "four": 4, "five": 5, "ten": 10}
+        if (m := re.search(r"\b(?:top|best|biggest)\s+(\d+|two|three|four|five|ten)\b", low)) and not re.search(r"\b(?:compar\w+|remove|drop|swap|replace|keep|add|only|limit|budget)\b", low):
+            k = min(n.get(m.group(1)) or int(m.group(1)), len(L)); by = (lambda x: x["followers"]) if "follow" in low else (lambda x: x["expected"])
+            return say(f"The top {k} in this plan by {'followers' if 'follow' in low else 'expected views'}:", [f"{x['name']}: about {about(x['expected'])} views expected, {inr(x['followers'])} followers, ₹{inr(x['cost'])}" for x in sorted(L, key=by, reverse=True)[:k]])
+        message = self._full_names(message); low = " ".join(message.lower().split())
+        if re.search(r"^(?:can|could|may|am)\s+i\s+(?:still\s+|able\s+to\s+)?(?:change|edit|adjust|modify)\b", low) and not re.search(r"\d", low):
+            return say("Yes. Say it in your own words, such as “budget 8 lakh”, “at most 2 posts each” or “leave out " + L[0]["name"] + "”. The plan is rebuilt at once, and Undo takes it back.", [], "")
+        if re.search(r"\b(?:explain|describe|samjha\w*)\b.*\b(?:plan|this|it)\b|\bin\s+(?:simple|plain|easy)\s+(?:words|terms|language)|new\s+to\s+marketing|\bin\s+short\b|\bsummar", low) and not self._named(message):
+            return say(f"You pay {many(t['creators'], 'creator')} ₹{inr(t['cost'])} to make {many(t['posts'], 'video')} for your campaign “{self.brief.brand}” in the four weeks from the start date. They were picked because their usual viewers watch {' and '.join(self.brief.topics[:3])}, and because they give many views for the money, not because they are famous. Together the videos should get about {about(t['expected'])} views. It could be as low as {about(t['low'])} or as high as {about(t['high'])}, because nobody can know in advance which video takes off.")
+        if re.search(r"\bwhat\b.*\b(?:changed|difference|different)\b.*\b(?:last|previous|before|versions?|earlier|old)\b|\bcompare\b.*\b(?:last|previous|earlier)\s+(?:plan|version)", low):
+            if not self.earlier or not self.earlier["ok"]: return say("This is the first plan, so there is nothing to compare it with yet.", [], "")
+            return say(self._diff(self.earlier, R, ["this is how it compares"]).replace("Done: this is how it compares. ", "").replace("I made that change (this is how it compares), but the best plan is still the same", "Nothing changed in the plan itself"))
+        if re.search(r"\b(?:pay\w*|hir\w+|pick\w*|choos\w+|buy\w*|using|tak\w+|go\w*\s+(?:with|for))\b[^.?]{0,25}\b(?:big\w*|famous|popular|most[\s-]followed|largest|top)\s+(?:names?|creators?|channels?|people|influencers?|ones|stars?)|\bsimply\s+pay\w*", low) and re.search(r"compar|better|worse|than|versus|\bvs\b|against|instead|why\s+not|what\s+if", low):
+            if self.replayed: return say("On the real weeks:", [f"{x['label']}: {about(x['total'])} views" for x in self.replayed["race"]], FROM_REPLAY)
+            return say(next((x for x in R["notes"] if x.startswith("Warning")), None) or f"In simulations this plan beats paying the most-followed creators {pct(R['beats_obvious'])} of the time.", self._record()[:1])
         asks = bool(re.search(r"\?|^(?:who|whom|which|what|how|did|do|does|is|are|was|were|will|can|tell|show|why|kaun|kitn\w*|kya)\b", low))
         if re.search(rf"\b(?:start|launch|begin|shift|move|change|postpone|delay|prepone)\w*\b[^.?]*\b(?:date|week|month|{MONTHS})\b", low) and not re.search(r"budget|creator|topic", low):
             from .service import iso
@@ -84,7 +99,7 @@ class Answers:
             return say("Our data does not say where creators or their viewers live, or their age, gender or language, so I cannot tell you. Please check their channels before you pay.", [], "")
         if asks and re.search(r"\b(?:sales|sold|sell|selling|orders?|revenue|profit|roi|return\s+on|conversions?|customers|purchases?|bik\w*)\b", low):
             return say("The data has views, not sales, so I cannot say what this sells or earns." + (f" What we do know: {self.replayed['verdict']}" if self.replayed else f" What the plan expects is about {about(t['expected'])} views for ₹{inr(t['cost'])}."), [], FROM_REPLAY if self.replayed else FROM_PLAN)
-        if m := re.search(r"\bis\s+(.{3,40}?)\s+(?:in|part\s+of|on)\s+(?:your|the|this|our)\s+(?:data\w*|list|system|plan)\b", low):
+        if not low.startswith("why") and (m := re.search(r"\bis\s+(.{3,40}?)\s+(?:in|part\s+of|on)\s+(?:your|the|this|our)\s+(?:data\w*|list|system|plan)\b", low)):
             c = self.find(m.group(1)); inn = c in {x["cid"] for x in L}
             return say(f"{self.eng.store.C[c]['name']} is in our data and {'is' if inn else 'is not'} in this plan." if c is not None else f"No, {message[re.search(re.escape(m.group(1)), message, re.I).start():][:len(m.group(1))]} is not in our data.", [] if c is None or inn else self._facts_about(c)[1:2])
         if self.replayed and (got := self._after(low)): return got
@@ -93,6 +108,8 @@ class Answers:
         two = self._named(message)
         if (asks or "compare" in low) and len(two) == 2: return self._compare(*two)
         if re.search(r"^compare\b", low): return say("I can compare two creators by name, or “the top two”." + (f" I found only {self.eng.store.C[two[0]]['name']} in that message; the other name is not among the creators for this brief." if two else ""), self._facts_about(two[0]) if two else [])
+        if asks and not two and re.search(r"\b(?:pay\w*|paid|gets?|getting|costs?|money)\b.*\bmost\b|\bmost\s+money\b", low) and not re.search(r"most[\s-]followed", low):
+            x = max(L, key=lambda x: x["cost"]); return say(f"{x['name']} gets the most: ₹{inr(x['cost'])} for {many(x['posts'], 'post')}. " + " ".join(f for f in self._facts_about(x["cid"]) if f.startswith("Main reason")).replace("Main reason chosen: they", "They were chosen because they"), [f"{y['name']}: ₹{inr(y['cost'])}" for y in sorted(L, key=lambda y: -y["cost"])[1:4]])
         if asks and not two and "not" not in low and "why" not in low and (m := re.search(TOP, low)):
             x, proof, same = self._extreme(m.group(1))
             return say(f"In this plan: {x['name']}, with {proof}." + (f" The same goes for {' and '.join(same[:3])}." if same else ""))
@@ -135,7 +152,7 @@ class Answers:
         """Questions about what really happened, once the replay has been opened."""
         from .service import about, inr, lakh, many
         r = self.replayed
-        if not re.search(r"\b(?:actual\w*|really|got|get|gave|earned?|happen\w*|results?|perform\w*|did|worked?|worst|best|target|reach\w*|missed|flop\w*|fail\w*|learn\w*|lessons?|next\s+time|disappoint\w*|surpris\w*|success\w*|how\s+(?:was|did)|gone|went|worth|vasool|hire|again|would\s+have)\b", low) or not re.search(r"\bwould\s+have\b", low) and re.search(r"\bwhy\s+(?:did\s+you|not)\b|\bwill\b|\bwould\b|\bif\b|chance", low): return None
+        if not re.search(r"\b(?:actual\w*|really|got|get|gave|earned?|happen\w*|results?|perform\w*|did|worked?|worst|best|target|reach\w*|missed|flop\w*|fail\w*|learn\w*|lessons?|next\s+time|disappoint\w*|surpris\w*|success\w*|how\s+(?:was|did)|gone|went|worth|vasool|hire|again|would\s+have|let\s+us\s+down|predict\w*|forecasts?|accura\w*|wrong|differently|any\s+good)\b", low) or not re.search(r"\bwould\s+have\b|differently|next\s+time|let\s+us\s+down", low) and re.search(r"\bwhy\s+(?:did\s+you|not)\b|\bwill\b|\bwould\b|\bif\b|chance", low): return None
         say = lambda s, f=(): dict(reply=s, figures=list(f), plan=None, checked=FROM_REPLAY)
         line = lambda x: f"{x['name']}: {about(x['got'])} views, {about(x['expected'])} expected. {x['verdict'].capitalize()}."
         if re.search(r"most[\s-]followed|simply|without\s+(?:you|the\s+agents)|other\s+plan", low): return say("The other two plans, on the same real weeks:", [f"{x['label']}: {about(x['total'])} views" for x in r["race"]])
@@ -147,7 +164,9 @@ class Answers:
         named = [x for x in r["lines"] if x["name"].lower().rstrip(". ") in low]
         if named: return say(" ".join(line(x) for x in named))
         rank = sorted(r["lines"], key=lambda x: x["got"] / max(x["expected"], 1))
-        if re.search(r"worst|flop|fail|disappoint|least|under-?perform", low): return say("Furthest below their forecast: " + line(rank[0]), [line(x) for x in rank[1:3]])
+        if re.search(r"predict|forecast|accura|estimate", low):
+            return say(f"The total was {lakh(r['total'])}, against a forecast of {lakh(r['expected'])} with a range from {lakh(r['low'])} to {lakh(r['high'])}, so it landed {'inside' if r['inside'] else 'outside'} the range. {r['creators_inside']} of {many(len(r['lines']), 'creator')} landed inside their own range; about 8 in 10 is the aim.", [line(x) for x in rank[:1] + rank[-1:]])
+        if re.search(r"worst|let\s+us\s+down|flop|fail|disappoint|least|under-?perform", low): return say("Furthest below their forecast: " + line(rank[0]), [line(x) for x in rank[1:3]])
         if re.search(r"\bbest\b|surpris|star|top|most", low): return say("Furthest above their forecast: " + line(rank[-1]), [line(x) for x in rank[-3:-1][::-1]])
         if re.search(r"learn|lesson|next\s+time|differently|\bwrong\b", low): return say((r["verdict"] + " " if re.search(r"target|hit|wrong", low) else "") + "These are the lessons from this campaign.", [f"{x['kind']}: {x['text']}" for x in r["lessons"]])
         if re.search(r"miss|never|appear|not\s+post", low): return say(f"{many(r['missing'], 'paid post')} never appeared, worth ₹{inr(r['wasted'])}." if r["missing"] else "Every paid post appeared.")

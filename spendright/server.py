@@ -99,7 +99,7 @@ def make(p: PlanIn):
         if p.sample in SAMPLES: s.brief = SAMPLES[p.sample]
         elif p.text.strip(): s.read(p.text)
         else: raise ValueError("Write a short brief first.")
-        if p.budget: s.limits = replace(s.limits, budget=p.budget)
+        if p.budget: s.limits = replace(s.limits, budget=max(p.budget - s.aside, 5_000))
         r = s.build(note)
         return keep(s, r)
     return stream(work)
