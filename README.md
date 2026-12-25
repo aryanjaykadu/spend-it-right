@@ -39,6 +39,8 @@ python -m spendright.server
 
 Then open http://127.0.0.1:8000. Before the Day 12 freeze it uses rehearsal dates, whose outcomes are open, so the Time Machine works. After the freeze it uses the final test dates.
 
+**As an app.** In Edge or Chrome, open Customise and choose *Install Spend It Right*; it then opens in its own window with its own icon. To use it on a phone on the same Wi-Fi, start it with `python -m spendright.server --phone` and open the address it prints, which holds a key that changes at every start. On an iPhone, use Share, then *Add to Home Screen*. The planning still runs on your computer. Sounds and vibration can be switched off in Customise; iPhones may not allow web apps to vibrate.
+
 If the language model is not running, the app still works: written rules read the brief, settle disagreements and answer with plain figures.
 
 ## Report, video and checks
@@ -52,6 +54,7 @@ python scripts/make_video.py
 python tests/walkthrough.py pictures
 python tests/browser_edges.py
 python tests/customise.py
+python tests/feel.py
 ```
 
 ## How it works

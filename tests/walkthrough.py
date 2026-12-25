@@ -18,7 +18,7 @@ def main():
         g.goto("http://127.0.0.1:8000"); g.wait_for_selector(".shapes"); snap("1 start")
         g.click("[data-a=make]"); g.wait_for_selector("text=Who to pay", timeout=90_000); idle(); g.click("summary >> nth=0"); g.evaluate("document.getElementById('main').scrollTop = 0"); snap("2 plan")
         nav("agents"); idle(); g.wait_for_timeout(300); g.click("[data-g=auditor]"); assert "is off" in g.inner_text("#view"); snap("3 agents")
-        g.click("[data-a=tamper]"); idle(); assert "Caught" in g.inner_text("#view") or "Missed" in g.inner_text("#view"); snap("4 fake it")
+        g.click("[data-a=tamper]"); idle(); g.add_style_tag(content=".help~.two .card:first-child .nm{filter:blur(6px)}"); assert "Caught" in g.inner_text("#view") or "Missed" in g.inner_text("#view"); snap("4 fake it")
         nav("risk"); g.wait_for_selector(".lv", timeout=60_000); idle(); snap("5 risk")
         nav("plan"); g.locator("#msg input").fill("back at least nine creators"); g.click("#send"); g.wait_for_selector("text=Done: at least 9 creators", timeout=90_000); assert g.locator(".who").count() >= 9; snap("6 changed")
         g.click("[data-a=undo]"); idle(); assert "undone" in g.inner_text("#log")

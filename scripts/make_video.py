@@ -62,6 +62,7 @@ def main():
         cdp.on("Page.screencastFrame", got)
         g.goto(URL); g.evaluate("localStorage.setItem('look','{\"mode\":\"light\",\"contrast\":0}')"); g.reload(); g.wait_for_selector(".shapes"); cdp.send("Page.startScreencast", dict(format="jpeg", quality=92, maxWidth=1920, maxHeight=980))
         import time
+        g.add_init_script("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.help~.two .card:first-child .nm{filter:blur(6px)}'; document.head.append(s); })")          # a doubt is not proof, so the name is blurred
         def roll(s):
             """Records s seconds. Frames are repeated where the browser is slower than the frame rate, so video time equals real time."""
             t0, n0 = time.time(), len(frames)
@@ -78,8 +79,8 @@ def main():
             for at, f in acts:
                 roll(max(0, at * need - (len(frames) - n0) / FPS)); f()
             roll(max(0, need - (len(frames) - n0) / FPS))
-        roll(.3)
-        scene("start")
+        g.evaluate("sessionStorage.clear()"); g.reload(wait_until="commit"); roll(1.7)          # the logo draws itself
+        g.wait_for_selector(".shapes"); scene("start")
         scene("brief", (.15, lambda: ease("#text", "start")), (.8, lambda: g.hover("[data-a=make]"))); g.click("[data-a=make]"); roll(1.6); g.wait_for_selector("text=Who to pay", timeout=120_000); idle()
         scene("plan", (.62, lambda: ease(".who", "start")))
         scene("why", (.05, lambda: g.click("summary >> nth=0")), (.2, lambda: ease(".more")))
