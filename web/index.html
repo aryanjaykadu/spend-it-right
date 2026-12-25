@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%236a35ff'/%3E%3Cpath d='M32 28h36M32 42h36M32 28c30 0 30 28 0 28l28 24' stroke='white' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"><title>Spend It Right</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/static/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f4ecea"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spend It Right"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Plan which creators to pay, question the plan, and replay what really happened.">
+<title>Spend It Right</title>
 <link rel="preload" href="/static/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/app.css"></head>
-<body><div class="app">
+<body><div id="splash" aria-hidden="true"><div><svg viewBox="0 0 100 100" class="cookie"><path/></svg><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path id="mark-bar" d="M22 12.5H78"/><path id="mark-play" fill="currentColor" d="M31 34L74 50 31 66Z"/><path id="mark-leg" d="M31 66L63 88"/></svg></div></div>
+<div class="app">
 <nav class="rail" id="rail" aria-label="Main"></nav>
 <main id="main"><div class="bar" id="bar"></div><div id="view"></div></main>
 <aside class="sheet" id="sheet" aria-label="Question the plan"><header><h2>Question the plan</h2><md-gb-icon-button id="shut" aria-label="Close"></md-gb-icon-button></header><div id="log" aria-live="polite"></div><md-chip-set id="asks" aria-label="Suggested questions"></md-chip-set>
 <div class="ask"><md-outlined-text-field id="msg" placeholder="Why not this creator?" aria-label="Your message" disabled></md-outlined-text-field><md-gb-icon-button id="send" color="filled" size="md" aria-label="Send" disabled></md-gb-icon-button></div></aside></div>
 <aside class="tune" id="tune" aria-label="Customise" hidden></aside>
 <md-gb-fab id="ask" color="tertiary-container" aria-label="Question the plan"></md-gb-fab><div id="float"></div><div id="load" class="load" role="status" hidden></div><div id="tip" role="tooltip" hidden></div><div id="dlg"></div>
-<script src="/static/material.js"></script><script src="/static/app.js"></script></body></html>
+<script src="/static/material.js"></script><script src="/static/feel.js"></script><script src="/static/app.js"></script></body></html>

@@ -104,3 +104,11 @@ main{scroll-padding:24px 0 128px}@media(max-width:699px){main{scroll-padding-bot
 @media(pointer:coarse),(max-width:699px){md-gb-icon-button,.act md-gb-button,.tools md-gb-button{min-height:44px;min-width:44px}#view details>summary:not(.who){padding-block:12px}}
 /* on short or zoomed screens the bar shrinks so it covers less of the plan */
 @media(max-height:560px){.tools{padding:4px;bottom:10px}.tools md-gb-icon-button{display:none}main{scroll-padding-bottom:84px}}
+/* the opening: the mark draws itself once per visit and never blocks a click */
+#splash{position:fixed;inset:0;z-index:60;display:none;place-items:center;pointer-events:none;background:var(--s2);transition:opacity 380ms ease}#splash.on{display:grid}#splash.off{opacity:0}#splash>div{position:relative;width:min(38vw,200px);aspect-ratio:1;transition:scale 380ms cubic-bezier(.4,0,1,1)}#splash.off>div{scale:1.12}
+#splash .cookie{position:absolute;inset:0;fill:var(--p);animation:roll 900ms cubic-bezier(.2,.9,.25,1) both}#splash .mark{position:absolute;inset:27%;width:46%;height:46%;color:var(--op);overflow:visible}@keyframes roll{from{transform:scale(.6) rotate(-90deg);opacity:0}}
+#mark-bar,#mark-leg{stroke-dasharray:60;animation:draw 300ms cubic-bezier(.2,0,0,1) 120ms both}#mark-leg{animation-delay:560ms}#mark-play{transform-box:fill-box;transform-origin:left center;animation:slidein 380ms cubic-bezier(.34,1.56,.64,1) 300ms both}@keyframes draw{0%{stroke-dashoffset:60;opacity:0}1%{opacity:1}}@keyframes slidein{from{opacity:0;transform:translateX(-22px) scale(.6)}}
+.logo{display:inline-block;width:30px;height:30px;vertical-align:-7px;margin-right:10px;color:var(--p)}
+/* phones with a notch and a home bar */
+@supports(padding:env(safe-area-inset-bottom)){.sheet,.tune{padding-top:max(16px,env(safe-area-inset-top))}@media(max-width:699px){body{padding-top:env(safe-area-inset-top)}.app{height:calc(100% - env(safe-area-inset-top))}.rail{padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}}}
+button,md-gb-button,md-gb-icon-button,summary{touch-action:manipulation}@media print{#splash{display:none!important}}

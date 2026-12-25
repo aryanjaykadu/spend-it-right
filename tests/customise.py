@@ -105,7 +105,7 @@ def main():
         for k, i in dict(mode=2, contrast=1, style=2, size=2, density=1, corners=2, motion=2, chat=1).items(): pick(k, i)
         click("#tune [data-s=left]"); want, x = saved(), probe(); g.reload(); g.wait_for_selector("text=Who to pay"); idle(); y = probe(); same = {k: (x[k], y[k]) for k in x if x[k] != y[k]}
         ok("every setting survives a refresh", saved() == want and not same and PARTS["left"] not in ev("tt.heads()"), same or saved())
-        panel(); snap("panel dark"); click("#reset"); rest(700); d = saved(); ok("Reset restores every setting", d == dict(mode="auto", contrast=0, colour="", style="clean", size="m", density="roomy", corners="round", motion="full", chat="right", order=list(PARTS), hide=[]), d)
+        panel(); snap("panel dark"); click("#reset"); rest(700); d = saved(); ok("Reset restores every setting", d == dict(mode="auto", contrast=0, colour="", style="clean", size="m", density="roomy", corners="round", motion="full", chat="right", sound="on", haptics="on", order=list(PARTS), hide=[]), d)
         pick("motion", 2); y = probe(); same = {k: (base[k], y[k]) for k in base if base[k] != y[k]}; ok("and the page looks as it did at first", not same and all(h in ev("tt.heads()") for h in PARTS.values()), same)
 
         # ---- damaged saved settings
