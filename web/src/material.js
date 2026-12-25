@@ -20,7 +20,7 @@ import '@material/web/menu/menu-item.js';
 import '@material/web/divider/divider.js';
 import '@material/web/ripple/ripple.js';
 import '@material/web/focus/md-focus-ring.js';
-import {argbFromHex, hexFromArgb, Hct, SchemeTonalSpot, SchemeVibrant} from '@material/material-color-utilities';
+import {argbFromHex, hexFromArgb, Hct, SchemeNeutral, SchemeTonalSpot, SchemeVibrant} from '@material/material-color-utilities';
 import {ICONS} from './icons.js';
 
 document.adoptedStyleSheets = [m3.styleSheet, ...document.adoptedStyleSheets];
@@ -29,11 +29,11 @@ const ROLES = `primary onPrimary primaryContainer onPrimaryContainer inversePrim
  error onError errorContainer onErrorContainer surface surfaceDim surfaceBright surfaceContainerLowest surfaceContainerLow surfaceContainer surfaceContainerHigh surfaceContainerHighest onSurface onSurfaceVariant
  outline outlineVariant inverseSurface inverseOnSurface shadow scrim`.split(/\s+/);
 
-/** Dynamic colour: every role is generated from one seed colour, at the chosen contrast. */
-export function theme(seed, dark = false, contrast = 0) {
-  const s = new SchemeTonalSpot(Hct.fromInt(argbFromHex(seed)), dark, contrast), v = new SchemeVibrant(Hct.fromInt(argbFromHex(seed)), dark, contrast);
+/** Dynamic colour: every role is generated from one seed colour, at the chosen contrast. Clean keeps the background neutral, vivid tints it, soft calms the accents too. */
+export function theme(seed, dark = false, contrast = 0, style = 'clean') {
+  const h = Hct.fromInt(argbFromHex(seed)), tonal = new SchemeTonalSpot(h, dark, contrast), v = style === 'soft' ? tonal : new SchemeVibrant(h, dark, contrast), s = tonal, g = style === 'clean' ? new SchemeNeutral(h, dark, contrast) : tonal;
   const root = document.documentElement.style;
-  for (const r of ROLES) root.setProperty('--md-sys-color-' + r.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), hexFromArgb((/rimary/.test(r) ? v : s)[r]));
+  for (const r of ROLES) root.setProperty('--md-sys-color-' + r.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), hexFromArgb((/rimary/.test(r) ? v : /urface|utline/.test(r) ? g : s)[r]));
   root.colorScheme = dark ? 'dark' : 'light';
 }
 export const icon = (name, fill = false) => `<svg class="i" viewBox="0 -960 960 960" aria-hidden="true">${ICONS[name + (fill ? '-fill' : '')] || ICONS[name] || ''}</svg>`;

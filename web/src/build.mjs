@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const here = process.env.UI_SRC || path.dirname(fileURLToPath(import.meta.url)), mods = process.env.UI_MODULES || path.join(here, 'node_modules');
 const names = `add edit_note payments groups balance history trophy forum send close verified warning help lock trending_up trending_down trending_flat block check_circle cancel play_arrow pause replay download dark_mode light_mode
  contrast palette undo keyboard_arrow_down campaign wand_stars science theater_comedy gavel lightbulb schedule savings shield open_in_new arrow_forward person_remove event_busy check info sunny sports_esports
- lunch_dining query_stats star visibility_off rocket_launch tag swap_horiz error print bolt calendar_month`.split(/\s+/);
+ lunch_dining query_stats star visibility_off rocket_launch tag swap_horiz error print bolt calendar_month tune restart_alt arrow_upward arrow_downward fact_check menu_book task_alt`.split(/\s+/);
 // The Expressive components import their styles as CSS modules; turn each into a constructed style sheet.
 const css = {name: 'css', setup(b) {b.onLoad({filter: /\.css$/}, a => ({loader: 'js', contents: `const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(fs.readFileSync(a.path, 'utf8').replace(/\/\*# source.*?\*\//s, ''))}); export default s;`}));}};
 const out = {};
