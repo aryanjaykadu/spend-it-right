@@ -103,6 +103,12 @@ class Engine:
         keep = keep[yes]
         return self.people[keep], a[keep], b[keep]
 
+    def topic_split(self, cids, on, d):
+        """Topics that none of these creators is mainly about."""
+        q, names = self._posts[d], list(on); D = np.array(list(on.values()), np.float32).T
+        main = {names[int((q["V"][q["who"] == int(np.searchsorted(self.people, c))] @ D).mean(0).argmax())] for c in cids}
+        return [t for t in names if t not in main]
+
     def proof(self, on, cid, d, n=3):
         """The creator's recent titles that match the brief best, so the manager can judge the fit."""
         q = self._posts[d]; i = int(np.searchsorted(self.people, cid)); r = np.flatnonzero(q["who"] == i)

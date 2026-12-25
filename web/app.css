@@ -100,3 +100,7 @@ main{scroll-padding:24px 0 128px}@media(max-width:699px){main{scroll-padding-bot
 .bar h1,.hero h2{font:inherit;letter-spacing:normal;margin:0}.bar h1{font:700 22px/28px var(--font);font-stretch:108%}
 @media(pointer:coarse),(max-width:699px){.tag .mini{width:44px!important;height:44px!important}}
 [data-motion=gentle] :is(.tools,.load,.snack,.tune){animation-name:fade}
+.looks button[aria-pressed=true]{background:var(--sc);color:var(--osc);box-shadow:inset 0 0 0 2px var(--p)}.looks button[aria-pressed=true] small{color:inherit}
+@media(pointer:coarse),(max-width:699px){md-gb-icon-button,.act md-gb-button,.tools md-gb-button{min-height:44px;min-width:44px}#view details>summary:not(.who){padding-block:12px}}
+/* on short or zoomed screens the bar shrinks so it covers less of the plan */
+@media(max-height:560px){.tools{padding:4px;bottom:10px}.tools md-gb-icon-button{display:none}main{scroll-padding-bottom:84px}}

@@ -266,3 +266,17 @@ def test_what_the_strict_judge_typed(text, want):
 def test_follower_limits():
     from spendright.understand import follower_limit
     assert [follower_limit(x)[0] for x in ("only creators under 5 lakh followers", "5 lakh followers se kam", "nobody above a million followers", "at most 2 creators with 10,00,000 or more followers", "budget 5 lakh", "max 50k subscribers")] == [500000, 500000, None, None, None, 50000]
+
+
+def test_second_round_of_the_strict_judge():
+    from spendright.understand import brief_limits, named_topics, not_applied
+    kw = dict(known=["Matilda"], limits=Limits(), topics=["tech"], current=17)
+    want = {"this is taking 3 creators too many, make it 3 only": dict(max_creators=3), "bas 3 creators rakho": dict(max_creators=3), "add PewDiePie": dict(include=["PewDiePie"]), "crypto wale mat lena aur 2 naye creators add karo": dict(add_avoid=["crypto"], min_creators=19)}
+    for q, w in want.items():
+        r, _ = understand(q, **kw)
+        assert {k: v for k, v in r.items() if v not in (None, [], "same") and k not in ("kind", "creators")} == w, q
+        assert not not_applied(q, r, **kw), q
+    assert named_topics("Electric scooters for office commuters. Tech and automobile reviewers.") == ["tech", "automobile"]
+    assert named_topics("Life insurance for new parents. Personal finance and parenting voices.") == ["personal finance", "parenting"]
+    assert named_topics("Protein bar. No gaming channels. At least 5 creators.") == []
+    assert brief_limits("Scooters. Not more than 2 lakh to any one of them. Budget 15 lakh.")[0]["max_rupees_per_creator"] == 200000

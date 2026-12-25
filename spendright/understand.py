@@ -12,7 +12,7 @@ HI = r"|ek|do|teen|chaa?r|paa?nch|chh?e|saat|aath|nau|das"
 HINDI = re.compile(r"\b(kam|zyada|sirf|chahiye|kar\s*(?:do|de|o)|karo|hata\w*|nika\w*|rakh\w*|jod\w*|ko|se|ka|ki|hai|banao|aur)\b")
 LEAST = r"(?:at\s*least|atleast|(?:a\s+)?minimum(?:\s+of)?|min\.?|no\s+(?:fewer|less)\s+than|not\s+(?:less|fewer)\s+than|not\s+below|kam\s+se\s+kam)"
 MOST = (r"(?:at\s*most|atmost|(?:a\s+)?max(?:imum)?(?:\s+of)?\.?|no\s+more\s+than|not\s+more\s+than|never\s+more\s+than|up\s*to|only|just|no\s+greater\s+than|limit(?:ed)?(?:\s+\w+){0,4}?\s+to|cap(?:ped)?(?:\s+\w+){0,4}?\s+(?:at|to)"
-        r"|restrict(?:ed)?(?:\s+\w+){0,4}?\s+to|keep(?:\s+\w+){0,4}?\s+(?:to|under|below|within)|(?:hold|held)(?:\s+\w+){0,4}?\s+to|stick\s+to|under|below|within|zyada\s+se\s+zyada|sirf)")
+        r"|restrict(?:ed)?(?:\s+\w+){0,4}?\s+to|keep(?:\s+\w+){0,4}?\s+(?:to|under|below|within)|(?:hold|held)(?:\s+\w+){0,4}?\s+to|stick\s+to|under|below|within|zyada\s+se\s+zyada|sirf|bas(?=\s+(?:\d|ek\b|do\b|teen\b|cha+r\b)))")
 OVER = r"(?:more\s+than|over|above|exceed(?:s|ing)?|cross(?:es|ing)?|beyond|greater\s+than|higher\s+than|goes?\s+past|past)"
 NOT = re.compile(r"\b(no|not|never|nobody|none|don'?t|cannot|can'?t|won'?t|without|doesn'?t|shouldn'?t|mustn'?t|avoid|nahi|mat)\b")
 WHO = r"(?:different\s+|separate\s+|distinct\s+)?(?:creators?|influencers?|youtubers?|channels?|people|persons?|names|accounts?)"
@@ -23,7 +23,7 @@ UNIT = {"million": 1e6, "mn": 1e6, "lakh": 1e5, "lak": 1e5, "lac": 1e5, "l": 1e5
 HALF = {"half": .5, "aadha": .5, "dedh": 1.5, "one and a half": 1.5, "dhai": 2.5, "two and a half": 2.5}
 MONEY = rf"(₹|\brs\.?|\binr|\+)?\s*(?:(?<![\d,.])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|laks?|lacs?|crores?|cr|millions?|mn|thousand|hazaa?r|k|l)?\b|\b({'|'.join(sorted(HALF, key=len, reverse=True))}|{EN[4:]}{HI})\s+(?:a\s+)?(lakhs?|laks?|lacs?|crores?|thousand|hazaa?r)\b)"
 EACH = r"(?:(?:per|from|for|to|on|with|by|to)\s+)?(?:each|every|any|anyone|anybody|one|a\s+single|the\s+same|per)\b"
-ONE = r"\b(?:(?:ek|har|kisi(?:\s+bhi)?)\s+creators?|kisi\s+(?:ek\s+)?ko(?:\s+bhi)?|har\s+ek(?:\s+ko)?|any\s+one(?=\s+(?:more|over|above)\b)|anyone|anybody|nobody|no\s+one|(?:each|every|any|no|one|per|same|a\s+single|any\s+one|any\s+single|no\s+single|not\s+a\s+single|a|the)\s+(?:creator|influencer|channel|person|youtuber|individual|account))\b"
+ONE = r"\b(?:(?:ek|har|kisi(?:\s+bhi)?)\s+creators?|kisi\s+(?:ek\s+)?ko(?:\s+bhi)?|har\s+ek(?:\s+ko)?|any\s+one(?=\s+(?:more|over|above|of)\b)|anyone|anybody|nobody|no\s+one|(?:each|every|any|no|one|per|same|a\s+single|any\s+one|any\s+single|no\s+single|not\s+a\s+single|a|the)\s+(?:creator|influencer|channel|person|youtuber|individual|account))\b"
 
 ASK = re.compile(r"^(why|how|what|who|whom|which|when|where|is|are|does|do\s+(?:you|we|they)|did|was|were|will|would|should|has|have|explain|compare|tell\s+me|show\s+me|kyu?n?|kyo|kya|kaun|kaise|kitn[aie])\b")
 WHATIF = re.compile(r"\b(what\s+if|(?:should|shall|can|could)\s+(?:we|i)\s+(?:increase|raise|cut|reduce|lower|add|drop|remove|use|go|make|try|put|spend|limit|cap)|what\s+(?:happens|would\s+happen|changes)\s+(?:if|when)|how\s+about|what\s+about\s+(?:a|using|at|only|no)|would\s+it\s+help\s+to)\b")
@@ -184,7 +184,7 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
     c = (re.search(rf"\b{LEAST}\s*{N}\s*{WHO}", count) or re.search(rf"\b{N}\s*(?:or\s+more|\+|plus|minimum|at\s+least)\s*{WHO}", count) or re.search(rf"\b{N}\s*{WHO}\s*(?:minimum|min\b|at\s+least|or\s+more|chahiye)", count)
          or re.search(rf"\b(?:creators?|influencers?)\b[^.;]{{0,30}}?\b{LEAST}\s*{N}\b(?!\s*(?:%|percent|{POST}))", count) or re.search(rf"\b{LEAST}\s*(?:creators?|influencers?)\s*(?:count|number)?\s*(?:of|to|is|=|:)?\s*{N}\b", count))
     f = re.search(rf"\b(?:{MOST}|exactly|reduce\s+(?:it\s+)?to|down\s+to|cut\s+(?:it\s+)?(?:down\s+)?to)\s*{N}\s*{WHO}", count) or NOT.search(count) and re.search(rf"\b{OVER}\s*{N}\s*{WHO}", count)
-    more = re.search(rf"\b{N}\s+(?:more|extra|additional)\s+{WHO}", count)
+    more = re.search(rf"\b{N}\s+(?:more|extra|additional|new|naye|nayi)\s+{WHO}", count)
     loose = re.search(rf"\b(?:use|want|need|pick|choose|back|have|give\s+me|get|hire|spread|split|divide|hire|go\s+with)\b[^.;]{{0,40}}?\b{N}\s*{WHO}", count)
     span = re.search(rf"\b{N}\s*(?:to|-|–|or)\s*{N}\s*{WHO}", count)
     exact = re.search(rf"\b(?:number|count|no\.?)\s+of\s+{WHO}\b[^.;]{{0,15}}?\b(?:should\s+be|to\s+be|is|=|be)\s*{N}\b", count)
@@ -199,11 +199,12 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
     elif less and current: r["max_creators"] = max(current - num(less.group(1)), 1)
     elif re.search(rf"\b(?:fewer|less|kam)\s+{WHO}", count) and not c and current: r["max_creators"] = max(current - 2, 1)
     elif c: r["min_creators"] = num(c.group(1))
-    elif grow: r["min_creators"] = first(grow)
+    elif grow: r["max_creators" if re.search(r"\b(?:bas|sirf|only|just)\s*$", count[:grow.start()]) else "min_creators"] = first(grow)
     elif more and current: r["min_creators"] = current + num(more.group(1))
     elif f:
         r["max_creators"] = num(f.group(1))
         if re.search(r"\bexactly\s*$", count[:f.start(1)]): r["min_creators"] = r["max_creators"]
+    elif re.search(r"\bcreators?\b", count) and (just := re.search(rf"\bmake\s+it\s+(?:just\s+|only\s+)?{N}(?:\s+only)?\s*(?:$|[,.;!])", count)): r["max_creators"] = num(just.group(1))
     elif loose: r["min_creators"] = num(loose.group(1))
     elif (alone := re.search(rf"(?:^|[,;]|\band\b|\baur\b|\bplus\b|\bwith\b)\s*{N}\s*{WHO}\s*(?:please\s*)?(?:$|[,.;!]|\band\b|\baur\b)", count)) and not found: r["min_creators"] = num(alone.group(1))      # "budget 5 lakh aur 6 creators"
     elif not found and re.search(rf"\bmore\s+{WHO}|\bspread\s+(?:it|the\s+money|the\s+budget)\s+(?:out|more|wider)", count) and not re.search(r"\bmore\s+than\b", count): r["min_creators"] = "more"
@@ -257,9 +258,11 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
     if r["max_big_creators"] is not None: low = low.replace("filter out", "")            # that was about creators, not topics
     shun = (r"\b(?:avoid(?:s|ing)?|stay(?:s|ing)?\s+away\s+from|steer\s+clear\s+of|keep\s+away\s+from|nothing\s+(?:about|on|with|related\s+to)|no\s+(?:content\s+(?:about|on)|mentions?\s+of|references?\s+to)|free\s+(?:of|from)|clean\s+of|filter\s+out"
             r"|(?:doesn'?t|don'?t|does\s+not|do\s+not|not|never)\s+(?:include|mention|contain|touch|cover|show)|exclud(?:e|es|ing)\s+(?:all|any)|(?:without|no)\s+any)\s+([a-z][a-z ,&'-]+)")
-    vague = re.compile(r"\b(?:risk\w*|small|big|large|creators?|influencers?|value|money|quality|price|women|men|aged?|people|everything|performance|results?|views?)\b")
+    vague = re.compile(r"\b(?:risk\w*|small|big|large|creators?|influencers?|value|money|quality|price|women|men|aged?|people|everyone|everybody|first|second|third|last|top|one|ones|everything|performance|results?|views?)\b")
     for m in re.finditer(shun, low):
         if not named(m.start(1), m.end(1)): r["add_avoid"] += split(re.split(r"\b(?:because|since|so|but|in|for|from|when|before|we|that|which)\b", m.group(1))[0])
+    for m in re.finditer(r"\b([a-z]{3,}(?:\s+(?!wal)[a-z]{3,})?)\s+(?:wal[aei]|walon|waale)\s+(?:creators?\s+|channels?\s+)?(?:ko\s+)?(?:mat|nahi|hata\w*)\b", low):
+        if not named(m.start(1), m.end(1)): r["add_avoid"] += split(m.group(1))
     for m in re.finditer(r"\b(?:add|include|cover|target)\s+(?:the\s+)?([a-z][a-z &'-]+?)\s+(?:as\s+(?:an?\s+|another\s+)?(?:\w+\s+)?topics?|to\s+(?:the\s+|our\s+)?(?:\w+\s+){0,2}topics?|topics?)\b", low):
         if not named(m.start(1), m.end(1)): r["add_topics"] += split(m.group(1))
     for m in re.finditer(r"\b(?:add|also\s+(?:cover|target))\s+(?:the\s+|a\s+)?topics?\s+(?:of\s+|called\s+)?([a-z][a-z ,&'-]+)", low): r["add_topics"] += split(m.group(1))
@@ -269,8 +272,10 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avo
         m = re.search(rf"(?:{DROP}|\bno)\s+(?:the\s+)?(?:topics?\s+(?:of\s+)?)?{re.escape(x.lower())}\b", low)
         if m and not re.search(NEG, low[:m.start()]): r["remove_topics"].append(x)
     plain = re.fullmatch(r"\s*(?:also\s+)?(?:add|include)\s+([a-z][a-z -]{2,24}?)\s*(?:too|also|please|as\s+well)?[.!]?\s*", core)
+    name = plain and re.search(re.escape(plain.group(1)), t, re.I)
+    if plain and not found and name and re.search(r"[a-z][A-Z]|^[A-Z]\w*\s+[A-Z]", name.group(0)): r["include"].append(name.group(0)); plain = None      # "add PewDiePie" is a person, not a topic
     if plain and not found and not r["add_topics"] and not re.search(r"\b(?:more|creators?|posts?|budget|money|limit|risk|people|names?)\b", core): r["add_topics"] = split(plain.group(1))
-    if not plain:                                                     # "add baking and drop vegetables": each part on its own, in small letters, so not a creator's name
+    if not plain and not r["include"]:                                # "add baking and drop vegetables": each part on its own, in small letters, so not a creator's name
         for part in re.split(CLAUSE, t.strip()):
             m = re.fullmatch(r"(?:also\s+)?(?:add|include)\s+([a-z][a-z -]{2,24}?)\s*(?:too|also|please|as\s+well)?", part.strip())
             if m and not re.search(r"\b(?:more|creators?|posts?|budget|money|limit|risk|people|names?|topics?)\b", part) and not any(n.lower() in part.lower() for n, _, _ in found): r["add_topics"] += split(m.group(1))
@@ -317,6 +322,7 @@ def not_applied(text, got, **kw):
     for p in parts:
         said = str(got).lower()
         if len(p.split()) < 2 or re.search(r"\bthank|\bcheers\b", p.lower()) or any(len(w) > 3 and w in said for w in re.findall(r"[a-z]+", p.lower())) or re.fullmatch(rf"(?:{FILL}|[\s,.!])+", p.lower()) or re.match(r"(?:because|since|as|so|these|they|this|that|it|i|we|my|our|the\s+client)\b", p.lower()): continue
+        if got.get("max_creators") and re.match(r"make\s+it\b", p.lower()): continue
         r, _ = understand(p, **kw)
         own = {k for k, v in r.items() if v not in (None, [], "same") and k not in ("kind", "creators")}
         if not own & filled and not (r["kind"] in ("approve", "question")): out.append(p)
@@ -324,7 +330,7 @@ def not_applied(text, got, **kw):
 
 
 LIMITS = ("min_creators", "max_creators", "max_posts_per_creator", "max_big_creators", "max_percent_per_creator", "max_rupees_per_creator")
-ABOUT = re.compile(rf"\b{WHO}\b|\b{POST}\b|celebrit|influencer|follower|subscriber|\bbudget\b|\beach\b")
+ABOUT = re.compile(rf"\b{WHO}\b|\bany\s*one\b|\bof\s+them\b|\b{POST}\b|celebrit|influencer|follower|subscriber|\bbudget\b|\beach\b")
 
 
 def brief_limits(text):
@@ -357,3 +363,17 @@ def follower_limit(text):
     if not m: return None, text
     v = int(float((m.group(1) or m.group(3)).replace(",", "").rstrip(".")) * UNIT.get(re.sub(r"s$", "", (m.group(2) or m.group(4) or "").lower()), 1))
     return (v, text[:m.start()] + " " + text[m.end():]) if v >= 10_000 and v != 1_000_000 else (None, text)
+
+
+GUIDES = r"(?:reviewers?|creators?|channels?|influencers?|vloggers?|youtubers?|voices|people|pages)"
+LEAD = r"^(?:(?:we|i|want|need|use|only|just|some|good|honest|real|through|with|from|for|by|via|the|of|to|please|and|or|indian|small|big|top|best|famous|popular|local|different|more|any|other|new|like|our|are|is|find|get|reach|on|in|a)\b\s*)+"
+
+
+def named_topics(text):
+    """Topics the manager spelled out by naming the kind of channel: "tech and automobile reviewers"."""
+    out = []
+    for s in re.split(r"[.;!?\n]", text.lower()):
+        for m in re.finditer(rf"((?:[a-z]+(?:\s+[a-z]+){{0,3}}?)(?:\s*(?:,|\band\b|&|\bor\b)\s*(?:[a-z]+(?:\s+[a-z]+){{0,2}}?))*)\s+{GUIDES}\b", s):
+            if re.search(r"\b(?:no|not|avoid\w*|without|don'?t|nothing|exclud\w+|than|least|most)\b", s[:m.end()]): continue
+            out += [re.sub(LEAD, "", x.strip()) for x in re.split(r",|\band\b|&|\bor\b", m.group(1))]
+    return [x for x in dict.fromkeys(out) if 2 < len(x) <= 30 and len(x.split()) <= 2]

@@ -43,7 +43,7 @@ If the language model is not running, the app still works: written rules read th
 
 ## Report, video and checks
 
-These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ffmpeg and Windows. Start the app first for the last three.
+These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ffmpeg and Windows. Start the app first for the last four.
 
 ```
 python scripts/make_report.py dev
@@ -51,6 +51,7 @@ python scripts/make_slides.py dev
 python scripts/make_video.py
 python tests/walkthrough.py pictures
 python tests/browser_edges.py
+python tests/customise.py
 ```
 
 ## How it works
@@ -64,12 +65,14 @@ python tests/browser_edges.py
 | Engine | `spendright/engine.py` | Combines the agents, finds disagreements and records how each was settled |
 | Message reader | `spendright/understand.py` | Reads changes to money and limits by exact rules, in English and Hinglish |
 | Time Machine | `spendright/replay.py` | Seals the approved plan, replays 28 days of real results, writes the lessons and compares the next plan |
-| Language model | `spendright/llm.py` | Reads the brief, settles disagreements and explains. It never writes a figure: the app prints those from the plan |
+| Language model | `spendright/llm.py` | Reads the brief and creators' titles, settles disagreements, and picks which recorded facts answer a question. It writes neither figures nor claims about creators in chat |
+| Answers | `spendright/answers.py` | Works out everyday questions from the plan and the replay, and prints facts word for word |
+| Solver guard | `spendright/solver.py` | Runs the optimiser in a helper process and stops it if it overstays its time |
 | App | `spendright/server.py`, `web/` | The page the manager uses |
 
 **Risk.** Each post is valued at 70% of the expected result plus 30% of the low estimate. Of two creators with the same expected result, the steadier one wins. The careful end of the risk dial optimises the worst fifth of simulated outcomes for the whole plan.
 
-**Interface.** Material 3, using Google's own web components, icons, colour engine and Roboto Flex, bundled in `web/` so it works offline. To rebuild the bundle: `cd web/src`, `npm install`, `npm run build`.
+**Interface.** Material 3, using Google's own web components, icons, colour engine and Roboto Flex, bundled in `web/` so it works offline. **Customise** (top right) changes colour, light or dark, contrast, text size, spacing, corners, movement, the question panel and the order of the plan page; choices stay in the browser. To rebuild the bundle: `cd web/src`, `npm install`, `npm run build`.
 
 ## The final test
 
