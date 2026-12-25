@@ -1,7 +1,8 @@
 """Splits the budget. An exact integer programme: how many posts (0-3) to buy from each creator."""
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.optimize import Bounds, LinearConstraint
 from .config import Limits, band, price
+from .solver import milp
 
 CAUTION = 0.3      # 0 = only the expected result matters, 1 = only the low estimate matters. Chosen on 105 tuning campaigns.
 
@@ -36,6 +37,8 @@ def solve(cands, limits=Limits(), caution=CAUTION, caps=None, force=None):
     cons = [LinearConstraint(one, lo, 1), LinearConstraint(cost[None, :], 0, limits.budget), LinearConstraint(np.ones((1, len(var))), limits.min_creators, limits.max_creators or n),
             LinearConstraint(mega[None, :].astype(float), 0, limits.max_mega)]
     r = milp(-val / max(val.max(), 1e-9), constraints=cons, integrality=np.ones(len(var)), bounds=Bounds(0, 1), options=dict(time_limit=20, mip_rel_gap=1e-6))
+    if r.x is None and r.late:
+        return [], "The planner took too long and was stopped. Please try that again."
     if r.x is None:
         return [], "No plan can satisfy every limit. Try a larger budget, fewer required creators or a wider brief."
     on = np.flatnonzero(r.x > .5)

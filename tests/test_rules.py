@@ -231,3 +231,24 @@ def test_impossible_sums():
     from spendright.understand import bad_sum
     assert all(bad_sum(x) for x in ("budget 0", "Gaming mouse. Budget ₹0", "budget -3 lakh", "Gaming mouse. Budget -5 lakh", "budget 10", "budget is 8"))
     assert not any(bad_sum(x) for x in ("budget 8 lakh", "budget 7,50,000", "budget 50k", "at least 5-6 creators", "budget 800000", "cut the budget by 3 lakh", "ages 18-30", "budget 1.2 crore", "from 10-12 lakh"))
+
+
+def test_a_runaway_solver_is_stopped_and_replaced():
+    """The app once froze because the optimiser ignored its time limit."""
+    import time
+    from scipy.optimize import Bounds, LinearConstraint
+    from scipy.optimize import milp as direct
+    from spendright import solver
+    rng = np.random.default_rng(1)
+    k = dict(constraints=[LinearConstraint(rng.random((3, 12)), 0, 2)], integrality=np.ones(12), bounds=Bounds(0, 1), options=dict(time_limit=5))
+    c = -rng.random(12)
+    want = direct(c, **k).x
+    assert np.array_equal(solver.milp(c, **k).x, want)
+    # a hard problem whose helper gets no time at all stands in for a run that never ends
+    hard = dict(constraints=[LinearConstraint(rng.integers(1, 10 ** 6, (12, 300)).astype(float), 0, 6 * 10 ** 7)], integrality=np.ones(300), bounds=Bounds(0, 1), options=dict(time_limit=30, mip_rel_gap=0))
+    grace, solver.GRACE = solver.GRACE, -29
+    try:
+        t = time.time(); r = solver.milp(-rng.random(300), **hard)
+        assert r.late and r.x is None and time.time() - t < 10
+    finally: solver.GRACE = grace
+    assert np.array_equal(solver.milp(c, **k).x, want)          # a new helper takes over
