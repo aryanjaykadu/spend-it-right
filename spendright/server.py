@@ -1,10 +1,13 @@
-"""python -m spendright.server [dev|final] - the web app on http://127.0.0.1:8000"""
-import json, os, queue, sys, threading, traceback
+"""python -m spendright.server [dev|final] [--phone] - the web app on http://127.0.0.1:8000
+
+--phone also opens it to phones on the same Wi-Fi, behind a key that changes at every start. Without it, only this computer can connect.
+"""
+import json, os, queue, secrets, socket, sys, threading, traceback
 from dataclasses import replace
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from .brief import SAMPLES
 from .campaigns import PRODUCTS
@@ -18,6 +21,27 @@ SPLIT = SPLITS[os.environ.get("SPENDRIGHT_SPLIT", "final" if unlocked() else "de
 app = FastAPI(title="Spend It Right")
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 state, sessions, lock = {}, {}, threading.Lock()
+KEY = secrets.token_hex(4)
+
+
+@app.middleware("http")
+async def guard(req: Request, go):
+    """Other devices need the key once; it is then kept in a cookie."""
+    if req.client and req.client.host not in ("127.0.0.1", "::1", "testclient"):
+        if secrets.compare_digest(req.query_params.get("key", ""), KEY):
+            r = RedirectResponse("/"); r.set_cookie("key", KEY, httponly=True, samesite="strict", max_age=86400); return r
+        if not secrets.compare_digest(req.cookies.get("key", ""), KEY):
+            return HTMLResponse("<!doctype html><meta name=viewport content='width=device-width'><p style='font:18px system-ui;padding:24px'>Open the full address shown in the server window, including the key.</p>", 403)
+    r = await go(req)
+    if not req.url.path.startswith("/api"): r.headers["Cache-Control"] = "no-cache"          # a new version is picked up at once
+    return r
+
+
+def address():
+    """This computer's address on the local network. No data is sent."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try: s.connect(("192.0.2.1", 9)); return s.getsockname()[0]
+        except OSError: return None
 
 
 def engine():
@@ -80,6 +104,16 @@ def find(p):
 @app.get("/")
 def home():
     return FileResponse(ROOT / "web" / "index.html")
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    return FileResponse(ROOT / "web" / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def worker():
+    return FileResponse(ROOT / "web" / "sw.js", media_type="text/javascript")
 
 
 @app.get("/api/info")
@@ -179,10 +213,14 @@ def record():
 def main():
     global SPLIT
     import uvicorn
-    if len(sys.argv) > 1: SPLIT = SPLITS[sys.argv[1]]
+    phone, args = "--phone" in sys.argv, [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args: SPLIT = SPLITS[args[0]]
     print("Loading data and models (about half a minute)...", flush=True)
     engine()
-    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("PORT", 8000)), log_level="warning")
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Open http://127.0.0.1:{port}", flush=True)
+    if phone and (ip := address()): print(f"On a phone on the same Wi-Fi: http://{ip}:{port}/?key={KEY}", flush=True)
+    uvicorn.run(app, host="0.0.0.0" if phone else "127.0.0.1", port=port, log_level="warning")
 
 
 if __name__ == "__main__":

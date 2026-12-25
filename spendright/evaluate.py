@@ -112,7 +112,7 @@ def plan_dates(eng, brief, dates, arbiter=None, ablate=True, seed=SEED):
         r = eng.plan(brief, d, cands=full, arbiter=arbiter)
         row = dict(date=iso(d), candidates=len(full), ours=earned(r["plan"], full), written_rule_only=earned(eng.plan(brief, d, cands=full)["plan"], full), most_followed=earned(most_followed(base), base), own_planner=earned(solve(base)[0], base),
                    creators=len(r["plan"]), spent=sum(full[i]["price"] * k for i, k in r["plan"]), expected=sum(full[i]["per_post"] * sum(full[i]["publish"][:k]) for i, k in r["plan"]),
-                   settled=len(r["decisions"]), decisions=r["decisions"])
+                   settled=len(r["decisions"]), decisions=[{k: v for k, v in d.items() if k != "name"} for d in r["decisions"]])          # a doubt is not proof, so real people are not named in published results
         if ablate:
             row["best_possible"] = earned(solve([dict(c, per_post=1, low=1, publish=c["actual"]) for c in full])[0], full)
             for name, use in (("without_intel", ("trend", "auditor")), ("without_trend", ("intel", "auditor")), ("without_auditor", ("intel", "trend"))):
