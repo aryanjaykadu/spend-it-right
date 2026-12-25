@@ -194,12 +194,18 @@ def route(message, plan_names, meter=None):
     return d
 
 
-# ---- 4. answer: the model writes words, the app supplies every figure -----------------------------------
-ANSWER = """You explain a creator spending plan to a brand manager who is not technical.
-Answer the question directly in one to three short sentences, using ONLY the facts given.
-Use words only, no digits or amounts: say "more", "less", "far below" and so on.
-Start with the main reason. If the facts say why a creator was chosen or left out, give that reason and no other. Posting on the brief's topics is always good. Call creators "they".
-If the facts do not contain the answer, say so in one sentence and stop. Never promise results."""
+# ---- 4. answer: the model chooses which facts answer the question, the app prints them word for word ----------
+PICK = """A brand manager asks about a creator spending plan. You get numbered facts. Choose the facts that answer the question, best one first, at most three.
+answered: true only if the chosen facts really answer what was asked. If the facts do not contain the answer, reply false with an empty list."""
+
+
+def pick(question, facts, meter=None):
+    """Indices of the facts that answer a question; [] if none does; None if the model gave nothing usable. It cannot say anything untrue, because it writes nothing."""
+    try:
+        d = ask(PICK, "\n".join(f"{i}. {f}" for i, f in enumerate(facts, 1)) + f"\n\nMANAGER ASKS\n{question}", obj(answered=dict(type="boolean"), facts=dict(type="array", items=dict(type="integer"))), meter, 60)
+    except LLMError:
+        return None
+    return list(dict.fromkeys(i - 1 for i in d["facts"] if 0 < i <= len(facts)))[:3] if d["answered"] else []
 
 
 def stray_digits(text, names=()):
@@ -207,35 +213,6 @@ def stray_digits(text, names=()):
     for n in sorted(names, key=len, reverse=True):
         text = text.replace(n, "")
     return re.findall(r"\d[\d,.]*", text)
-
-
-def answer(question, facts, names=(), meter=None):
-    """The model's explanation, or None if it is unusable (the caller then shows the figures alone)."""
-    note = ""
-    for _ in range(2):
-        try:
-            a = ask(ANSWER + note, f"FACTS\n{facts}\n\nMANAGER ASKS\n{question}", obj(answer=STR), meter, 300)["answer"].strip()
-        except LLMError:
-            return None
-        a = a.split("\n")[0].strip()                    # small models sometimes add a second paragraph about their instructions
-        if a and not stray_digits(a, names):
-            return a
-        note = "\nWrite every number as words such as 'more' or 'most'."
-    return None
-
-
-DEBRIEF = """A creator campaign has just finished. Give the brand manager, who is not technical, the most useful advice for the next one.
-Use ONLY the findings given. Write one or two short sentences that start with a verb, such as "Pay", "Keep" or "Rely less on". Advice only: do not describe how the campaign went.
-Use words only, no digits or amounts. Call creators "they". Do not promise results."""
-
-
-def debrief(findings, names=(), meter=None):
-    """A plain summary of the lessons, or None if the model gives nothing usable."""
-    try:
-        a = ask(DEBRIEF, findings, obj(summary=STR), meter, 250)["summary"].split("\n")[0].strip()
-    except LLMError:
-        return None
-    return a if a and not stray_digits(a, names) else None
 
 
 # ---- baseline: a prompted language model predicting results ------------------------------------------------

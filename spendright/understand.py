@@ -23,7 +23,7 @@ UNIT = {"million": 1e6, "mn": 1e6, "lakh": 1e5, "lak": 1e5, "lac": 1e5, "l": 1e5
 HALF = {"half": .5, "aadha": .5, "dedh": 1.5, "one and a half": 1.5, "dhai": 2.5, "two and a half": 2.5}
 MONEY = rf"(₹|\brs\.?|\binr|\+)?\s*(?:(?<![\d,.])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|laks?|lacs?|crores?|cr|millions?|mn|thousand|hazaa?r|k|l)?\b|\b({'|'.join(sorted(HALF, key=len, reverse=True))}|{EN[4:]}{HI})\s+(?:a\s+)?(lakhs?|laks?|lacs?|crores?|thousand|hazaa?r)\b)"
 EACH = r"(?:(?:per|from|for|to|on|with|by|to)\s+)?(?:each|every|any|anyone|anybody|one|a\s+single|the\s+same|per)\b"
-ONE = r"\b(?:(?:ek|har|kisi(?:\s+bhi)?)\s+creators?|anyone|anybody|nobody|no\s+one|(?:each|every|any|no|one|per|same|a\s+single|any\s+one|any\s+single|no\s+single|not\s+a\s+single|a|the)\s+(?:creator|influencer|channel|person|youtuber|individual|account))\b"
+ONE = r"\b(?:(?:ek|har|kisi(?:\s+bhi)?)\s+creators?|kisi\s+(?:ek\s+)?ko(?:\s+bhi)?|har\s+ek(?:\s+ko)?|any\s+one(?=\s+(?:more|over|above)\b)|anyone|anybody|nobody|no\s+one|(?:each|every|any|no|one|per|same|a\s+single|any\s+one|any\s+single|no\s+single|not\s+a\s+single|a|the)\s+(?:creator|influencer|channel|person|youtuber|individual|account))\b"
 
 ASK = re.compile(r"^(why|how|what|who|whom|which|when|where|is|are|does|do\s+(?:you|we|they)|did|was|were|will|would|should|has|have|explain|compare|tell\s+me|show\s+me|kyu?n?|kyo|kya|kaun|kaise|kitn[aie])\b")
 WHATIF = re.compile(r"\b(what\s+if|(?:should|shall|can|could)\s+(?:we|i)\s+(?:increase|raise|cut|reduce|lower|add|drop|remove|use|go|make|try|put|spend|limit|cap)|what\s+(?:happens|would\s+happen|changes)\s+(?:if|when)|how\s+about|what\s+about\s+(?:a|using|at|only|no)|would\s+it\s+help\s+to)\b")
@@ -36,9 +36,9 @@ RISKMORE = re.compile(r"\b(bolder|be\s+bold|riskier|more\s+risk\w*|more\s+aggres
 UNDO = re.compile(r"\b(undo|revert|go\s+back|(?:previous|last|earlier|old)\s+(?:plan|version)|pehle\s+wala)\b")
 DROP = (r"(?:remov\w+|drop\w*|delet\w+|exclud\w+|leave\s+out|tak(?:e|ing)\s+out|get\s+rid\s+of|skip|without|ditch|dump|kick\s+out|swap\s+out|lose|cut|don'?t\s+(?:use|want|pay|include|like)|do\s+not\s+(?:use|want|pay|include)"
         r"|not\s+happy\s+with|no\s+more(?!\s+than)|hata\s*(?:o|do|dijiye)?|nikaa?l\s*(?:o|do)?|mat\s+lo)")
-KEEP = r"(?:add\w*|includ\w+|bring\s+(?:in|back)|put\s+(?:in|back)|must\s+have|keep|also\s+use|definitely\s+use|jod\s*(?:o|do)?|rakh\s*(?:o|na)?)"
+KEEP = r"(?:add\w*|includ\w+|bring\s+(?:in|back)|put\s+(?:in|back)|must\s+have|give\s+(?:(?:the|that|their|its|all\s+the)\s+)?(?:money|budget|share|amount|rest)\s+to|keep|also\s+use|definitely\s+use|jod\s*(?:o|do)?|rakh\s*(?:o|na)?)"
 BLANK = dict(kind=None, creators=[], min_creators=None, max_creators=None, max_posts_per_creator=None, max_big_creators=None, max_percent_per_creator=None, max_rupees_per_creator=None, risk="same", remove=[], include=[],
-             add_topics=[], remove_topics=[], set_topics=[], add_avoid=[], cap_creator=[], budget=None)
+             add_topics=[], remove_topics=[], set_topics=[], add_avoid=[], remove_avoid=[], cap_creator=[], budget=None)
 
 
 def num(x):
@@ -53,7 +53,7 @@ def amounts(text):
         word = (m.group(4) or "").lower()
         unit, after = re.sub(r"s$", "", (m.group(3) or m.group(5) or "").lower()), text[m.end():m.end() + 26].lower()
         if text[:m.start()].rstrip().endswith("$") or text[m.start():m.end()].strip().startswith("$") or text[max(0, m.start(2) - 1):m.start(2)] == "$" if m.group(2) else False: continue        # only rupees are understood
-        if re.search(r"\b(?:spent|last\s+(?:year|month|time)|saved?|save|reserve|leave|keep)\b[^.;,]{0,20}$", text[:m.start()].lower()) or re.match(r"[^.;,]{0,20}\b(?:last\s+(?:year|month|time)|in\s+reserve|unspent|aside)\b", after): continue
+        if not re.search(r"\bkeep\s+(?:it|this|that|everything|the\s+(?:total|whole|budget|cost|spend\w*))\b", text[:m.start()].lower()) and re.search(r"\b(?:spent|last\s+(?:year|month|time)|saved?|save|reserve|leave|keep)\b[^.;,]{0,20}$", text[:m.start()].lower()) or re.match(r"[^.;,]{0,20}\b(?:last\s+(?:year|month|time)|in\s+reserve|unspent|aside)\b", after): continue
         if unit in ("million", "mn") and not re.search(r"₹|\brs\b|inr|rupee|budget", text.lower()): continue
         if re.match(r"\s*(?:or\s+more\s+|plus\s+|\+\s*)?(?:%|percent|followers?|subs\w*|impressions?|reach|people|students?|users?|customers?|buyers?|units?|members?|women|men|views?|creators?|influencers?|posts?|videos?|days?|weeks?|times|mark)", after):
             continue
@@ -91,7 +91,7 @@ def approves(low):
     return not re.sub(r"[\s,.!;:-]+", "", re.sub(FILL, " ", OKAY.sub(" ", low)))
 
 
-def understand(text, known=(), limits=None, topics=(), strict=(), current=0):
+def understand(text, known=(), limits=None, topics=(), strict=(), current=0, avoids=()):
     """Returns (what was asked, whether the rules are confident). Nothing the manager did not say is ever filled in."""
     t = re.sub(r"\s+", " ", text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')).strip()
     t = " " + re.sub(r"(?<!\w)['\"]([^'\"]{2,40})['\"](?!\w)", r"\1", t) + " "
@@ -217,7 +217,7 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0):
             r["budget"] = limits.budget + (v if up else -v); continue
         if found and not re.search(r"\bbudget\b", low): continue                                  # money for one named creator cannot be set
         here = re.split(CLAUSE, low[max(0, i - 60):i])[-1]                                            # "nobody over a million, and budget 9 lakh": two separate wishes
-        if re.search(ONE, here) or re.match(rf"\s*(?:{ONE}|(?:per|for\s+each|for\s+any|to\s+any|on\s+any|each)\b)", low[j:j + 45]):
+        if re.search(ONE, here) or re.match(rf"\s*(?:(?:on|to|for|in|with|at)\s+)?(?:{ONE}|(?:per|for\s+each|for\s+any|to\s+any|on\s+any|each)\b)", low[j:j + 45]):
             r["max_rupees_per_creator"] = v
         elif limits and re.search(r"\b(?:by|another|extra|add)\s*(?:exactly|about|around|roughly)?\s*$", low[:i]):
             down = re.search(r"\b(cut\w*|reduc\w+|lower\w*|decreas\w+|down|drop\w*|shrink\w*|trim\w*|slash\w*|less|fall\w*|minus|kam)\b", low[:i])
@@ -247,6 +247,13 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0):
     clean = lambda x: re.sub(tail, "", re.sub(lead, "", x.strip(" .!,?"))).strip(" .!,?")
     split = lambda x: [y for y in (clean(z) for z in re.split(r",|\band\b|\bor\b|&", x)) if 2 < len(y) <= 40 and len(y.split()) <= 4 and not re.search(r"\d", y)]
     named = lambda a, b: any(i < b and a < j for _, i, j in found)
+    # things to stop avoiding, read before "avoid" itself
+    back = (r"\b(?:remove|drop|delete|take|clear)\s+([a-z][a-z ,&'-]*?)\s+(?:from|off|out\s+of)\s+(?:the\s+|my\s+|our\s+)?avoid(?:\s+list|\s+tags?)?\b", r"\b(?:stop|quit|(?:no\s+longer|don'?t|do\s+not|no)\s+(?:need\s+to\s+)?)\s*avoid(?:ing)?\s+([a-z][a-z ,&'-]*?)(?=\s*(?:[.;!,]|\band\b|\bbut\b|any\s*more|now\b|$))", r"\ballow\s+([a-z][a-z &'-]*?)(?=\s*(?:again|now|[.;!,]|\band\b|$))")
+    for q in back:
+        for m in list(re.finditer(q, low)):
+            hit = [a for a in avoids if any(x and (x in a.lower() or a.lower() in x) for x in split(m.group(1)))]
+            if q is back[2] and not hit: continue                     # "allow three posts" is not about something avoided
+            r["remove_avoid"] += hit or split(m.group(1)); low = low.replace(m.group(0), " , ")
     if r["max_big_creators"] is not None: low = low.replace("filter out", "")            # that was about creators, not topics
     shun = (r"\b(?:avoid(?:s|ing)?|stay(?:s|ing)?\s+away\s+from|steer\s+clear\s+of|keep\s+away\s+from|nothing\s+(?:about|on|with|related\s+to)|no\s+(?:content\s+(?:about|on)|mentions?\s+of|references?\s+to)|free\s+(?:of|from)|clean\s+of|filter\s+out"
             r"|(?:doesn'?t|don'?t|does\s+not|do\s+not|not|never)\s+(?:include|mention|contain|touch|cover|show)|exclud(?:e|es|ing)\s+(?:all|any)|(?:without|no)\s+any)\s+([a-z][a-z ,&'-]+)")
@@ -263,9 +270,13 @@ def understand(text, known=(), limits=None, topics=(), strict=(), current=0):
         if m and not re.search(NEG, low[:m.start()]): r["remove_topics"].append(x)
     plain = re.fullmatch(r"\s*(?:also\s+)?(?:add|include)\s+([a-z][a-z -]{2,24}?)\s*(?:too|also|please|as\s+well)?[.!]?\s*", core)
     if plain and not found and not r["add_topics"] and not re.search(r"\b(?:more|creators?|posts?|budget|money|limit|risk|people|names?)\b", core): r["add_topics"] = split(plain.group(1))
+    if not plain:                                                     # "add baking and drop vegetables": each part on its own, in small letters, so not a creator's name
+        for part in re.split(CLAUSE, t.strip()):
+            m = re.fullmatch(r"(?:also\s+)?(?:add|include)\s+([a-z][a-z -]{2,24}?)\s*(?:too|also|please|as\s+well)?", part.strip())
+            if m and not re.search(r"\b(?:more|creators?|posts?|budget|money|limit|risk|people|names?|topics?)\b", part) and not any(n.lower() in part.lower() for n, _, _ in found): r["add_topics"] += split(m.group(1))
     for k in ("add_avoid", "set_topics", "add_topics"): r[k] = [x for x in r[k] if not vague.search(x)]
     r["add_topics"] = [x for x in dict.fromkeys(r["add_topics"]) if x not in r["remove_topics"]]
-    r["add_avoid"] = list(dict.fromkeys(r["add_avoid"]))
+    r["add_avoid"] = [x for x in dict.fromkeys(re.sub(r"^(?:also\s+)?avoid\s+", "", x) for x in r["add_avoid"]) if x not in ("list", "avoid")]
 
     if any(r[k] not in (None, [], "same") for k in r if k not in ("kind", "creators")):
         r["kind"] = "change"
@@ -335,3 +346,14 @@ def bad_sum(text):
     m = re.search(r"\bbudget\s*(?:is|of|to|at|=|:)?\s*(?:₹|rs\.?|inr)?\s*(\d{1,4})\s*(?:rupees?|rs)?\s*(?:$|[.;!?](?!\d)|,(?!\d)|\band\b)", low)
     if m and int(m.group(1)) == 0: return "A budget of zero cannot buy a post. The cheapest post costs ₹5,000."
     if m: return f"₹{m.group(1)} cannot buy a post. Did you mean “budget {m.group(1)} lakh”?" if int(m.group(1)) <= 100 else f"₹{m.group(1)} cannot buy a post. The cheapest one costs ₹5,000."
+
+
+FEW = re.compile(rf"\b(?:under|below|less\s+than|fewer\s+than|up\s*to|at\s*most|max(?:imum)?|not\s+(?:over|above|more\s+than)|no\s+(?:more|bigger)\s+than)\s*(\d[\d,.]*)\s*(lakhs?|lacs?|k|thousand|crores?|millions?|mn|l)?\s*(?:followers?|subs\w*)|(\d[\d,.]*)\s*(lakhs?|lacs?|k|thousand|l)?\s*(?:followers?|subs\w*)\s+se\s+(?:kam|neeche|niche)", re.I)
+
+
+def follower_limit(text):
+    """The most followers a creator may have, if the manager named a figure other than ten lakh (which has its own limit)."""
+    m = FEW.search(text)
+    if not m: return None, text
+    v = int(float((m.group(1) or m.group(3)).replace(",", "").rstrip(".")) * UNIT.get(re.sub(r"s$", "", (m.group(2) or m.group(4) or "").lower()), 1))
+    return (v, text[:m.start()] + " " + text[m.end():]) if v >= 10_000 and v != 1_000_000 else (None, text)

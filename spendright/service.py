@@ -9,7 +9,7 @@ from .config import *
 from .engine import CERTAIN, DOUBT, Engine
 from .planner import CAUTION, best_plan, blend, chance_to_beat, check, most_followed, simulate, solve, twins
 from .replay import bought, compare_plans, lessons, replay, seal
-from .understand import bad_sum, brief_by_rules, brief_limits, not_applied, understand
+from .understand import bad_sum, brief_by_rules, brief_limits, follower_limit, not_applied, understand
 
 LEVELS = [0.0, CAUTION, .5, .75, .95]          # the risk dial, from boldest to most careful; the second level is the tuned default
 NAMES = ["Boldest", "Balanced", "Careful", "More careful", "Most careful"]
@@ -33,21 +33,39 @@ def about(n):
     return inr(round(n / k) * k)
 
 
+def lakh(n): return f"{n / 1e7:.2f} crore" if n >= 1e7 else f"{n / 1e5:.1f} lakh" if n >= 1e5 else about(n)
+
+
+def plain(reason):
+    """A recorded reason without the model's talk about policies and actions."""
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", reason) if not re.match(r"(?:Therefore|Thus|So|Hence|Following)\b|.*\bthe action is\b|I (?:will|reject|limit)\b", x)]
+    return re.sub(r",? (?:and )?which overrides the usual policy[^.]*|The evidence from (?=Campaign Auditor)", "", " ".join(keep)).strip() or reason
+
+
+VAGUE = {"business", "businesses", "product", "products", "brand", "brands", "online", "shop", "shopping", "store", "company", "startup", "marketing", "promotion", "viral", "whatsapp", "something", "thing", "things", "stuff", "sale", "sales", "launch", "campaign"}
+
+
 def many(n, word): return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def an(x): return ("an " if re.match(r"8|11%|18%|under", x) else "a ") + x
 
 
 def pct(x): return "under 1%" if 0 <= x < .005 else f"{round(100 * x)}%"
 
 
-ABOUT_PLAN = re.compile(r"plan|creator|influenc|youtub|channel|budget|money|spen[dt]|rupee|lakh|crore|view|cost|pric|pay|paid|risk|safe|topic|trend|post|video|limit|rule|agent|audit|scout|forecast|predict|estimat|range|low|high|sure|certain|guarantee|trust|fake|follow|subscrib|campaign|brief|brand|product|date|when|start|expect|result|roi|sales|profit|return|approv|chang|cheap|good|best|better|worst|bad|why|who|which|whom|add|remove|drop|include|avoid|replace|swap|undo|reach|audience|data|model|explain|reason|summar|compar|differ|more|less|fewer|kyu|kyon|kaun|kitn|paisa|hata|jod|kam|zyada|chahiye|percent|half|double|quarter|value|number|fit|suit|disagree|won|top|biggest|small|long|next|happen|wrong|fail|miss|chance|likely")
+ABOUT_PLAN = re.compile(r"plan|creator|influenc|youtub|channel|budget|money|spen[dt]|rupee|lakh|crore|view|cost|pric|pay|paid|risk|safe|topic|trend|post|video|limit|rule|agent|audit|scout|forecast|predict|estimat|range|low|high|sure|certain|guarantee|trust|fake|follow|subscrib|campaign|brief|brand|product|date|when|start|expect|result|roi|sales|profit|return|approv|chang|cheap|good|best|better|worst|bad|why|who|which|whom|add|remove|drop|include|avoid|replace|swap|undo|reach|audience|data|model|explain|reason|summar|compar|differ|more|less|fewer|kyu|kyon|kaun|kitn|paisa|hata|jod|kam|zyada|chahiye|percent|half|double|quarter|value|number|fit|suit|disagree|won|top|biggest|small|long|next|happen|wrong|chose|choos|pick|decid|target|learn|lesson|work|earn|fail|miss|chance|likely")
 
 
-class Session:
+from .answers import Answers
+
+
+class Session(Answers):
     def __init__(self, engine, d, use_llm=True):
         self.eng, self.d, self.use_llm = engine, d, use_llm
         self.id = uuid.uuid4().hex[:12]
         self.brief, self.limits, self.caution = Brief(), Limits(), CAUTION
-        self.exclude, self.force, self.most, self.cache, self.verdicts = set(), {}, {}, None, {}
+        self.exclude, self.force, self.most, self.cache, self.verdicts, self.ceiling = set(), {}, {}, None, {}, None
         self.history = []
         self.meter, self.version, self.approved, self.result, self.replayed, self.before = llm.Meter(), 0, None, None, None, None
 
@@ -64,22 +82,28 @@ class Session:
             b = llm.read_brief(text, self.meter)
         except llm.LLMError:
             b, self.read_by = brief_by_rules(text, list(SEEDS) + [w for v in SEEDS.values() for w in v], self.eng.trends.topics), "written rules (language model unavailable)"
+        b["topics"] = [t for t in b["topics"] if t not in VAGUE and not re.match(r"(?:no|not|without|avoid)\b", t)]
+        b["avoid"] = list(dict.fromkeys(y for y in (re.sub(r"\s+(?:recipes?|videos?|content|channels?|creators?|posts?|people|topics?)$", "", x) for x in b["avoid"]) if y not in ("recipe", "recipes", "videos", "content", "channels", "creators")))
         guess = None
         if not b["topics"]:                                      # no topic named: try the most specific word the data knows, and say so
             T = self.eng.text
+            trade = re.search(r"\b([a-z]{4,})\s+(?:business|shop|store|brand|start-?up|company|stall|cafe|factory)\b", text.lower())
+            if trade and trade.group(1) in T.vocab and trade.group(1) not in VAGUE: guess = trade.group(1); b["topics"] = [guess]
             words = {w: T.creators_using[T.vocab[w]] for w in re.findall(r"[a-z]{4,}", re.split(r"\b(?:avoid|no|not|without|don'?t|for)\b", text.lower())[0]) if w in T.vocab and not llm.PEOPLE.fullmatch(w) and not re.match(r"launch|sell|promot|advertis|market|campaign|brand|product|budget|lakh|crore|rupee|want|need|best|cheap|premium|quality", w)}
             words = {w: n for w, n in words.items() if 20 <= n <= 400}
-            if words: guess = min(words, key=words.get); b["topics"] = [guess]
+            if words and not guess: guess = min(words, key=words.get); b["topics"] = [guess]
         if not b["topics"]:
             raise ValueError("I could not find a topic in that brief. Name at least one, such as skincare, gaming or cooking.")
         fresh = [t for t in b["topics"] if t not in SEEDS]
-        self.brief = Brief(b["brand"], b["goal"], b["audience"], b["topics"], b["avoid"], llm.keywords(fresh, self.meter) if fresh and self.use_llm else {})
+        self.brief = Brief(b["brand"], b["goal"], b["audience"], b["topics"], b["avoid"], self._words(fresh))
         budget = llm.rupees(rest)                                # a sum meant for one creator is not the budget
         if (asked["max_rupees_per_creator"] or 0) >= (budget or self.limits.budget):      # a cap as large as the whole budget is really the budget
             budget, asked["max_rupees_per_creator"] = budget or asked["max_rupees_per_creator"], None
+        if self.brief.brand.lower().strip() in VAGUE | {"", "a campaign"}: self.brief = replace(self.brief, brand=self.brief.topics[0].capitalize())
         if budget and budget < 5_000: raise ValueError(f"A budget of ₹{inr(budget)} cannot buy a post. The cheapest one costs ₹5,000.")
         if budget: self.limits = replace(self.limits, budget=budget)
         done, cannot = self._change(dict(asked, kind="change"))
+        done = [x for x in done if not re.match(r"(?:added|removed) topic", x)]
         self.notes = ([f"Limits taken from your brief: {'; '.join(done)}."] if done else []) + [x for x in cannot if "already" not in x]
         if guess: self.notes.insert(0, f"Your brief names no topic, so I looked for creators who post about “{guess}”. Add a topic, such as skincare or gaming, if that is not right.")
 
@@ -102,7 +126,7 @@ class Session:
                 v = llm.settle(c, why, self.meter) if self.use_llm else dict(self.eng.rule_arbiter(c, why), by="written rule")
                 self.verdicts[c["cid"]] = v
             return dict(self.verdicts[c["cid"]])
-        r = self.eng.plan(self.brief, self.d, self.limits, self.caution, arbiter, exclude=self.exclude, force=self.force, cands=cands, most=self.most)
+        r = self.eng.plan(self.brief, self.d, self.limits, self.caution, arbiter, exclude=self.exclude | {c["cid"] for c in cands if self.ceiling and c["followers"] > self.ceiling}, force=self.force, cands=cands, most=self.most)
         self.version += 1
         self.approved = self.replayed = None
         self.plan, self.caps = r["plan"], r["caps"]
@@ -124,8 +148,8 @@ class Session:
             up = [t for t in c["topics"] if t["growth"] >= 1.05]
             if c["trend"] > .3 and up: out.append("Trend Scout expects more posts about " + " and ".join(f"“{t['topic']}”" for t in up[:2]) + " in the next four weeks, so the subject is timely.")
             elif c["trend"] < -.3: out.append("Trend Scout expects fewer posts on their main topics in the next four weeks.")
-        out.append(f"Published {many(c['posts28'], 'post')} in the last 28 days, so the brand's posts are likely to go out." if c["publish"][0] > .9 else f"Only a {pct(c['publish'][0])} chance they post at all in the next 28 days.")
-        out.append(f"Numbers look sound ({pct(c['doubt'])} chance of a problem)." if c["doubt"] < .25 else f"The auditor sees a {pct(c['doubt'])} chance of a problem.")
+        out.append(f"Published {many(c['posts28'], 'post')} in the last 28 days, so the brand's posts are likely to go out." if c["publish"][0] > .9 else f"Only {an(pct(c['publish'][0]))} chance they post at all in the next 28 days.")
+        out.append(f"Numbers look sound ({pct(c['doubt'])} chance of a problem)." if c["doubt"] < .25 else f"The auditor sees {an(pct(c['doubt']))} chance of a problem.")
         return out
 
     def _recent(self, cid, n=12):
@@ -136,8 +160,8 @@ class Session:
 
     def _report(self, r, seconds):
         cands, plan, cost = r["cands"], r["plan"], 0
-        base = dict(id=self.id, version=self.version, brief=self.brief.dict(), limits=asdict(self.limits), caution=self.caution, risk_level=LEVELS.index(self.caution), date=iso(self.d), can_replay=self.d + 27 <= self.eng.store.last_day, ends=iso(self.d + 27), status=r["status"], candidates=len(cands),
-                    unknown_topics=self.cache[3], decisions=r["decisions"], caveat=CAVEAT, read_by=self.read_by, can_undo=bool(self.history), rising=[{k: v for k, v in x.items() if k != "actual"} for x in self.eng.rising(self.cache[1][0], self.d)], seconds=round(seconds, 1), llm=self.meter.cost())
+        base = dict(id=self.id, version=self.version, brief=self.brief.dict(), limits=dict(asdict(self.limits), **(dict(max_followers=self.ceiling) if self.ceiling else {})), caution=self.caution, risk_level=LEVELS.index(self.caution), date=iso(self.d), can_replay=self.d + 27 <= self.eng.store.last_day, ends=iso(self.d + 27), status=r["status"], candidates=len(cands),
+                    unknown_topics=self.cache[3], decisions=[dict(d, reason=plain(d["reason"])) for d in r["decisions"]], caveat=CAVEAT, read_by=self.read_by, can_undo=bool(self.history), rising=[{k: v for k, v in x.items() if k != "actual"} for x in self.eng.rising(self.cache[1][0], self.d)], seconds=round(seconds, 1), llm=self.meter.cost())
         if not plan:
             tip = "" if len(cands) >= self.limits.min_creators else f" Our data has {many(len(cands), 'creator')} who truly fit {' and '.join(self.brief.topics)}. Any plan would have to use people who do not suit your product, so we would rather say no. Try a broader or related topic."
             return dict(base, ok=False, status=(r["status"] + tip).strip(), lines=[], rejected=[], would_change=[], total=None, notes=self.notes)
@@ -163,6 +187,7 @@ class Session:
         for c in rest[:6]:
             d = fate.get(c["cid"])
             if c["cid"] in self.exclude: why = "You asked to leave this creator out."
+            elif self.ceiling and c["followers"] > self.ceiling: why = f"They have more followers than your limit of {inr(self.ceiling)}."
             elif c["doubt"] >= CERTAIN or (d and d["action"] == "reject"): why = (d["reason"] if d else "The auditor is almost certain something is wrong with the numbers, so the system never backs them.")
             else:
                 forced, st = solve(cands, self.limits, self.caution, r["caps"], {**self.force, c["cid"]: 1})
@@ -231,7 +256,8 @@ class Session:
             if who["company"]: s.append("Not considered: this is a company's own channel, not a creator a brand can hire.")
             elif a < FIT_SHARE: s.append(f"Not considered: only {pct(a)} of their recent posts are on the brief's topics, and the rule needs at least {pct(FIT_SHARE)}.")
             elif b > AVOID_SHARE: s.append(f"Not considered: {pct(b)} of their recent posts touch something the brief says to avoid (the most allowed is {pct(AVOID_SHARE)}).")
-            else: s.append("Not considered: they published fewer than 3 posts in the last 28 days, so bought posts might never appear.")
+            elif (n := self._posts28(cid)) < 3: s.append(f"Not considered: they published {many(n, 'post')} in the last 28 days and the rule needs 3, so bought posts might never appear.")
+            else: s.append("Not considered: many creators post about these topics, and this one was not among the closest or their titles did not clearly suit the brief.")
             return " ".join(s)
         rate = lambda x, k: self._value(x, k) / (k * x["price"]) * 1000
         if line:
@@ -268,7 +294,7 @@ class Session:
         else:
             s += ["Strongest creators left out: " + "; ".join(f"{x['name']}: {x['why']}" for x in R["rejected"][:4]), "What would change the plan: " + " ".join(R["would_change"][:4])]
             s.append("Topics expected to grow: " + ", ".join(x["topic"] for x in R["rising"][:5]) + ".")
-            if R["decisions"]: s.append("Disagreements settled: " + " ".join(f"{d['name']}: {d['action']}, because {d['reason']}" for d in R["decisions"][:4]))
+            if R["decisions"]: s.append("Disagreements settled: " + " ".join(f"{d['name']}: {dict(back='kept', limit='one post at most', reject='not paid')[d['action']]}. {plain(d['reason'])}" for d in R["decisions"][:4]))
         return "\n".join(s)
 
     def listen(self, message):
@@ -278,7 +304,8 @@ class Session:
         known = shown + [c["name"] for c in cands] + [self.eng.store.C[int(c)]["name"] for c in self.eng.people if message.strip().endswith("?")]
         T = self.eng.text
         everyday = {n for n in set(known) if n.lower() in T.vocab and T.creators_using[T.vocab[n.lower()]] >= 60}      # names that are also ordinary words
-        kw = dict(known=known, limits=self.limits, topics=self.brief.topics, strict=everyday, current=len(R["lines"]))
+        message = self._full_names(message, everyday)
+        kw = dict(known=known, limits=self.limits, topics=self.brief.topics, strict=everyday, current=len(R["lines"]), avoids=self.brief.avoid)
         m, sure = understand(message, **kw)
         self.left = not_applied(message, m, **kw) if m["kind"] == "change" else []
         if sure or not self.use_llm:
@@ -294,10 +321,13 @@ class Session:
         """Returns dict(reply, plan or None, figures, checked)."""
         note("Reading your message")
         self.left = []
+        if direct := self.direct(message): return direct
         if quick := self._simple(message, note): return quick
-        if re.search(r"\b(?:cheaper|less\s+expensive|too\s+(?:expensive|costly)|cost\s+less|sasta)\b", message, re.I) and not re.search(r"\d", message):
+        if not re.search(r"\b(?:why|than|when)\b|\?", message, re.I) and re.search(r"\b(?:cheaper|less\s+expensive|too\s+(?:expensive|costly)|cost\s+less|sasta)\b", message, re.I) and not re.search(r"\d", message):
             b = self.limits.budget
             return dict(reply=f"To spend less, give me a budget, for example “Set the budget to ₹{inr(b * .8)}”. The plan now uses ₹{inr(self.result['total']['cost'])}." if self.result["ok"] else "Tell me the budget you have.", plan=None, checked="")
+        most, rest = follower_limit(message)
+        if most and most != self.ceiling: return self._cap_followers(most, rest, note)
         m = self.listen(message)
         if m["kind"] == "approve":
             return self.approve() if self.result["ok"] else dict(reply="There is no valid plan to approve yet.", plan=None, checked="")
@@ -305,6 +335,8 @@ class Session:
             return self.undo(note)
         ids = [(n, self.find(n)) for n in dict.fromkeys(m["creators"] + m["remove"] + m["include"])]
         named, unknown = [c for _, c in ids if c is not None][:3], [n for n, c in ids if c is None]
+        if m["kind"] == "change" and isinstance(m["budget"], int) and 5_000 <= m["budget"] < self.limits.budget / 2 and not re.search(r"budget|total|overall|spend|paisa|half|quarter|%|percent|cut|reduce|lower|trim", message, re.I):
+            return dict(reply=f"Do you mean the whole budget, or the most for one creator? Say “budget ₹{inr(m['budget'])}” or “at most ₹{inr(m['budget'])} per creator”. Nothing has changed yet.", plan=None, checked="")
         if m["kind"] == "change":
             before = self._state()
             done, cannot = self._change(m)
@@ -326,8 +358,6 @@ class Session:
         if unknown and not named:
             return dict(reply=f"{' and '.join(unknown)} {'is' if len(unknown) == 1 else 'are'} not in our data, so I cannot say anything about them. The plan is chosen from {inr(len(self.eng.people))} creators we have history for.", figures=[], plan=None, checked="looked up by name")
         note("Checking the facts")
-        figures = [self.explain(c) for c in named] or self._relevant(message)
-        names = [x["name"] for x in self.result["lines"] + self.result["rejected"]] + [self.eng.store.C[c]["name"] for c in named]
         if re.search(r"\bagents?\b|disagree|\bwho\s+won\b", message, re.I) and not named:                 # small models mix up agents and creators, so this is answered from the record
             D = self.result["decisions"]
             return dict(reply="These are the cases where the agents disagreed, and how each was settled." if D else "The agents did not disagree on anyone close to this plan.", figures=[f"{d['name']}: {d['conflict']}. Decision: {dict(back='kept', limit='one post at most', reject='not paid')[d['action']]}. {d.get('stake', '')}".strip() for d in D], plan=None, checked="taken from the plan's record")
@@ -335,8 +365,7 @@ class Session:
             seen = [c["doubt"] for c in self.cache[2] if c["cid"] in named]          # trust is about evidence, so the language model does not get to say yes
             head = "They are not among the candidates for this brief, so I have no view to share." if not seen else "The auditor found nothing wrong, but that is not proof." if max(seen) < .25 else "Be careful: the auditor has doubts."
             return dict(reply=head, figures=[self._trust(c) for c in named], plan=None, checked="taken from the auditor's record")
-        text = llm.answer(message, self.facts(named), names, self.meter) if self.use_llm else None
-        return dict(reply=text or "Here is what the plan data says.", figures=figures, plan=None, checked="figures come straight from the plan, not the language model")
+        return self.from_facts(message, named)
 
     def _simple(self, message, note):
         """Messages that need no model: greetings, starting again, impossible sums and things that are not about the plan."""
@@ -357,6 +386,19 @@ class Session:
         if not ABOUT_PLAN.search(low) and not any(n.lower() in message.lower() for n in [x["name"] for x in (self.result["lines"] + self.result["rejected"])]) and understand(message, limits=self.limits, topics=self.brief.topics)[0]["kind"] in (None, "question"):
             known = [c["name"] for c in self.cache[2]]
             if not understand(message, known=known, limits=self.limits, topics=self.brief.topics)[0]["creators"]: return tell("I can only help with this spending plan. Ask about a creator, the money, the risk or the topics, or tell me what to change.")
+
+    def _cap_followers(self, most, rest, note):
+        """"Only creators under 5 lakh followers", on its own or with other changes."""
+        before, old, big = self._state(), self.result, 0
+        m = self.listen(rest) if re.search(r"\d|budget|topic|remove|add|avoid|risk|post", rest, re.I) else None
+        done, cannot = self._change(m) if m and m["kind"] == "change" else ([], [])
+        self.ceiling = most
+        new = self._try_build(before, note)
+        if not new["ok"]:
+            self._put_back(); return dict(reply=f"I tried: no creator above {inr(most)} followers. {new['status']} I kept the previous plan.", plan=None, checked="")
+        self.history.append(before); new["can_undo"] = True
+        big = sum(c["followers"] > most for c in self.cache[2])
+        return dict(reply=self._diff(old, new, done + [f"no creator above {inr(most)} followers, which rules out {many(big, 'candidate')}"]) + (" " + " ".join(cannot) if cannot else "") + self._gone(), plan=new, checked="all figures come from the planner")
 
     def _gone(self):
         return " Your earlier approval no longer applies: approve the new plan when you are happy." if self._safe[1]["approved"] else ""
@@ -383,7 +425,7 @@ class Session:
 
     # ---- undo ----------------------------------------------------------------------------------------
     def _state(self):
-        return dict(brief=self.brief, limits=self.limits, caution=self.caution, exclude=set(self.exclude), force=dict(self.force), most=dict(self.most))
+        return dict(brief=self.brief, limits=self.limits, caution=self.caution, exclude=set(self.exclude), force=dict(self.force), most=dict(self.most), ceiling=self.ceiling)
 
     def undo(self, note=lambda s: None):
         if not self.history:
@@ -423,7 +465,7 @@ class Session:
         L, done, cannot = self.limits, [], []
         if m["budget"] is not None:
             if m["budget"] < 5_000: cannot.append("That budget is too small to buy a single post.")
-            elif m["budget"] != L.budget: L = replace(L, budget=m["budget"]); done.append(f"budget is now ₹{inr(m['budget'])}")
+            elif m["budget"] != L.budget: L = replace(L, budget=m["budget"]); done.append(f"budget is now ₹{inr(m['budget'])}" + (f", with at most ₹{inr(L.cap)} per creator" if m["max_percent_per_creator"] is None and not m["max_rupees_per_creator"] else ""))
             else: cannot.append(f"The budget is already ₹{inr(L.budget)}.")
         want = m["min_creators"]
         if want == "more": want = len(self.result["lines"]) + 2
@@ -473,13 +515,18 @@ class Session:
             elif cand is None: cannot.append(f"{self.eng.store.C[c]['name']} cannot be added. " + self.explain(c).split("Not considered: ")[-1].capitalize())
             elif cand["doubt"] >= CERTAIN or self.verdicts.get(c, {}).get("action") == "reject": cannot.append(f"{cand['name']} cannot be added: the auditor sees a {pct(cand['doubt'])} chance that something is wrong with their numbers.")
             elif cand["price"] > L.cap: cannot.append(f"{cand['name']} cannot be added: one post costs ₹{inr(cand['price'])}, more than the ₹{inr(L.cap)} allowed for one creator.")
+            elif any(x["cid"] == c for x in self.result["lines"]) and c not in self.exclude: cannot.append(f"{cand['name']} is already in the plan. Money that is freed goes to whoever earns the most views for it.")
             else: self.force[c] = 1; self.exclude.discard(c); done.append(f"{cand['name']} is included")
         low = lambda xs: list(dict.fromkeys(x.strip().lower() for x in xs if x.strip()))
         have, av = self.brief.topics, [t for t in low(m["add_avoid"]) if t not in self.brief.avoid]
         topics = low(m["set_topics"]) or [t for t in have if t not in low(m["remove_topics"])] + [t for t in low(m["add_topics"]) if t not in have]
         fresh = [t for t in topics if t not in have and t not in SEEDS]
-        words = dict(self.brief.words, **(llm.keywords(fresh, self.meter) if fresh and self.use_llm else {}))
+        words = dict(self.brief.words, **self._words(fresh))
         known = expand(Brief(topics=topics, words=words), self.eng.text)[0]
+        cannot += [f"“{t}” is already a topic." for t in low(m["add_topics"]) if t in have]
+        for t in low(m["remove_avoid"]):
+            if t in self.brief.avoid: self.brief = replace(self.brief, avoid=[a for a in self.brief.avoid if a != t]); done.append(f"no longer avoiding {t}")
+            else: cannot.append(f"The plan is not avoiding “{t}”.")
         for t in topics:
             if t not in known: cannot.append(f"No creator in the data talks about “{t}”.")
         topics = [t for t in topics if t in known]
@@ -496,6 +543,7 @@ class Session:
         if not b["ok"]: return s + " " + b["status"]
         A, B = {x["cid"]: x for x in a["lines"]}, {x["cid"]: x for x in b["lines"]}
         t = b["total"]
+        if a["ok"] and {(x["cid"], x["posts"]) for x in a["lines"]} == {(x["cid"], x["posts"]) for x in b["lines"]}: return s + f" The best plan is still the same: {many(t['creators'], 'creator')} for ₹{inr(t['cost'])}, about {about(t['expected'])} views."
         s += f" The new plan spends ₹{inr(t['cost'])} on {t['creators']} creators and expects about {about(t['expected'])} views (low {about(t['low'])}, high {about(t['high'])})."
         if a["ok"]: s += f" The previous plan expected about {about(a['total']['expected'])}."
         inn, outn = [B[c]["name"] for c in B if c not in A], [A[c]["name"] for c in A if c not in B]
@@ -598,10 +646,9 @@ class Session:
         r["seal"], r["lessons"] = self.seal, lessons(r, about, inr, careful)
         note("Writing the debrief")
         rival = r["race"][1]["total"]
-        verdict = "The plan earned " + ("far more" if r["total"] > 1.5 * rival else "more" if r["total"] > rival else "less") + " than simply paying the most-followed creators. The total was " + ("inside the forecast range." if r["inside"] else "above the forecast range." if r["total"] > r["high"] else "below the forecast range.")
-        words = "\n".join(f"{x['kind']}: {x['text']}" for x in r["lessons"][:4] if x["cids"])
-        names = [x["name"] for x in r["lines"]] + ([r["missed"]["name"]] if r["missed"] else [])
-        r["verdict"], r["advice"] = verdict, (llm.debrief(words, names, self.meter) if self.use_llm and words else None)
+        gap = "far more than" if r["total"] > 1.5 * rival else "more than" if r["total"] > rival else "less than"
+        verdict = f"{lakh(r['total'])} views, against {lakh(r['expected'])} expected. That is {gap} the {lakh(rival)} from simply paying the most-followed creators, and " + ("inside our forecast range." if r["inside"] else "above our forecast range." if r["total"] > r["high"] else f"below our forecast range, which started at {lakh(r['low'])}.")
+        r["verdict"], r["advice"] = verdict, None
         if not hasattr(self, "off") or self.off_version != self.version: self.without()
         at = {c["cid"]: c for c in cands}
         r["without"] = {a: sum(sum(at[c]["actual"][:k]) for c, k in p if c in at) for a, p in self.off.items()}

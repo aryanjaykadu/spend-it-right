@@ -47,7 +47,7 @@ class Store:
 
     def __init__(self, creators, posts, weekly, tags=None):
         self.creators = creators
-        self.C = {r["cid"]: r for r in creators.iter_rows(named=True)}
+        self.C = {r["cid"]: dict(r, name=r["name"].replace("\ufffd", "").strip() or r["name"]) for r in creators.iter_rows(named=True)}
         self.cids = np.array(sorted(self.C))
         self.weekly = weekly
         self.cid = posts["cid"].to_numpy()

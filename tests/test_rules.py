@@ -131,14 +131,12 @@ def test_money_is_read_correctly():
         assert rupees(s) == n, s
 
 
-def test_language_model_may_not_write_figures(monkeypatch):
+def test_language_model_only_points_at_facts(monkeypatch):
     assert stray_digits("They reach 2,00,000 views, a 35% gain.") == ["2,00,000", "35"]
     assert stray_digits("Studio 24 was left out for weaker value.", ["Studio 24"]) == []
-    said = iter(["About 50,000 views.", "Far more views than usual."])
-    monkeypatch.setattr(llm, "ask", lambda *a, **k: {"answer": next(said)})
-    assert llm.answer("why?", "facts") == "Far more views than usual."
-    monkeypatch.setattr(llm, "ask", lambda *a, **k: {"answer": "It earns 9 times more."})
-    assert llm.answer("why?", "facts") is None
+    say = lambda **d: monkeypatch.setattr(llm, "ask", lambda *a, **k: d)
+    say(answered=True, facts=[2, 9, 2, 0, 1]); assert llm.pick("why?", ["a", "b", "c"]) == [1, 0]          # facts that do not exist are ignored
+    say(answered=False, facts=[1]); assert llm.pick("why?", ["a"]) == []
 
 
 def test_model_slips_are_corrected(monkeypatch):
@@ -252,3 +250,19 @@ def test_a_runaway_solver_is_stopped_and_replaced():
         assert r.late and r.x is None and time.time() - t < 10
     finally: solver.GRACE = grace
     assert np.array_equal(solver.milp(c, **k).x, want)          # a new helper takes over
+
+
+@pytest.mark.parametrize("text,want", [
+    ("remove alcohol from the avoid list", dict(remove_avoid=["alcohol"])), ("stop avoiding pranks", dict(remove_avoid=["pranks"])), ("we no longer need to avoid politics", dict(remove_avoid=["politics"])), ("allow alcohol again", dict(remove_avoid=["alcohol"])),
+    ("remove gambling from the avoid list and also avoid pranks", dict(remove_avoid=["gambling"], add_avoid=["pranks"])), ("avoid politics", dict(add_avoid=["politics"])),
+    ("dont spend more than 90k on anyone", dict(max_rupees_per_creator=90000)), ("kisi ko bhi 50k se zyada mat do", dict(max_rupees_per_creator=50000)), ("never give any one more than 80k", dict(max_rupees_per_creator=80000)),
+    ("add baking and drop vegetables, and keep it under 60 thousand", dict(add_topics=["baking"], remove_topics=["vegetables"], budget=60000)), ("take out TJack Survival and give the money to Bushradical", dict(remove=["TJack Survival"], include=["Bushradical"])),
+])
+def test_what_the_strict_judge_typed(text, want):
+    r, _ = understand(text, known=["TJack Survival", "Bushradical"], limits=Limits(), topics=["camping", "vegetables"], current=7, avoids=["alcohol", "gambling", "politics", "pranks"])
+    assert {k: v for k, v in r.items() if v not in (None, [], "same") and k not in ("kind", "creators")} == want
+
+
+def test_follower_limits():
+    from spendright.understand import follower_limit
+    assert [follower_limit(x)[0] for x in ("only creators under 5 lakh followers", "5 lakh followers se kam", "nobody above a million followers", "at most 2 creators with 10,00,000 or more followers", "budget 5 lakh", "max 50k subscribers")] == [500000, 500000, None, None, None, 50000]
