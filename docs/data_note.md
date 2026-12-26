@@ -27,7 +27,7 @@ Files used: `df_channels_en.tsv.gz` (channel list and follower counts), `df_time
 
 Total: 2,645,995 posts. By band: 3,925 creators with 10,000 to 49,999 followers, 2,477 with 50,000 to 249,999, 1,137 with 250,000 to 999,999, and 461 with 1,000,000 or more.
 
-**How creators were chosen.** Only posts before 15 April 2019 were used, which is before every tuning and test period: at least 40 posts since January 2017, at least 12 months between first and last, at least 5 in the previous 180 days, and no more than 3,000 posts in total (to leave out automated channels; this one count covers the whole period). We left out Music, News & Politics, Nonprofits & Activism, and Film & Animation, because those channels are mostly labels, broadcasters and organisations rather than creators a brand would hire.
+**How creators were chosen.** We checked activity and history before 15 April 2019, ahead of the main rehearsal and final scoring windows. Creators needed at least 40 posts since January 2017, at least 12 months between first and last, at least 5 in the previous 180 days, and no more than 3,000 posts in total (to leave out automated channels; this one count covers the whole period). We left out Music, News & Politics, Nonprofits & Activism, and Film & Animation, because those channels are mostly labels, broadcasters and organisations rather than creators a brand would hire.
 
 **Company channels.** 1,268 of the 8,000 channels belong to companies (MediaTek, Ducati, Parks Canada), which a brand cannot hire. A language model labelled every channel from its name, category and four titles published before 15 April 2019. It got 37 of 39 channels we checked by hand right. These channels still help train the models, but they are left out of every plan and every baseline. The list is frozen with the code.
 
@@ -47,7 +47,7 @@ Results were collected over 26 days, so we count back 30 days from the **first**
 | Plan dates | 5, 12, 19 and 26 August, 2 September 2019 |
 
 - Random seed: **2027**
-- Unseen creators: 800 (10%), listed in `docs/unseen_creators.txt`
+- We reserved 800 creators (10%) for evaluation and listed them in `docs/unseen_creators.txt`. In rehearsal, 716 of them had eligible posts (13,751 posts in total). The other group contributed 129,497 eligible posts from 6,476 creators.
 - The final test posts (139,290) sit in a separate file that the code refuses to open until a commit is frozen on Day 12.
 - Until then we rehearse on the same pipeline moved 8 weeks earlier (train to 14 April, tune 15 April to 9 June, test 10 June to 4 August 2019).
 
@@ -61,3 +61,4 @@ Results were collected over 26 days, so we count back 30 days from the **first**
 6. **Deleted videos are missing**, which makes the past look slightly better than it was.
 7. **No audience data.** We make no claims about viewers' age or location.
 8. **YouTube only.** Results may not carry over to other platforms.
+9. **Titles can change.** The dataset records titles as collected in late 2019. A creator may have renamed a video after publication. We cannot reconstruct the original title, so a title may carry some hindsight.

@@ -41,11 +41,13 @@ Then open http://127.0.0.1:8000. Before the Day 12 freeze it uses rehearsal date
 
 **As an app.** In Edge or Chrome, open Customise and choose *Install Spend It Right*; it then opens in its own window with its own icon. To use it on a phone on the same Wi-Fi, start it with `python -m spendright.server --phone` and open the address it prints, which holds a key that changes at every start. On an iPhone, use Share, then *Add to Home Screen*. The planning still runs on your computer. Sounds and vibration can be switched off in Customise; iPhones may not allow web apps to vibrate.
 
+**By voice.** Tap the microphone to question or change the plan by speaking, and choose *Hear the agents argue* on the Agents page to listen to the three agents debate one creator, using only recorded figures. Speech recognition is the browser's own service: it needs internet and may send the recording to Google, Microsoft or Apple. Typing always works.
+
 If the language model is not running, the app still works: written rules read the brief, settle disagreements and answer with plain figures.
 
 ## Report, video and checks
 
-These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ffmpeg and Windows. Start the app first for the last four.
+These need `pip install playwright pypdf`, Microsoft Edge and, for the video, ffmpeg and Windows. Start the app before recording the video or running the walkthrough, browser edge cases and customisation tests.
 
 ```
 python scripts/make_report.py dev
@@ -54,8 +56,11 @@ python scripts/make_video.py
 python tests/walkthrough.py pictures
 python tests/browser_edges.py
 python tests/customise.py
-python tests/feel.py
+python tests/feel.py sound-check
+python tests/voice.py
 ```
+
+For a silent recording, run `python scripts/make_video.py --silent`. The recorder replaces creator names with aliases, refreshes the three report screenshots and writes the captioned demo, a silent copy and a timed script in `dist/voiceover/`. Rebuild the report and slides after changing the screenshots. To add your own narration, run `python scripts/add_voice.py path-to-recording.wav`.
 
 ## How it works
 
@@ -82,10 +87,9 @@ python tests/feel.py
 The last 8 weeks (5 August to 29 September 2019) are in a separate file that the code will not open until Day 12:
 
 1. `python -m spendright.train final`
-2. Commit everything and submit the commit ID.
+2. Commit everything and submit the commit ID. Wait for confirmation of submission before continuing.
 3. `python scripts/freeze.py --yes`
 4. `python -m spendright.evaluate final`
-
 5. `python scripts/make_report.py final`
 
 After step 3, change nothing in the code or models.
@@ -95,6 +99,6 @@ After step 3, change nothing in the code or models.
 - **Data:** YouNiverse by Manoel Horta Ribeiro and Robert West, CC BY 4.0, doi:10.5281/zenodo.4650046. See `docs/data_note.md`.
 - **Models:** LightGBM, scikit-learn ridge regression and truncated SVD, all trained by us; Qwen 3.5 4B (Apache 2.0) through Ollama.
 - **Libraries:** see `requirements.txt`; Material Web, Material Color Utilities and Material Symbols (Apache 2.0), Roboto Flex (OFL), Lit (BSD).
-- **AI coding tool:** Claude Code.
+- **AI assistance** from Claude Code and ChatGPT (OpenAI Codex) for code, tests, documentation and presentation materials.
 
 Past posts suggest what may work; they do not prove what will.
