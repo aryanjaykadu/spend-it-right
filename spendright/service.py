@@ -185,7 +185,7 @@ class Session(Answers):
         for i, k in plan:
             c = cands[i]; live = sum(c["publish"][:k])
             one = simulate([(i, k)], cands)
-            lines.append(dict(cid=c["cid"], channel=c["channel"], name=c["name"], url=f"https://www.youtube.com/channel/{c['channel']}", category=c["category"], followers=c["followers"], band=BANDS[band(c["followers"])], posts=k, price=c["price"],
+            lines.append(dict(cid=c["cid"], channel=c["channel"], name=c["name"], url=f"https://www.youtube.com/channel/{c['channel']}" if c["channel"] else "", category=c["category"], followers=c["followers"], band=BANDS[band(c["followers"])], posts=k, price=c["price"],
                               cost=c["price"] * k, expected=c["per_post"] * live, low=min(one["low"], c["per_post"] * live), high=max(one["high"], c["per_post"] * live), usual=c["usual"], ratio=c["ratio"], doubt=c["doubt"], trend=c["trend"], fit=c["fit"], topics=c["topics"], angle=c["angle"] if c["angle"] and c["angle"]["topic"] not in MAKERS else None,
                               recent=self._recent(c["cid"]), proof=self.eng.proof(self.cache[1][0], c["cid"], self.d), reasons=self._why(c)))
         cost = sum(x["cost"] for x in lines); sim = simulate(plan, cands)

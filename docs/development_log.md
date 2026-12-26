@@ -25,3 +25,9 @@ Results we saw while building, kept because they changed the system. They came f
 | 26 Dec 2026 | One rehearsal run after both changes | +5.5% over our own planner (+0.6% to +10.7% resampling products; –1.7% to +13.5% resampling dates too, so not proven); 66% of totals inside their range, 21% above it and 13% below | Kept, whatever it showed. The range problem on these weeks is not solved |
 | 26 Dec 2026 | Influencer Intel with new inputs (how the creator's own similar titles did, wider history) and averaged models, chosen on three earlier periods | Error on later posts, old and new: November 2018 to January 2019 0.740 and 0.709; April to June 2019 0.700 and 0.669; rehearsal weeks, looked at once after choosing, 0.698 and 0.669. Unseen creators in rehearsal 0.662 and 0.631 | Adopted |
 | 26 Dec 2026 | Does the new model see the future? For 600 predictions, every result, title and channel count not yet known was replaced by noise | No input changed. As a control, changing one known result was noticed for 20 of 20 creators | Kept the test in `tests/` |
+
+## Two more checks before submission
+
+We trained a LightGBM correction on older cached post forecasts. It learns from errors at least seven days old and excludes all 800 held-out creators. In the two subsequent early windows, mean absolute log error fell from 0.69289 to 0.69108 and from 0.66863 to 0.66542. These are small improvements of 0.26% and 0.48%. We kept the original planner because the experiment does not establish that a revised forecast produces better purchases. Run `python scripts/early_residuals.py PATH_TO_FORECAST_WORK` against the existing e3, e2 and e1 caches. See [fold results](../reports/early_residuals.json).
+
+We also tested two [campaign interval corrections](early_intervals.md). Both widened the ranges and reduced coverage on the 315 earlier campaigns. Neither change is active in the demo. These checks used no rehearsal outcomes or final outcomes for training.

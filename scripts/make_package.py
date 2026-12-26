@@ -25,7 +25,7 @@ def main():
 The dataset is 3.6 GB and is downloaded by step 3. If the language model is not running, the app still works with written rules.
 The demo video shows one brief from input to approved plan.
 """
-    files = {"presentation.pdf": ROOT / "reports" / f"presentation_{S}.pdf", "report.pdf": ROOT / "reports" / f"report_{S}.pdf", "demo_video.mp4": ROOT / "reports" / "demo_video.mp4"}
+    files = {"presentation.pdf": ROOT / "reports" / f"presentation_{S}.pdf", "report.pdf": ROOT / "reports" / f"report_{S}.pdf", "demo_video.mp4": next(f for f in (ROOT / "dist" / "Spend-It-Right-Final.mp4", ROOT / "reports" / "demo_video.mp4") if f.exists())}
     out = ROOT / "dist" / f"Spend_It_Right_round1_{S}.zip"
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

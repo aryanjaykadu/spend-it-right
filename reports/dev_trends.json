@@ -1,0 +1,104 @@
+{
+ "average": {
+  "hits": 6.0,
+  "last_month": 1.8,
+  "random": 2.0
+ },
+ "dates": [
+  {
+   "date": "2019-06-10",
+   "topics": 398,
+   "hits": 4,
+   "last_month": 2,
+   "random": 2.0,
+   "picks": [
+    "france",
+    "england",
+    "summer",
+    "russia",
+    "germany",
+    "vacation",
+    "halloween",
+    "bts",
+    "logan paul",
+    "exercise"
+   ]
+  },
+  {
+   "date": "2019-06-17",
+   "topics": 398,
+   "hits": 5,
+   "last_month": 1,
+   "random": 2.0,
+   "picks": [
+    "france",
+    "russia",
+    "summer",
+    "vacation",
+    "cake",
+    "halloween",
+    "pizza",
+    "clothes",
+    "florida",
+    "zombie"
+   ]
+  },
+  {
+   "date": "2019-06-24",
+   "topics": 398,
+   "hits": 8,
+   "last_month": 3,
+   "random": 2.0,
+   "picks": [
+    "pizza",
+    "road trip",
+    "exercise",
+    "summer",
+    "hollywood",
+    "logan paul",
+    "los angeles",
+    "clothes",
+    "donald trump",
+    "life hacks"
+   ]
+  },
+  {
+   "date": "2019-07-01",
+   "topics": 398,
+   "hits": 6,
+   "last_month": 1,
+   "random": 2.0,
+   "picks": [
+    "road trip",
+    "pizza",
+    "life hacks",
+    "donald trump",
+    "batman",
+    "exercise",
+    "marriage",
+    "halloween",
+    "target",
+    "candy"
+   ]
+  },
+  {
+   "date": "2019-07-08",
+   "topics": 398,
+   "hits": 7,
+   "last_month": 2,
+   "random": 2.0,
+   "picks": [
+    "logan paul",
+    "halloween",
+    "hollywood",
+    "life hacks",
+    "santa",
+    "exercise",
+    "road trip",
+    "success",
+    "pizza",
+    "boat"
+   ]
+  }
+ ]
+}

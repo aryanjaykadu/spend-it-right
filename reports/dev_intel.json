@@ -1,0 +1,237 @@
+{
+ "later posts": {
+  "posts": 129497,
+  "creators": 6476,
+  "error": 0.6687505821874603,
+  "usual_error": 0.8267571780887906,
+  "gain": [
+   0.15800659590133026,
+   0.1491774544313523,
+   0.16729400826695986
+  ],
+  "better_by": 0.19111608594266227,
+  "clear_win": true,
+  "inside": 0.7901959118744064,
+  "width": 2.0536107884031582,
+  "baseline_width": 2.9982408456900416,
+  "baseline_inside": 0.83933218530159
+ },
+ "errors": {
+  "by_band": {
+   "10,000 to 49,999": {
+    "posts": 55911,
+    "error": 0.7035854975938838,
+    "usual_error": 0.86691142958023,
+    "inside": 0.7785408953515408
+   },
+   "50,000 to 249,999": {
+    "posts": 41132,
+    "error": 0.6276989301215009,
+    "usual_error": 0.7876461108833299,
+    "inside": 0.7996936691626957
+   },
+   "250,000 to 999,999": {
+    "posts": 21673,
+    "error": 0.6668535032308361,
+    "usual_error": 0.8258103476036687,
+    "inside": 0.7993817191897753
+   },
+   "1,000,000 or more": {
+    "posts": 10781,
+    "error": 0.6485295442239518,
+    "usual_error": 0.7696356418918866,
+    "inside": 0.7959372970967443
+   }
+  },
+  "by_category": {
+   "Autos & Vehicles": {
+    "posts": 4881,
+    "error": 0.6785478147072997,
+    "usual_error": 0.8530425510245399,
+    "inside": 0.7988117189100594
+   },
+   "Comedy": {
+    "posts": 2410,
+    "error": 0.5924443148685468,
+    "usual_error": 0.727356099438837,
+    "inside": 0.8153526970954357
+   },
+   "Education": {
+    "posts": 11590,
+    "error": 0.5687654166764061,
+    "usual_error": 0.7263254819917551,
+    "inside": 0.8037100949094047
+   },
+   "Entertainment": {
+    "posts": 23989,
+    "error": 0.7478360914200997,
+    "usual_error": 0.9162003915842529,
+    "inside": 0.7869857017799825
+   },
+   "Gaming": {
+    "posts": 36641,
+    "error": 0.5742173338689123,
+    "usual_error": 0.7446935956908632,
+    "inside": 0.7996233727245435
+   },
+   "Howto & Style": {
+    "posts": 12418,
+    "error": 0.5813573623452304,
+    "usual_error": 0.696922241895311,
+    "inside": 0.8069737477854727
+   },
+   "People & Blogs": {
+    "posts": 19157,
+    "error": 0.630610778473261,
+    "usual_error": 0.7810419782768141,
+    "inside": 0.800803883697865
+   },
+   "Pets & Animals": {
+    "posts": 1602,
+    "error": 0.6887782094881795,
+    "usual_error": 0.8339045601303852,
+    "inside": 0.7671660424469413
+   },
+   "Science & Technology": {
+    "posts": 6336,
+    "error": 0.7043168938901451,
+    "usual_error": 0.8620749441599166,
+    "inside": 0.7962436868686869
+   },
+   "Sports": {
+    "posts": 6968,
+    "error": 0.7659155244097968,
+    "usual_error": 0.9328948981771434,
+    "inside": 0.7822904707233066
+   },
+   "Travel & Events": {
+    "posts": 3505,
+    "error": 1.7366341336011626,
+    "usual_error": 1.8680595293376285,
+    "inside": 0.5375178316690442
+   }
+  },
+  "by_outcome": {
+   "flop (under half of usual)": {
+    "share": 0.21872321366518144,
+    "error": 1.014482860146809
+   },
+   "normal": {
+    "share": 0.5816737067267967,
+    "error": 0.3572091572752237
+   },
+   "hit (over twice usual)": {
+    "share": 0.19960307960802182,
+    "error": 1.1977793964320296
+   }
+  },
+  "worst": [
+   {
+    "title": "Benson Ken Is back with a Powerful Worship Medley - Talent Hunt 9.",
+    "usual": 83.0,
+    "got": 6124841.0,
+    "predicted": 221.52551558309986
+   },
+   {
+    "title": "GOOSE ATTACK",
+    "usual": 333.5,
+    "got": 4406487.0,
+    "predicted": 576.4707837834151
+   },
+   {
+    "title": "Adopting Our New Dog Bailey | Chewy",
+    "usual": 368.5,
+    "got": 4330379.0,
+    "predicted": 655.6541698381329
+   },
+   {
+    "title": "Home with You Gacha Life Music Video",
+    "usual": 108.5,
+    "got": 1883317.0,
+    "predicted": 397.8356965811303
+   },
+   {
+    "title": "5SOS Play Truth Or Shot",
+    "usual": 55.5,
+    "got": 240752.0,
+    "predicted": 65.46858032087677
+   },
+   {
+    "title": "Baidu's Robin Li Gets Surprise Shower During AI Speech",
+    "usual": 11.5,
+    "got": 67824.0,
+    "predicted": 19.692184317200166
+   },
+   {
+    "title": "Even Dacre Montgomery, Certified 'Stranger Things' Snack, Feels Insecure",
+    "usual": 114.0,
+    "got": 187483.0,
+    "predicted": 55.60447328801532
+   },
+   {
+    "title": "NEW Lele Pons Vines & Instagram Video Compilation 2019 - Vines",
+    "usual": 673.0,
+    "got": 2884933.0,
+    "predicted": 999.0834344973434
+   },
+   {
+    "title": "1-Click Shift with Galaxy S10",
+    "usual": 11074.5,
+    "got": 18732024.0,
+    "predicted": 6582.416061742434
+   },
+   {
+    "title": "Angry Birds Toons (Plush Version) - Season 1: Ep 29 - \"Nighty, Night, Terence\"",
+    "usual": 435.5,
+    "got": 1567417.0,
+    "predicted": 610.8243404802091
+   },
+   {
+    "title": "\u0db6\u0dbd\u0dca\u0dbd\u0ddd \u0d85\u0dbb\u0db1\u0dca \u0dba\u0db1\u0dca\u0db1 \u0d91\u0db4\u0dcf \u0d9a\u0dd2\u0dc0\u0dca\u0dc0\u0da7 \u0dc6\u0dd3\u0dbd\u0dca\u0da9\u0dca\u0db8\u0dcf\u0dbb\u0dca\u0dc2\u0dbd\u0dca, \u0d85\u0dc3\u0dcf\u0dad\u0dca \u0dc3\u0dcf\u0dbd\u0dd2\u0da7 \u0daf\u0dd4\u0db1\u0dca\u0db1\u0dd4 \u0d8b\u0dad\u0dca\u0dad\u0dbb\u0dda..!",
+    "usual": 343.5,
+    "got": 103572.0,
+    "predicted": 46.14383083923383
+   },
+   {
+    "title": "Miami Heat...",
+    "usual": 918.5,
+    "got": 1219701.0,
+    "predicted": 544.4998194349957
+   }
+  ]
+ },
+ "unseen creators": {
+  "posts": 13751,
+  "creators": 716,
+  "error": 0.6305735303683212,
+  "usual_error": 0.7746804323454844,
+  "gain": [
+   0.14410690197716336,
+   0.1229344932802229,
+   0.16734576004030838
+  ],
+  "better_by": 0.18602109458328986,
+  "clear_win": true,
+  "inside": 0.7967420551232638,
+  "width": 2.0129341303642123,
+  "baseline_width": 2.9982408456900416,
+  "baseline_inside": 0.8604465129808742
+ },
+ "unseen, three posts only": {
+  "posts": 13751,
+  "creators": 716,
+  "error": 0.7793436174665487,
+  "usual_error": 0.7746804323454844,
+  "gain": [
+   -0.004663185121064133,
+   -0.021529036282542484,
+   0.012731606906390223
+  ],
+  "better_by": -0.006019495170344724,
+  "clear_win": false,
+  "inside": 0.7931059559304778,
+  "width": 2.455882974015441,
+  "baseline_width": 2.9982408456900416,
+  "baseline_inside": 0.8604465129808742
+ }
+}

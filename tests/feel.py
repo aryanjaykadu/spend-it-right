@@ -6,7 +6,7 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "C:/Users/aryan/rebuild-test/agent_sound")
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "sound-check")
 RATE = 48000
 PEAK = dict(tap=-20, toggle=-20, plan=-14, seal=-14, win=-14)  # asked for; everything else only has to sit between -30 and -13
 STUB = "window.buzz = []; Object.defineProperty(navigator, 'vibrate', {configurable: true, value: p => { buzz.push(p); return true; }});"

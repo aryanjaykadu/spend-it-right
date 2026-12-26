@@ -1,0 +1,698 @@
+{
+ "official": "camera",
+ "trend_effect": {
+  "beta": -0.030235168324473982,
+  "se": 0.01520219548187301
+ },
+ "arbiter": {
+  "model": "qwen3.5:4b",
+  "calls": 39,
+  "tokens_in": 11579,
+  "tokens_out": 2516,
+  "seconds": 67.0,
+  "failed": 0,
+  "api_usd": 0.0
+ },
+ "briefs": {
+  "camera": {
+   "dates": [
+    {
+     "date": "2019-06-10",
+     "candidates": 35,
+     "ours": 647362.0,
+     "written_rule_only": 647362.0,
+     "most_followed": 326134.0,
+     "own_planner": 647039.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 1368396.2403594118,
+     "settled": 0,
+     "decisions": [],
+     "best_possible": 969927.0,
+     "without_intel": 655295.0,
+     "without_trend": 647362.0,
+     "without_auditor": 647362.0,
+     "altered_with_auditor": 686930.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 488076.0,
+     "altered_without_auditor_wasted": 200000
+    },
+    {
+     "date": "2019-06-17",
+     "candidates": 30,
+     "ours": 618745.0,
+     "written_rule_only": 618745.0,
+     "most_followed": 425818.0,
+     "own_planner": 631713.0,
+     "creators": 8,
+     "spent": 1000000,
+     "expected": 1315977.0994985227,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1051364.0,
+     "without_intel": 591991.0,
+     "without_trend": 618745.0,
+     "without_auditor": 647236.0,
+     "altered_with_auditor": 579258.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 580682.0,
+     "altered_without_auditor_wasted": 120000
+    },
+    {
+     "date": "2019-06-24",
+     "candidates": 32,
+     "ours": 910770.0,
+     "written_rule_only": 910770.0,
+     "most_followed": 468838.0,
+     "own_planner": 820842.0,
+     "creators": 9,
+     "spent": 992000,
+     "expected": 1176195.6459998363,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the usual policy to back. Therefore, the action is limit.",
+       "by": "qwen3.5:4b",
+       "cid": 11468,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1078180.0,
+     "without_intel": 820842.0,
+     "without_trend": 910770.0,
+     "without_auditor": 910770.0,
+     "altered_with_auditor": 910770.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 910770.0,
+     "altered_without_auditor_wasted": 0
+    },
+    {
+     "date": "2019-07-01",
+     "candidates": 34,
+     "ours": 711244.0,
+     "written_rule_only": 711244.0,
+     "most_followed": 250715.0,
+     "own_planner": 464628.0,
+     "creators": 8,
+     "spent": 992000,
+     "expected": 1119402.5727661115,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The Campaign Auditor provided clear evidence that doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the Influencer Intel's expectation of usual results and the steady topic trend. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the usual policy to back. Therefore, the action is limit.",
+       "by": "qwen3.5:4b",
+       "cid": 11468,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 979410.0,
+     "without_intel": 486512.0,
+     "without_trend": 711244.0,
+     "without_auditor": 728670.0,
+     "altered_with_auditor": 876216.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 676057.0,
+     "altered_without_auditor_wasted": 120000
+    },
+    {
+     "date": "2019-07-08",
+     "candidates": 34,
+     "ours": 1933263.0,
+     "written_rule_only": 1933263.0,
+     "most_followed": 1089102.0,
+     "own_planner": 1757067.0,
+     "creators": 9,
+     "spent": 992000,
+     "expected": 1254281.7222200076,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The Campaign Auditor provided clear evidence that doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the Influencer Intel's expectation of usual results and the steady topic trend. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 11468,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2158569.0,
+     "without_intel": 1791775.0,
+     "without_trend": 1933263.0,
+     "without_auditor": 1894728.0,
+     "altered_with_auditor": 1931376.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1740693.0,
+     "altered_without_auditor_wasted": 240000
+    }
+   ],
+   "total": {
+    "ours": 4821384.0,
+    "written_rule_only": 4821384.0,
+    "most_followed": 2560607.0,
+    "own_planner": 4321289.0,
+    "creators": 42.0,
+    "spent": 4972000.0,
+    "expected": 6234253.280843889,
+    "settled": 6.0,
+    "best_possible": 6237450.0,
+    "without_intel": 4346415.0,
+    "without_trend": 4821384.0,
+    "without_auditor": 4828766.0,
+    "altered_with_auditor": 4984550.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 4396278.0,
+    "altered_without_auditor_wasted": 680000.0
+   }
+  },
+  "sunscreen": {
+   "dates": [
+    {
+     "date": "2019-06-10",
+     "candidates": 74,
+     "ours": 1632236.0,
+     "written_rule_only": 1632236.0,
+     "most_followed": 1072520.0,
+     "own_planner": 1508743.0,
+     "creators": 6,
+     "spent": 992000,
+     "expected": 1722959.7114800848,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 3837,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 3971436.0,
+     "without_intel": 1508743.0,
+     "without_trend": 1632236.0,
+     "without_auditor": 1632236.0,
+     "altered_with_auditor": 1623711.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1563125.0,
+     "altered_without_auditor_wasted": 40000
+    },
+    {
+     "date": "2019-06-17",
+     "candidates": 73,
+     "ours": 2664228.0,
+     "written_rule_only": 2664228.0,
+     "most_followed": 2331164.0,
+     "own_planner": 2653238.0,
+     "creators": 8,
+     "spent": 1000000,
+     "expected": 1743019.3175617692,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "reject",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a sign of a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will reject them.",
+       "by": "qwen3.5:4b",
+       "cid": 3837,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 3111695.0,
+     "without_intel": 2653238.0,
+     "without_trend": 2664228.0,
+     "without_auditor": 2664228.0,
+     "altered_with_auditor": 2664228.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 2548644.0,
+     "altered_without_auditor_wasted": 156000
+    },
+    {
+     "date": "2019-06-24",
+     "candidates": 72,
+     "ours": 1926257.0,
+     "written_rule_only": 1926257.0,
+     "most_followed": 1223556.0,
+     "own_planner": 1772478.0,
+     "creators": 6,
+     "spent": 992000,
+     "expected": 1684993.6281547132,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a sign of a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action.",
+       "by": "qwen3.5:4b",
+       "cid": 3837,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2180842.0,
+     "without_intel": 1772478.0,
+     "without_trend": 1926257.0,
+     "without_auditor": 1950792.0,
+     "altered_with_auditor": 1869825.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1651825.0,
+     "altered_without_auditor_wasted": 60000
+    },
+    {
+     "date": "2019-07-01",
+     "candidates": 69,
+     "ours": 1803542.0,
+     "written_rule_only": 1803542.0,
+     "most_followed": 1405767.0,
+     "own_planner": 1761993.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 1833661.3932564657,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "reject",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I reject.",
+       "by": "qwen3.5:4b",
+       "cid": 3837,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 4384927.0,
+     "without_intel": 1761993.0,
+     "without_trend": 1803542.0,
+     "without_auditor": 1863142.0,
+     "altered_with_auditor": 1558842.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1243583.0,
+     "altered_without_auditor_wasted": 400000
+    },
+    {
+     "date": "2019-07-08",
+     "candidates": 69,
+     "ours": 1280133.0,
+     "written_rule_only": 1280133.0,
+     "most_followed": 944764.0,
+     "own_planner": 1236732.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 1835086.002002507,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "reject",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a sign of a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will reject them.",
+       "by": "qwen3.5:4b",
+       "cid": 3837,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1688786.0,
+     "without_intel": 1236732.0,
+     "without_trend": 1280133.0,
+     "without_auditor": 1315334.0,
+     "altered_with_auditor": 1280133.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1186873.0,
+     "altered_without_auditor_wasted": 120000
+    }
+   ],
+   "total": {
+    "ours": 9306396.0,
+    "written_rule_only": 9306396.0,
+    "most_followed": 6977771.0,
+    "own_planner": 8933184.0,
+    "creators": 34.0,
+    "spent": 4984000.0,
+    "expected": 8819720.05245554,
+    "settled": 5.0,
+    "best_possible": 15337686.0,
+    "without_intel": 8933184.0,
+    "without_trend": 9306396.0,
+    "without_auditor": 9425732.0,
+    "altered_with_auditor": 8996739.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 8194050.0,
+    "altered_without_auditor_wasted": 776000.0
+   }
+  },
+  "headset": {
+   "dates": [
+    {
+     "date": "2019-06-10",
+     "candidates": 79,
+     "ours": 3095059.0,
+     "written_rule_only": 3095059.0,
+     "most_followed": 929395.0,
+     "own_planner": 3461049.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 2148507.5270073516,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 4029599.0,
+     "without_intel": 3108160.0,
+     "without_trend": 3095059.0,
+     "without_auditor": 3470341.0,
+     "altered_with_auditor": 3102311.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 3451334.0,
+     "altered_without_auditor_wasted": 0
+    },
+    {
+     "date": "2019-06-17",
+     "candidates": 82,
+     "ours": 1514117.0,
+     "written_rule_only": 1543026.0,
+     "most_followed": 935527.0,
+     "own_planner": 1576763.0,
+     "creators": 11,
+     "spent": 1000000,
+     "expected": 3359386.676879423,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2767379.0,
+     "without_intel": 1523042.0,
+     "without_trend": 1508638.0,
+     "without_auditor": 1537547.0,
+     "altered_with_auditor": 1575400.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1474777.0,
+     "altered_without_auditor_wasted": 72000
+    },
+    {
+     "date": "2019-06-24",
+     "candidates": 81,
+     "ours": 2554191.0,
+     "written_rule_only": 2557624.0,
+     "most_followed": 933298.0,
+     "own_planner": 3187853.0,
+     "creators": 9,
+     "spent": 1000000,
+     "expected": 2270891.231074488,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 3784962.0,
+     "without_intel": 3041295.0,
+     "without_trend": 2554191.0,
+     "without_auditor": 2557624.0,
+     "altered_with_auditor": 2574942.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 2557624.0,
+     "altered_without_auditor_wasted": 0
+    },
+    {
+     "date": "2019-07-01",
+     "candidates": 76,
+     "ours": 3001718.0,
+     "written_rule_only": 2970369.0,
+     "most_followed": 2271012.0,
+     "own_planner": 2825354.0,
+     "creators": 12,
+     "spent": 1000000,
+     "expected": 1931964.7875089063,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 3871715.0,
+     "without_intel": 2825354.0,
+     "without_trend": 3001718.0,
+     "without_auditor": 2970369.0,
+     "altered_with_auditor": 1107662.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 664989.0,
+     "altered_without_auditor_wasted": 480000
+    },
+    {
+     "date": "2019-07-08",
+     "candidates": 81,
+     "ours": 2484246.0,
+     "written_rule_only": 2484246.0,
+     "most_followed": 1827278.0,
+     "own_planner": 2360234.0,
+     "creators": 11,
+     "spent": 1000000,
+     "expected": 2267332.051786139,
+     "settled": 0,
+     "decisions": [],
+     "best_possible": 2951512.0,
+     "without_intel": 2360234.0,
+     "without_trend": 2484246.0,
+     "without_auditor": 2483614.0,
+     "altered_with_auditor": 2594865.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 2483614.0,
+     "altered_without_auditor_wasted": 120000
+    }
+   ],
+   "total": {
+    "ours": 12649331.0,
+    "written_rule_only": 12650324.0,
+    "most_followed": 6896510.0,
+    "own_planner": 13411253.0,
+    "creators": 51.0,
+    "spent": 4996000.0,
+    "expected": 11978082.274256308,
+    "settled": 4.0,
+    "best_possible": 17405167.0,
+    "without_intel": 12858085.0,
+    "without_trend": 12643852.0,
+    "without_auditor": 13019495.0,
+    "altered_with_auditor": 10955180.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 10632338.0,
+    "altered_without_auditor_wasted": 672000.0
+   }
+  },
+  "snack": {
+   "dates": [
+    {
+     "date": "2019-06-10",
+     "candidates": 91,
+     "ours": 8424573.0,
+     "written_rule_only": 8424573.0,
+     "most_followed": 5957108.0,
+     "own_planner": 9043111.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 4112723.76509565,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers are real because they saw a burst of views far above normal that may have been bought, so we must limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 10053077.0,
+     "without_intel": 8615289.0,
+     "without_trend": 8424573.0,
+     "without_auditor": 8900107.0,
+     "altered_with_auditor": 8479835.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 8862675.0,
+     "altered_without_auditor_wasted": 200000
+    },
+    {
+     "date": "2019-06-17",
+     "candidates": 94,
+     "ours": 5527037.0,
+     "written_rule_only": 5527037.0,
+     "most_followed": 3444321.0,
+     "own_planner": 5978687.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 3904220.0068420973,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers are real because they saw a burst of views far above normal that may have been bought, so we must limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 8080182.0,
+     "without_intel": 6125366.0,
+     "without_trend": 5527037.0,
+     "without_auditor": 5978687.0,
+     "altered_with_auditor": 4183248.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 4363218.0,
+     "altered_without_auditor_wasted": 120000
+    },
+    {
+     "date": "2019-06-24",
+     "candidates": 93,
+     "ours": 5909973.0,
+     "written_rule_only": 5909973.0,
+     "most_followed": 1305367.0,
+     "own_planner": 5152252.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 4264782.997471415,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The Campaign Auditor provided clear evidence that doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the Influencer Intel's expectation of usual results and the steady topic trend. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 11132475.0,
+     "without_intel": 5256856.0,
+     "without_trend": 5909973.0,
+     "without_auditor": 6075510.0,
+     "altered_with_auditor": 4335724.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 4280511.0,
+     "altered_without_auditor_wasted": 120000
+    },
+    {
+     "date": "2019-07-01",
+     "candidates": 88,
+     "ours": 6490532.0,
+     "written_rule_only": 6490532.0,
+     "most_followed": 1261207.0,
+     "own_planner": 6471403.0,
+     "creators": 6,
+     "spent": 992000,
+     "expected": 4546505.15411769,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 11838,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 11340515.0,
+     "without_intel": 6602015.0,
+     "without_trend": 6490532.0,
+     "without_auditor": 6395802.0,
+     "altered_with_auditor": 4475345.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 4091283.0,
+     "altered_without_auditor_wasted": 240000
+    },
+    {
+     "date": "2019-07-08",
+     "candidates": 89,
+     "ours": 9833487.0,
+     "written_rule_only": 9833487.0,
+     "most_followed": 1860771.0,
+     "own_planner": 8665393.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 4898232.707200902,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Therefore, the action is limit.",
+       "by": "qwen3.5:4b",
+       "cid": 3977,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 10556436.0,
+     "without_intel": 8617300.0,
+     "without_trend": 9833487.0,
+     "without_auditor": 9423371.0,
+     "altered_with_auditor": 8569173.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 8358315.0,
+     "altered_without_auditor_wasted": 120000
+    }
+   ],
+   "total": {
+    "ours": 36185602.0,
+    "written_rule_only": 36185602.0,
+    "most_followed": 13828774.0,
+    "own_planner": 35310846.0,
+    "creators": 34.0,
+    "spent": 4992000.0,
+    "expected": 21726464.630727753,
+    "settled": 7.0,
+    "best_possible": 51162685.0,
+    "without_intel": 35216826.0,
+    "without_trend": 36185602.0,
+    "without_auditor": 36773477.0,
+    "altered_with_auditor": 30043325.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 29956002.0,
+    "altered_without_auditor_wasted": 800000.0
+   }
+  }
+ }
+}

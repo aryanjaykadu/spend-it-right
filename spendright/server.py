@@ -1,8 +1,9 @@
-"""python -m spendright.server [dev|final] [--phone] - the web app on http://127.0.0.1:8000
+"""python -m spendright.server [dev|final] [--phone|--public] - the web app on http://127.0.0.1:8000
 
 --phone also opens it to phones on the same Wi-Fi, behind a key that changes at every start. Without it, only this computer can connect.
+--public is for a tunnel that shows the app on the internet: no key, made-up creator names, no links to videos, and a limit on waiting visitors.
 """
-import json, os, queue, secrets, socket, sys, threading, traceback
+import json, os, queue, re, secrets, socket, sys, threading, traceback
 from dataclasses import replace
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
@@ -23,12 +24,13 @@ app = FastAPI(title="Spend It Right")
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 state, sessions, lock = {}, {}, threading.Lock()
 KEY = secrets.token_hex(4)
+PUBLIC, waiting, WAITING = "--public" in sys.argv, threading.Semaphore(6), "Several people are using the demo right now. Please try again in a minute."
 
 
 @app.middleware("http")
 async def guard(req: Request, go):
     """Other devices need the key once; it is then kept in a cookie."""
-    if req.client and req.client.host not in ("127.0.0.1", "::1", "testclient"):
+    if not PUBLIC and req.client and req.client.host not in ("127.0.0.1", "::1", "testclient"):
         if secrets.compare_digest(req.query_params.get("key", ""), KEY):
             r = RedirectResponse("/"); r.set_cookie("key", KEY, httponly=True, samesite="strict", max_age=86400); return r
         if not secrets.compare_digest(req.cookies.get("key", ""), KEY):
@@ -45,10 +47,45 @@ def address():
         except OSError: return None
 
 
+def disguise(store):
+    """Made-up names for the public site, because an auditor's doubt must not stand next to a real person's name. The same creator always gets the same name."""
+    first = "Amber Azure Birch Bronze Cedar Cobalt Copper Coral Crimson Crystal Ebony Emerald Flint Garnet Golden Granite Hazel Hickory Indigo Ivory Jasper Juniper Lilac Linen Maple Marble Mauve Olive Onyx Opal Pearl Pewter Quartz Russet Saffron Sage Scarlet Sepia Sienna Silver Slate Tawny Teal Thistle Topaz Umber Velvet Violet Walnut Willow Agate Alder Almond Apricot Ashen Basil Blossom Bramble Breezy Bright Brisk Cherry Chestnut Cinnamon Citrus Clover Cosmic Dapper Dusky Fern Frosty Gentle Ginger Glacier Harbour Heather Humble Jolly Lively Lucky Lunar Mango Meadow Mellow Merry Mighty Misty Noble Nutmeg Paprika Pebble Pepper Plucky Polar Rapid Rocky Rowan Rustic Sandy Snowy Solar Spruce Sunny Swift Velour Vivid Wandering Witty".split()
+    last = "Avocet Badger Bison Bittern Condor Cormorant Crane Curlew Dormouse Dunlin Egret Eider Falcon Ferret Finch Gannet Gecko Gibbon Godwit Grebe Heron Hoopoe Ibex Ibis Jackal Jackdaw Kestrel Kite Lapwing Lemur Linnet Lynx Magpie Marmot Marten Merlin Mongoose Moorhen Narwhal Newt Ocelot Osprey Otter Pangolin Partridge Pelican Petrel Pipit Plover Polecat Puffin Quail Quokka Raven Redshank Robin Sandpiper Serval Shrike Siskin Skylark Starling Stoat Stork Tamarin Tapir Tern Turnstone Whimbrel Toucan Vole Wagtail Walrus Warbler Weasel Wigeon Wombat Woodcock Wren Yak".split()
+    pairs = [f"{a} {b}" for a in first for b in last]
+    for c, i in zip(sorted(store.C), np.random.default_rng(SEED).permutation(len(pairs))):
+        r = store.C[c]; r["real"], r["name"] = r["name"], pairs[i]
+    store.video = None
+    return store
+
+
+def veil(x):
+    """Creators often write their own name in a title. On the public site it is replaced there too. Models still read the real titles."""
+    if not PUBLIC or "eng" not in state: return x
+    C, found = state["eng"].store.C, {}
+
+    def look(v):
+        if isinstance(v, dict):
+            if isinstance(v.get("cid"), int) and v["cid"] in C: r = C[v["cid"]]; found[r.get("real", "")] = r["name"]
+            for y in v.values(): look(y)
+        elif isinstance(v, (list, tuple)):
+            for y in v: look(y)
+    look(x)
+    found = {k.lower(): v for k, v in found.items() if len(k) >= 9 or " " in k and len(k) >= 5}
+    if not found: return x
+    find_ = re.compile("|".join(re.escape(k) for k in sorted(found, key=len, reverse=True)), re.I)
+
+    def swap(v):
+        if isinstance(v, str): return find_.sub(lambda m: found.get(m.group(0).lower(), "this creator"), v)
+        if isinstance(v, dict): return {k: swap(y) for k, y in v.items()}
+        return [swap(y) for y in v] if isinstance(v, (list, tuple)) else v
+    return swap(x)
+
+
 def engine():
     if "eng" not in state:
         # Every plan uses only what was known before its date. Outcomes are read only by the replay.
-        state["eng"] = Engine(load(include_final_test=SPLIT.name == "final" and unlocked()), SPLIT)
+        st = load(include_final_test=SPLIT.name == "final" and unlocked())
+        state["eng"] = Engine(disguise(st) if PUBLIC else st, SPLIT)
         state["eng"].day_view(SPLIT.test_start)
     return state["eng"]
 
@@ -71,17 +108,20 @@ class SayIn(BaseModel):
 
 def stream(work):
     """Run work(note) in a thread and send its progress notes, then its result, one JSON object per line."""
+    if PUBLIC and not waiting.acquire(blocking=False): raise HTTPException(503, WAITING)
     q = queue.Queue()
 
     def run():
         try:
             with lock:
-                q.put(dict(done=work(lambda s: q.put(dict(step=s)))))
+                q.put(dict(done=veil(work(lambda s: q.put(dict(step=s))))))
         except ValueError as e:
             q.put(dict(error=str(e)))
         except Exception:
             traceback.print_exc()
             q.put(dict(error="Something went wrong while planning. The details are in the server window."))
+        finally:
+            if PUBLIC: waiting.release()
         q.put(None)
     threading.Thread(target=run, daemon=True).start()
 
@@ -122,7 +162,7 @@ def worker():
 def info():
     last = engine().store.last_day
     dates = [dict(date=iso(d), ends=iso(d + 27), replay=d + 27 <= last) for d in SPLIT.plan_dates]
-    return dict(creators=len(engine().people), posts=int(np.isin(engine().store.cid, engine().people).sum()), dates=dates, budget=BUDGET,
+    return dict(public=PUBLIC, creators=len(engine().people), posts=int(np.isin(engine().store.cid, engine().people).sum()), dates=dates, budget=BUDGET,
                 samples={k: f"{b.brand}. Goal: {b.goal.lower()}. Audience: {b.audience.lower()}, interested in {', '.join(b.topics)}. Avoid {', '.join(b.avoid)}." for k, b in SAMPLES.items()})
 
 
@@ -146,7 +186,7 @@ def session(sid: str):
     """The current plan again, so that refreshing the page loses nothing."""
     s = sessions.get(sid)
     if not s or not s.result: raise HTTPException(404, "This plan has expired. Make a new one.")
-    return dict(plan=s.result, sealed=dict(approved=s.approved, seal=s.seal, can_replay=s.result["can_replay"]) if s.approved else None)
+    return veil(dict(plan=s.result, sealed=dict(approved=s.approved, seal=s.seal, can_replay=s.result["can_replay"]) if s.approved else None))
 
 
 @app.post("/api/say")
@@ -165,7 +205,7 @@ def argue(p: SayIn):
 def approve(p: SayIn):
     s = find(p)
     if not s.result or not s.result["ok"]: raise HTTPException(409, "There is no valid plan to approve.")
-    return s.approve()
+    return veil(s.approve())
 
 
 @app.post("/api/without")

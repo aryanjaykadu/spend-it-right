@@ -1,0 +1,15 @@
+{
+ "ours": {
+  "total": 8.85,
+  "inflated": 2.0,
+  "missing": 2.85,
+  "unrelated": 4.0
+ },
+ "baseline": {
+  "total": 2.3,
+  "inflated": 0.75,
+  "missing": 0.45,
+  "unrelated": 1.1
+ },
+ "draws": 20
+}

@@ -42,7 +42,7 @@ def suits(store, ask_for, cids, before, note=lambda s: None, meter=None):
     done = [0]
 
     def read(part):
-        text = head + "\n".join(f"{i}. {store.C[c]['name']}: " + " | ".join(titles(store, c, before)) for i, c in enumerate(part, 1))
+        text = head + "\n".join(f"{i}. {store.C[c].get('real') or store.C[c]['name']}: " + " | ".join(titles(store, c, before)) for i, c in enumerate(part, 1))
         try:
             r = ask(RULE, text, obj(**{str(i): dict(type="string", enum=["yes", "no"]) for i in range(1, len(part) + 1)}), meter, 16 * len(part))
             got = {key(c): r[str(i)] == "yes" for i, c in enumerate(part, 1)}

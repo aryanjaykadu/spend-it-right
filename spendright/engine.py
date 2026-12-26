@@ -174,7 +174,7 @@ class Engine:
             r = self.store.C[int(c)]
             tp = [dict(topic=self.trends.topics[t], growth=g, posts=n, near=float(near[t])) for t, g, n in said["topics"][j[i]]] if "trend" in use else []
             angle = max((t for t in tp if t["posts"] >= 3 and t["near"] >= RELATED), key=lambda t: t["growth"], default=None)
-            out.append(dict(cid=int(c), name=r["name"], channel=r["channel"], category=r["category"], followers=r["followers"], unseen=r["unseen"], price=price(r["followers"]),
+            out.append(dict(cid=int(c), name=r["name"], channel="" if "real" in r else r["channel"], category=r["category"], followers=r["followers"], unseen=r["unseen"], price=price(r["followers"]),
                             usual=float(P["usual"][i]), per_post=float(per[i] * mult[i]), low=float(max(low[i], 0) * mult[i]), high=float(high[i] * mult[i]),
                             ratio=float(per[i] * mult[i] / max(P["usual"][i], 1)), publish=[float(x) for x in pub[i]], posts28=int(n28[i]),
                             trend=float(z[i]), topics=tp[:3], angle=angle, doubt=float(prob[i]), kinds=[float(x) for x in kinds[i]], fit=float(fa[i]), avoid=float(fb[i]),

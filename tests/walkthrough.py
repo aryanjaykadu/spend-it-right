@@ -1,5 +1,5 @@
 """Clicks through the whole app in a real browser (Microsoft Edge). Start the server first, then: python tests/walkthrough.py [folder for pictures]"""
-import sys, time
+import os, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -15,7 +15,7 @@ def main():
         snap = lambda n: (g.wait_for_timeout(900), g.screenshot(path=OUT / f"{n}.png"), print(f"{time.time() - t0:5.1f}s {n}", flush=True))
         nav = lambda t: g.click(f".nav[data-t={t}]")
         idle = lambda: g.wait_for_function("document.getElementById('load').hidden", timeout=90_000)
-        g.goto("http://127.0.0.1:8000"); g.wait_for_selector(".shapes"); snap("1 start")
+        g.goto(os.environ.get("APP_URL", "http://127.0.0.1:8000")); g.wait_for_selector(".shapes"); snap("1 start")
         g.click("[data-a=make]"); g.wait_for_selector("text=Who to pay", timeout=90_000); idle(); g.click("summary >> nth=0"); g.evaluate("document.getElementById('main').scrollTop = 0"); snap("2 plan")
         nav("agents"); idle(); g.wait_for_timeout(300); g.click("[data-g=auditor]"); assert "is off" in g.inner_text("#view"); snap("3 agents")
         g.click("[data-a=tamper]"); idle(); g.add_style_tag(content=".help~.two .card:first-child .nm{filter:blur(6px)}"); assert "Caught" in g.inner_text("#view") or "Missed" in g.inner_text("#view"); snap("4 fake it")

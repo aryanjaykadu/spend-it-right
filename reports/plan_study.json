@@ -1,0 +1,1974 @@
+{
+ "campaigns": 415,
+ "stand_ins": 855,
+ "tampered_stand_ins": 171,
+ "periods": {
+  "e3_tune": [
+   "2018-10-29",
+   100
+  ],
+  "e3_test": [
+   "2018-12-24",
+   105
+  ],
+  "e2_test": [
+   "2019-02-18",
+   105
+  ],
+  "e1_test": [
+   "2019-04-15",
+   105
+  ]
+ },
+ "surprises": {
+  "posts_of_one_creator": 0.201,
+  "creators_of_one_category": 0.0007,
+  "all_creators_on_one_date": 0.001
+ },
+ "pooled": {
+  "old: limit at 50% doubt, reject at 80%": {
+   "against_own": {
+    "gain": 0.0134,
+    "low": -0.0463,
+    "high": 0.0712,
+    "total": 1.0181
+   },
+   "against_most_followed": {
+    "gain": 0.9589,
+    "low": 0.6326,
+    "high": 1.3402,
+    "total": 1.2437
+   },
+   "range_old": {
+    "inside": 0.814,
+    "below": 0.063,
+    "above": 0.123,
+    "width": 3.66
+   },
+   "range_new": {
+    "inside": 0.79,
+    "below": 0.118,
+    "above": 0.092,
+    "width": 3.7
+   }
+  },
+  "limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.0254,
+    "low": -0.0349,
+    "high": 0.0822,
+    "total": 1.0248
+   },
+   "against_most_followed": {
+    "gain": 0.982,
+    "low": 0.645,
+    "high": 1.3759,
+    "total": 1.2519
+   },
+   "range_old": {
+    "inside": 0.824,
+    "below": 0.058,
+    "above": 0.118,
+    "width": 3.68
+   },
+   "range_new": {
+    "inside": 0.8,
+    "below": 0.113,
+    "above": 0.087,
+    "width": 3.72
+   }
+  },
+  "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+   "against_own": {
+    "gain": 0.0203,
+    "low": -0.0415,
+    "high": 0.0788,
+    "total": 1.0216
+   },
+   "against_most_followed": {
+    "gain": 0.9723,
+    "low": 0.6411,
+    "high": 1.3526,
+    "total": 1.248
+   },
+   "range_old": {
+    "inside": 0.805,
+    "below": 0.063,
+    "above": 0.133,
+    "width": 3.66
+   },
+   "range_new": {
+    "inside": 0.778,
+    "below": 0.113,
+    "above": 0.108,
+    "width": 3.69
+   }
+  },
+  "value x (1 - doubt), limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.0307,
+    "low": -0.0312,
+    "high": 0.0877,
+    "total": 1.027
+   },
+   "against_most_followed": {
+    "gain": 0.9922,
+    "low": 0.6526,
+    "high": 1.3838,
+    "total": 1.2546
+   },
+   "range_old": {
+    "inside": 0.81,
+    "below": 0.06,
+    "above": 0.13,
+    "width": 3.67
+   },
+   "range_new": {
+    "inside": 0.786,
+    "below": 0.108,
+    "above": 0.106,
+    "width": 3.71
+   }
+  },
+  "no auditor": {
+   "against_own": {
+    "gain": 0.0484,
+    "low": 0.0089,
+    "high": 0.0969,
+    "total": 1.0367
+   },
+   "against_most_followed": {
+    "gain": 1.0265,
+    "low": 0.6747,
+    "high": 1.4295,
+    "total": 1.2665
+   },
+   "range_old": {
+    "inside": 0.829,
+    "below": 0.055,
+    "above": 0.116,
+    "width": 3.71
+   },
+   "range_new": {
+    "inside": 0.805,
+    "below": 0.108,
+    "above": 0.087,
+    "width": 3.75
+   }
+  },
+  "no auditor, caution 0": {
+   "against_own": {
+    "gain": 0.0509,
+    "low": 0.0113,
+    "high": 0.0997,
+    "total": 1.0386
+   },
+   "against_most_followed": {
+    "gain": 1.0313,
+    "low": 0.681,
+    "high": 1.4345,
+    "total": 1.2688
+   },
+   "range_old": {
+    "inside": 0.831,
+    "below": 0.055,
+    "above": 0.113,
+    "width": 3.73
+   },
+   "range_new": {
+    "inside": 0.802,
+    "below": 0.111,
+    "above": 0.087,
+    "width": 3.76
+   }
+  },
+  "no auditor, caution 0.5": {
+   "against_own": {
+    "gain": 0.0486,
+    "low": 0.0087,
+    "high": 0.0989,
+    "total": 1.037
+   },
+   "against_most_followed": {
+    "gain": 1.0269,
+    "low": 0.6785,
+    "high": 1.4305,
+    "total": 1.2669
+   },
+   "range_old": {
+    "inside": 0.817,
+    "below": 0.058,
+    "above": 0.125,
+    "width": 3.68
+   },
+   "range_new": {
+    "inside": 0.802,
+    "below": 0.106,
+    "above": 0.092,
+    "width": 3.72
+   }
+  },
+  "no auditor, half way to the usual result": {
+   "against_own": {
+    "gain": 0.0442,
+    "low": 0.0138,
+    "high": 0.0866,
+    "total": 1.0287
+   },
+   "against_most_followed": {
+    "gain": 1.0184,
+    "low": 0.6702,
+    "high": 1.4223,
+    "total": 1.2568
+   },
+   "range_old": {
+    "inside": 0.807,
+    "below": 0.065,
+    "above": 0.128,
+    "width": 3.69
+   },
+   "range_new": {
+    "inside": 0.788,
+    "below": 0.113,
+    "above": 0.099,
+    "width": 3.73
+   }
+  },
+  "no auditor, quarter way to the usual result": {
+   "against_own": {
+    "gain": 0.0534,
+    "low": 0.0135,
+    "high": 0.1023,
+    "total": 1.0398
+   },
+   "against_most_followed": {
+    "gain": 1.0361,
+    "low": 0.6782,
+    "high": 1.4452,
+    "total": 1.2703
+   },
+   "range_old": {
+    "inside": 0.812,
+    "below": 0.06,
+    "above": 0.128,
+    "width": 3.71
+   },
+   "range_new": {
+    "inside": 0.805,
+    "below": 0.106,
+    "above": 0.089,
+    "width": 3.75
+   }
+  },
+  "no auditor, forecast stretched by a quarter": {
+   "against_own": {
+    "gain": 0.061,
+    "low": 0.0148,
+    "high": 0.1127,
+    "total": 1.0437
+   },
+   "against_most_followed": {
+    "gain": 1.0508,
+    "low": 0.6912,
+    "high": 1.4538,
+    "total": 1.275
+   },
+   "range_old": {
+    "inside": 0.819,
+    "below": 0.055,
+    "above": 0.125,
+    "width": 3.77
+   },
+   "range_new": {
+    "inside": 0.793,
+    "below": 0.113,
+    "above": 0.094,
+    "width": 3.79
+   }
+  }
+ },
+ "per_period": {
+  "e3_tune": {
+   "old: limit at 50% doubt, reject at 80%": {
+    "against_own": {
+     "gain": -0.0059,
+     "low": -0.1702,
+     "high": 0.1062,
+     "total": 1.0149
+    },
+    "against_most_followed": {
+     "gain": 0.8332,
+     "low": 0.4056,
+     "high": 1.4046,
+     "total": 1.2067
+    },
+    "range_old": {
+     "inside": 0.84,
+     "below": 0.02,
+     "above": 0.14,
+     "width": 4.02
+    },
+    "range_new": {
+     "inside": 0.86,
+     "below": 0.04,
+     "above": 0.1,
+     "width": 4.0
+    }
+   },
+   "limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": -0.0018,
+     "low": -0.1682,
+     "high": 0.1099,
+     "total": 1.0172
+    },
+    "against_most_followed": {
+     "gain": 0.8407,
+     "low": 0.4063,
+     "high": 1.408,
+     "total": 1.2095
+    },
+    "range_old": {
+     "inside": 0.83,
+     "below": 0.02,
+     "above": 0.15,
+     "width": 4.03
+    },
+    "range_new": {
+     "inside": 0.86,
+     "below": 0.04,
+     "above": 0.1,
+     "width": 4.0
+    }
+   },
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+    "against_own": {
+     "gain": -0.0117,
+     "low": -0.175,
+     "high": 0.1158,
+     "total": 1.012
+    },
+    "against_most_followed": {
+     "gain": 0.8224,
+     "low": 0.3996,
+     "high": 1.3861,
+     "total": 1.2032
+    },
+    "range_old": {
+     "inside": 0.82,
+     "below": 0.03,
+     "above": 0.15,
+     "width": 4.03
+    },
+    "range_new": {
+     "inside": 0.83,
+     "below": 0.05,
+     "above": 0.12,
+     "width": 4.01
+    }
+   },
+   "value x (1 - doubt), limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": -0.0117,
+     "low": -0.175,
+     "high": 0.1158,
+     "total": 1.012
+    },
+    "against_most_followed": {
+     "gain": 0.8224,
+     "low": 0.3996,
+     "high": 1.3861,
+     "total": 1.2032
+    },
+    "range_old": {
+     "inside": 0.82,
+     "below": 0.03,
+     "above": 0.15,
+     "width": 4.03
+    },
+    "range_new": {
+     "inside": 0.83,
+     "below": 0.05,
+     "above": 0.12,
+     "width": 4.01
+    }
+   },
+   "no auditor": {
+    "against_own": {
+     "gain": 0.0573,
+     "low": -0.0093,
+     "high": 0.1247,
+     "total": 1.0369
+    },
+    "against_most_followed": {
+     "gain": 0.9496,
+     "low": 0.5451,
+     "high": 1.4932,
+     "total": 1.2328
+    },
+    "range_old": {
+     "inside": 0.84,
+     "below": 0.01,
+     "above": 0.15,
+     "width": 4.17
+    },
+    "range_new": {
+     "inside": 0.87,
+     "below": 0.03,
+     "above": 0.1,
+     "width": 4.16
+    }
+   },
+   "no auditor, caution 0": {
+    "against_own": {
+     "gain": 0.0574,
+     "low": 0.0017,
+     "high": 0.1225,
+     "total": 1.0377
+    },
+    "against_most_followed": {
+     "gain": 0.9499,
+     "low": 0.5453,
+     "high": 1.5144,
+     "total": 1.2338
+    },
+    "range_old": {
+     "inside": 0.84,
+     "below": 0.01,
+     "above": 0.15,
+     "width": 4.19
+    },
+    "range_new": {
+     "inside": 0.87,
+     "below": 0.03,
+     "above": 0.1,
+     "width": 4.17
+    }
+   },
+   "no auditor, caution 0.5": {
+    "against_own": {
+     "gain": 0.0568,
+     "low": -0.0129,
+     "high": 0.1295,
+     "total": 1.0366
+    },
+    "against_most_followed": {
+     "gain": 0.9488,
+     "low": 0.5583,
+     "high": 1.4921,
+     "total": 1.2325
+    },
+    "range_old": {
+     "inside": 0.82,
+     "below": 0.02,
+     "above": 0.16,
+     "width": 4.15
+    },
+    "range_new": {
+     "inside": 0.86,
+     "below": 0.03,
+     "above": 0.11,
+     "width": 4.15
+    }
+   },
+   "no auditor, half way to the usual result": {
+    "against_own": {
+     "gain": 0.0227,
+     "low": -0.0122,
+     "high": 0.0703,
+     "total": 1.0081
+    },
+    "against_most_followed": {
+     "gain": 0.8859,
+     "low": 0.4897,
+     "high": 1.4555,
+     "total": 1.1986
+    },
+    "range_old": {
+     "inside": 0.79,
+     "below": 0.05,
+     "above": 0.16,
+     "width": 4.14
+    },
+    "range_new": {
+     "inside": 0.84,
+     "below": 0.06,
+     "above": 0.1,
+     "width": 4.14
+    }
+   },
+   "no auditor, quarter way to the usual result": {
+    "against_own": {
+     "gain": 0.0463,
+     "low": -0.0045,
+     "high": 0.1114,
+     "total": 1.0323
+    },
+    "against_most_followed": {
+     "gain": 0.9293,
+     "low": 0.5185,
+     "high": 1.5149,
+     "total": 1.2274
+    },
+    "range_old": {
+     "inside": 0.83,
+     "below": 0.01,
+     "above": 0.16,
+     "width": 4.16
+    },
+    "range_new": {
+     "inside": 0.87,
+     "below": 0.04,
+     "above": 0.09,
+     "width": 4.16
+    }
+   },
+   "no auditor, forecast stretched by a quarter": {
+    "against_own": {
+     "gain": 0.0634,
+     "low": -0.0145,
+     "high": 0.1441,
+     "total": 1.0401
+    },
+    "against_most_followed": {
+     "gain": 0.9609,
+     "low": 0.5663,
+     "high": 1.504,
+     "total": 1.2367
+    },
+    "range_old": {
+     "inside": 0.83,
+     "below": 0.02,
+     "above": 0.15,
+     "width": 4.26
+    },
+    "range_new": {
+     "inside": 0.86,
+     "below": 0.04,
+     "above": 0.1,
+     "width": 4.21
+    }
+   }
+  },
+  "e3_test": {
+   "old: limit at 50% doubt, reject at 80%": {
+    "against_own": {
+     "gain": 0.014,
+     "low": -0.1034,
+     "high": 0.1434,
+     "total": 0.9896
+    },
+    "against_most_followed": {
+     "gain": 1.1682,
+     "low": 0.7061,
+     "high": 1.9317,
+     "total": 1.725
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.067,
+     "above": 0.076,
+     "width": 4.09
+    },
+    "range_new": {
+     "inside": 0.8,
+     "below": 0.152,
+     "above": 0.048,
+     "width": 4.17
+    }
+   },
+   "limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.0425,
+     "low": -0.0525,
+     "high": 0.1553,
+     "total": 1.019
+    },
+    "against_most_followed": {
+     "gain": 1.2292,
+     "low": 0.7556,
+     "high": 2.0098,
+     "total": 1.7763
+    },
+    "range_old": {
+     "inside": 0.876,
+     "below": 0.048,
+     "above": 0.076,
+     "width": 4.11
+    },
+    "range_new": {
+     "inside": 0.819,
+     "below": 0.133,
+     "above": 0.048,
+     "width": 4.18
+    }
+   },
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+    "against_own": {
+     "gain": 0.0124,
+     "low": -0.1016,
+     "high": 0.1394,
+     "total": 0.9861
+    },
+    "against_most_followed": {
+     "gain": 1.1647,
+     "low": 0.6994,
+     "high": 1.9302,
+     "total": 1.719
+    },
+    "range_old": {
+     "inside": 0.848,
+     "below": 0.076,
+     "above": 0.076,
+     "width": 4.08
+    },
+    "range_new": {
+     "inside": 0.81,
+     "below": 0.143,
+     "above": 0.048,
+     "width": 4.17
+    }
+   },
+   "value x (1 - doubt), limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.0398,
+     "low": -0.0513,
+     "high": 0.147,
+     "total": 1.0156
+    },
+    "against_most_followed": {
+     "gain": 1.2234,
+     "low": 0.7392,
+     "high": 2.0182,
+     "total": 1.7704
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.067,
+     "above": 0.076,
+     "width": 4.1
+    },
+    "range_new": {
+     "inside": 0.829,
+     "below": 0.124,
+     "above": 0.048,
+     "width": 4.18
+    }
+   },
+   "no auditor": {
+    "against_own": {
+     "gain": 0.0654,
+     "low": -0.0103,
+     "high": 0.1715,
+     "total": 1.0445
+    },
+    "against_most_followed": {
+     "gain": 1.2781,
+     "low": 0.7927,
+     "high": 2.0357,
+     "total": 1.8206
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.057,
+     "above": 0.086,
+     "width": 4.09
+    },
+    "range_new": {
+     "inside": 0.819,
+     "below": 0.133,
+     "above": 0.048,
+     "width": 4.16
+    }
+   },
+   "no auditor, caution 0": {
+    "against_own": {
+     "gain": 0.0528,
+     "low": -0.0181,
+     "high": 0.1599,
+     "total": 1.0413
+    },
+    "against_most_followed": {
+     "gain": 1.2512,
+     "low": 0.7546,
+     "high": 2.0267,
+     "total": 1.8152
+    },
+    "range_old": {
+     "inside": 0.838,
+     "below": 0.076,
+     "above": 0.086,
+     "width": 4.12
+    },
+    "range_new": {
+     "inside": 0.79,
+     "below": 0.162,
+     "above": 0.048,
+     "width": 4.17
+    }
+   },
+   "no auditor, caution 0.5": {
+    "against_own": {
+     "gain": 0.0727,
+     "low": -0.0063,
+     "high": 0.1793,
+     "total": 1.0504
+    },
+    "against_most_followed": {
+     "gain": 1.2937,
+     "low": 0.7945,
+     "high": 2.0681,
+     "total": 1.8311
+    },
+    "range_old": {
+     "inside": 0.848,
+     "below": 0.067,
+     "above": 0.086,
+     "width": 4.06
+    },
+    "range_new": {
+     "inside": 0.829,
+     "below": 0.124,
+     "above": 0.048,
+     "width": 4.13
+    }
+   },
+   "no auditor, half way to the usual result": {
+    "against_own": {
+     "gain": 0.0603,
+     "low": 0.006,
+     "high": 0.153,
+     "total": 1.0371
+    },
+    "against_most_followed": {
+     "gain": 1.2671,
+     "low": 0.7598,
+     "high": 2.0291,
+     "total": 1.8079
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.057,
+     "above": 0.086,
+     "width": 4.08
+    },
+    "range_new": {
+     "inside": 0.8,
+     "below": 0.124,
+     "above": 0.076,
+     "width": 4.16
+    }
+   },
+   "no auditor, quarter way to the usual result": {
+    "against_own": {
+     "gain": 0.0673,
+     "low": -0.0006,
+     "high": 0.168,
+     "total": 1.0509
+    },
+    "against_most_followed": {
+     "gain": 1.2822,
+     "low": 0.7627,
+     "high": 2.0735,
+     "total": 1.8319
+    },
+    "range_old": {
+     "inside": 0.838,
+     "below": 0.076,
+     "above": 0.086,
+     "width": 4.1
+    },
+    "range_new": {
+     "inside": 0.829,
+     "below": 0.114,
+     "above": 0.057,
+     "width": 4.17
+    }
+   },
+   "no auditor, forecast stretched by a quarter": {
+    "against_own": {
+     "gain": 0.0652,
+     "low": -0.0263,
+     "high": 0.1926,
+     "total": 1.0503
+    },
+    "against_most_followed": {
+     "gain": 1.2776,
+     "low": 0.7844,
+     "high": 2.0645,
+     "total": 1.8309
+    },
+    "range_old": {
+     "inside": 0.819,
+     "below": 0.076,
+     "above": 0.105,
+     "width": 4.14
+    },
+    "range_new": {
+     "inside": 0.79,
+     "below": 0.152,
+     "above": 0.057,
+     "width": 4.17
+    }
+   }
+  },
+  "e2_test": {
+   "old: limit at 50% doubt, reject at 80%": {
+    "against_own": {
+     "gain": 0.0107,
+     "low": -0.0692,
+     "high": 0.0859,
+     "total": 1.0185
+    },
+    "against_most_followed": {
+     "gain": 0.8425,
+     "low": 0.3193,
+     "high": 1.424,
+     "total": 1.1057
+    },
+    "range_old": {
+     "inside": 0.743,
+     "below": 0.105,
+     "above": 0.152,
+     "width": 3.51
+    },
+    "range_new": {
+     "inside": 0.724,
+     "below": 0.152,
+     "above": 0.124,
+     "width": 3.56
+    }
+   },
+   "limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.0103,
+     "low": -0.0679,
+     "high": 0.0845,
+     "total": 1.0171
+    },
+    "against_most_followed": {
+     "gain": 0.8419,
+     "low": 0.3202,
+     "high": 1.4337,
+     "total": 1.1042
+    },
+    "range_old": {
+     "inside": 0.743,
+     "below": 0.105,
+     "above": 0.152,
+     "width": 3.51
+    },
+    "range_new": {
+     "inside": 0.724,
+     "below": 0.152,
+     "above": 0.124,
+     "width": 3.56
+    }
+   },
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+    "against_own": {
+     "gain": 0.0213,
+     "low": -0.0592,
+     "high": 0.1007,
+     "total": 1.0209
+    },
+    "against_most_followed": {
+     "gain": 0.8619,
+     "low": 0.3273,
+     "high": 1.4691,
+     "total": 1.1083
+    },
+    "range_old": {
+     "inside": 0.752,
+     "below": 0.086,
+     "above": 0.162,
+     "width": 3.51
+    },
+    "range_new": {
+     "inside": 0.724,
+     "below": 0.143,
+     "above": 0.133,
+     "width": 3.56
+    }
+   },
+   "value x (1 - doubt), limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.0213,
+     "low": -0.0592,
+     "high": 0.1007,
+     "total": 1.0209
+    },
+    "against_most_followed": {
+     "gain": 0.862,
+     "low": 0.3273,
+     "high": 1.4691,
+     "total": 1.1083
+    },
+    "range_old": {
+     "inside": 0.752,
+     "below": 0.086,
+     "above": 0.162,
+     "width": 3.51
+    },
+    "range_new": {
+     "inside": 0.724,
+     "below": 0.143,
+     "above": 0.133,
+     "width": 3.56
+    }
+   },
+   "no auditor": {
+    "against_own": {
+     "gain": 0.017,
+     "low": -0.06,
+     "high": 0.0892,
+     "total": 1.0193
+    },
+    "against_most_followed": {
+     "gain": 0.854,
+     "low": 0.3274,
+     "high": 1.4691,
+     "total": 1.1066
+    },
+    "range_old": {
+     "inside": 0.762,
+     "below": 0.095,
+     "above": 0.143,
+     "width": 3.51
+    },
+    "range_new": {
+     "inside": 0.733,
+     "below": 0.143,
+     "above": 0.124,
+     "width": 3.55
+    }
+   },
+   "no auditor, caution 0": {
+    "against_own": {
+     "gain": 0.0217,
+     "low": -0.0574,
+     "high": 0.0938,
+     "total": 1.021
+    },
+    "against_most_followed": {
+     "gain": 0.8626,
+     "low": 0.3278,
+     "high": 1.4859,
+     "total": 1.1084
+    },
+    "range_old": {
+     "inside": 0.79,
+     "below": 0.086,
+     "above": 0.124,
+     "width": 3.53
+    },
+    "range_new": {
+     "inside": 0.743,
+     "below": 0.143,
+     "above": 0.114,
+     "width": 3.57
+    }
+   },
+   "no auditor, caution 0.5": {
+    "against_own": {
+     "gain": 0.0134,
+     "low": -0.0587,
+     "high": 0.087,
+     "total": 1.018
+    },
+    "against_most_followed": {
+     "gain": 0.8475,
+     "low": 0.3236,
+     "high": 1.4711,
+     "total": 1.1052
+    },
+    "range_old": {
+     "inside": 0.762,
+     "below": 0.086,
+     "above": 0.152,
+     "width": 3.47
+    },
+    "range_new": {
+     "inside": 0.733,
+     "below": 0.143,
+     "above": 0.124,
+     "width": 3.53
+    }
+   },
+   "no auditor, half way to the usual result": {
+    "against_own": {
+     "gain": 0.0447,
+     "low": 0.0076,
+     "high": 0.1084,
+     "total": 1.0246
+    },
+    "against_most_followed": {
+     "gain": 0.9046,
+     "low": 0.3393,
+     "high": 1.5416,
+     "total": 1.1123
+    },
+    "range_old": {
+     "inside": 0.752,
+     "below": 0.095,
+     "above": 0.152,
+     "width": 3.46
+    },
+    "range_new": {
+     "inside": 0.733,
+     "below": 0.143,
+     "above": 0.124,
+     "width": 3.5
+    }
+   },
+   "no auditor, quarter way to the usual result": {
+    "against_own": {
+     "gain": 0.0303,
+     "low": -0.0517,
+     "high": 0.1079,
+     "total": 1.0221
+    },
+    "against_most_followed": {
+     "gain": 0.8784,
+     "low": 0.3405,
+     "high": 1.5017,
+     "total": 1.1096
+    },
+    "range_old": {
+     "inside": 0.743,
+     "below": 0.095,
+     "above": 0.162,
+     "width": 3.49
+    },
+    "range_new": {
+     "inside": 0.724,
+     "below": 0.152,
+     "above": 0.124,
+     "width": 3.53
+    }
+   },
+   "no auditor, forecast stretched by a quarter": {
+    "against_own": {
+     "gain": 0.0222,
+     "low": -0.0631,
+     "high": 0.1007,
+     "total": 1.0216
+    },
+    "against_most_followed": {
+     "gain": 0.8635,
+     "low": 0.3278,
+     "high": 1.4676,
+     "total": 1.109
+    },
+    "range_old": {
+     "inside": 0.8,
+     "below": 0.076,
+     "above": 0.124,
+     "width": 3.56
+    },
+    "range_new": {
+     "inside": 0.752,
+     "below": 0.143,
+     "above": 0.105,
+     "width": 3.59
+    }
+   }
+  },
+  "e1_test": {
+   "old: limit at 50% doubt, reject at 80%": {
+    "against_own": {
+     "gain": 0.0345,
+     "low": -0.0549,
+     "high": 0.1641,
+     "total": 1.0535
+    },
+    "against_most_followed": {
+     "gain": 1.0043,
+     "low": 0.6076,
+     "high": 1.5707,
+     "total": 1.5325
+    },
+    "range_old": {
+     "inside": 0.819,
+     "below": 0.057,
+     "above": 0.124,
+     "width": 3.14
+    },
+    "range_new": {
+     "inside": 0.781,
+     "below": 0.124,
+     "above": 0.095,
+     "width": 3.16
+    }
+   },
+   "limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.05,
+     "low": -0.0239,
+     "high": 0.1757,
+     "total": 1.0739
+    },
+    "against_most_followed": {
+     "gain": 1.0344,
+     "low": 0.6223,
+     "high": 1.6165,
+     "total": 1.5622
+    },
+    "range_old": {
+     "inside": 0.848,
+     "below": 0.057,
+     "above": 0.095,
+     "width": 3.18
+    },
+    "range_new": {
+     "inside": 0.8,
+     "below": 0.124,
+     "above": 0.076,
+     "width": 3.22
+    }
+   },
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+    "against_own": {
+     "gain": 0.0591,
+     "low": -0.0288,
+     "high": 0.1918,
+     "total": 1.0843
+    },
+    "against_most_followed": {
+     "gain": 1.0521,
+     "low": 0.6588,
+     "high": 1.6049,
+     "total": 1.5773
+    },
+    "range_old": {
+     "inside": 0.8,
+     "below": 0.057,
+     "above": 0.143,
+     "width": 3.12
+    },
+    "range_new": {
+     "inside": 0.752,
+     "below": 0.114,
+     "above": 0.133,
+     "width": 3.14
+    }
+   },
+   "value x (1 - doubt), limit at 80%, reject at 95%": {
+    "against_own": {
+     "gain": 0.073,
+     "low": -0.0046,
+     "high": 0.21,
+     "total": 1.0969
+    },
+    "against_most_followed": {
+     "gain": 1.0789,
+     "low": 0.6751,
+     "high": 1.6603,
+     "total": 1.5957
+    },
+    "range_old": {
+     "inside": 0.81,
+     "below": 0.057,
+     "above": 0.133,
+     "width": 3.14
+    },
+    "range_new": {
+     "inside": 0.762,
+     "below": 0.114,
+     "above": 0.124,
+     "width": 3.18
+    }
+   },
+   "no auditor": {
+    "against_own": {
+     "gain": 0.0551,
+     "low": -0.0205,
+     "high": 0.1751,
+     "total": 1.0819
+    },
+    "against_most_followed": {
+     "gain": 1.0442,
+     "low": 0.6288,
+     "high": 1.6447,
+     "total": 1.5738
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.057,
+     "above": 0.086,
+     "width": 3.18
+    },
+    "range_new": {
+     "inside": 0.8,
+     "below": 0.124,
+     "above": 0.076,
+     "width": 3.22
+    }
+   },
+   "no auditor, caution 0": {
+    "against_own": {
+     "gain": 0.0725,
+     "low": -0.0019,
+     "high": 0.188,
+     "total": 1.0924
+    },
+    "against_most_followed": {
+     "gain": 1.0781,
+     "low": 0.6616,
+     "high": 1.6842,
+     "total": 1.5891
+    },
+    "range_old": {
+     "inside": 0.857,
+     "below": 0.048,
+     "above": 0.095,
+     "width": 3.21
+    },
+    "range_new": {
+     "inside": 0.81,
+     "below": 0.105,
+     "above": 0.086,
+     "width": 3.25
+    }
+   },
+   "no auditor, caution 0.5": {
+    "against_own": {
+     "gain": 0.0529,
+     "low": -0.0232,
+     "high": 0.1738,
+     "total": 1.0831
+    },
+    "against_most_followed": {
+     "gain": 1.0401,
+     "low": 0.6314,
+     "high": 1.6398,
+     "total": 1.5756
+    },
+    "range_old": {
+     "inside": 0.838,
+     "below": 0.057,
+     "above": 0.105,
+     "width": 3.15
+    },
+    "range_new": {
+     "inside": 0.79,
+     "below": 0.124,
+     "above": 0.086,
+     "width": 3.2
+    }
+   },
+   "no auditor, half way to the usual result": {
+    "against_own": {
+     "gain": 0.0485,
+     "low": -0.0267,
+     "high": 0.1863,
+     "total": 1.0879
+    },
+    "against_most_followed": {
+     "gain": 1.0316,
+     "low": 0.6137,
+     "high": 1.6288,
+     "total": 1.5826
+    },
+    "range_old": {
+     "inside": 0.829,
+     "below": 0.057,
+     "above": 0.114,
+     "width": 3.18
+    },
+    "range_new": {
+     "inside": 0.781,
+     "below": 0.124,
+     "above": 0.095,
+     "width": 3.22
+    }
+   },
+   "no auditor, quarter way to the usual result": {
+    "against_own": {
+     "gain": 0.0697,
+     "low": -0.0053,
+     "high": 0.2084,
+     "total": 1.1031
+    },
+    "against_most_followed": {
+     "gain": 1.0727,
+     "low": 0.6618,
+     "high": 1.6659,
+     "total": 1.6048
+    },
+    "range_old": {
+     "inside": 0.838,
+     "below": 0.057,
+     "above": 0.105,
+     "width": 3.2
+    },
+    "range_new": {
+     "inside": 0.8,
+     "below": 0.114,
+     "above": 0.086,
+     "width": 3.24
+    }
+   },
+   "no auditor, forecast stretched by a quarter": {
+    "against_own": {
+     "gain": 0.0946,
+     "low": 0.0151,
+     "high": 0.2116,
+     "total": 1.1144
+    },
+    "against_most_followed": {
+     "gain": 1.1209,
+     "low": 0.6901,
+     "high": 1.7986,
+     "total": 1.6212
+    },
+    "range_old": {
+     "inside": 0.829,
+     "below": 0.048,
+     "above": 0.124,
+     "width": 3.24
+    },
+    "range_new": {
+     "inside": 0.771,
+     "below": 0.114,
+     "above": 0.114,
+     "width": 3.27
+    }
+   }
+  }
+ },
+ "stand_in": {
+  "old: limit at 50% doubt, reject at 80%": {
+   "against_own": {
+    "gain": 0.0431,
+    "low": 0.0081,
+    "high": 0.0932,
+    "total": 1.0664
+   },
+   "against_most_followed": {
+    "gain": 1.1704,
+    "low": 0.9027,
+    "high": 1.506,
+    "total": 1.4067
+   },
+   "range_old": {
+    "inside": 0.788,
+    "below": 0.105,
+    "above": 0.106,
+    "width": 4.08
+   },
+   "range_new": {
+    "inside": 0.788,
+    "below": 0.136,
+    "above": 0.076,
+    "width": 4.19
+   }
+  },
+  "limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.057,
+    "low": 0.0237,
+    "high": 0.1015,
+    "total": 1.0711
+   },
+   "against_most_followed": {
+    "gain": 1.1994,
+    "low": 0.9231,
+    "high": 1.5439,
+    "total": 1.4129
+   },
+   "range_old": {
+    "inside": 0.801,
+    "below": 0.095,
+    "above": 0.104,
+    "width": 4.1
+   },
+   "range_new": {
+    "inside": 0.793,
+    "below": 0.132,
+    "above": 0.075,
+    "width": 4.2
+   }
+  },
+  "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+   "against_own": {
+    "gain": 0.0394,
+    "low": 0.0035,
+    "high": 0.088,
+    "total": 1.0637
+   },
+   "against_most_followed": {
+    "gain": 1.1627,
+    "low": 0.8968,
+    "high": 1.496,
+    "total": 1.4031
+   },
+   "range_old": {
+    "inside": 0.792,
+    "below": 0.096,
+    "above": 0.112,
+    "width": 4.06
+   },
+   "range_new": {
+    "inside": 0.795,
+    "below": 0.129,
+    "above": 0.076,
+    "width": 4.17
+   }
+  },
+  "value x (1 - doubt), limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.0466,
+    "low": 0.0139,
+    "high": 0.0919,
+    "total": 1.0666
+   },
+   "against_most_followed": {
+    "gain": 1.1776,
+    "low": 0.9064,
+    "high": 1.5119,
+    "total": 1.407
+   },
+   "range_old": {
+    "inside": 0.795,
+    "below": 0.092,
+    "above": 0.112,
+    "width": 4.06
+   },
+   "range_new": {
+    "inside": 0.8,
+    "below": 0.124,
+    "above": 0.076,
+    "width": 4.18
+   }
+  },
+  "no auditor": {
+   "against_own": {
+    "gain": 0.0743,
+    "low": 0.0443,
+    "high": 0.1108,
+    "total": 1.0783
+   },
+   "against_most_followed": {
+    "gain": 1.2353,
+    "low": 0.947,
+    "high": 1.5817,
+    "total": 1.4224
+   },
+   "range_old": {
+    "inside": 0.808,
+    "below": 0.088,
+    "above": 0.104,
+    "width": 4.12
+   },
+   "range_new": {
+    "inside": 0.795,
+    "below": 0.126,
+    "above": 0.078,
+    "width": 4.22
+   }
+  },
+  "no auditor, caution 0": {
+   "against_own": {
+    "gain": 0.0789,
+    "low": 0.0461,
+    "high": 0.1202,
+    "total": 1.0871
+   },
+   "against_most_followed": {
+    "gain": 1.245,
+    "low": 0.9694,
+    "high": 1.5854,
+    "total": 1.4339
+   },
+   "range_old": {
+    "inside": 0.799,
+    "below": 0.092,
+    "above": 0.109,
+    "width": 4.16
+   },
+   "range_new": {
+    "inside": 0.8,
+    "below": 0.126,
+    "above": 0.074,
+    "width": 4.27
+   }
+  },
+  "no auditor, caution 0.5": {
+   "against_own": {
+    "gain": 0.0663,
+    "low": 0.0321,
+    "high": 0.1078,
+    "total": 1.0732
+   },
+   "against_most_followed": {
+    "gain": 1.2186,
+    "low": 0.9455,
+    "high": 1.554,
+    "total": 1.4156
+   },
+   "range_old": {
+    "inside": 0.802,
+    "below": 0.09,
+    "above": 0.108,
+    "width": 4.06
+   },
+   "range_new": {
+    "inside": 0.795,
+    "below": 0.127,
+    "above": 0.077,
+    "width": 4.18
+   }
+  },
+  "no auditor, half way to the usual result": {
+   "against_own": {
+    "gain": 0.051,
+    "low": 0.027,
+    "high": 0.0827,
+    "total": 1.0356
+   },
+   "against_most_followed": {
+    "gain": 1.1867,
+    "low": 0.9129,
+    "high": 1.5326,
+    "total": 1.3661
+   },
+   "range_old": {
+    "inside": 0.813,
+    "below": 0.088,
+    "above": 0.099,
+    "width": 4.06
+   },
+   "range_new": {
+    "inside": 0.809,
+    "below": 0.118,
+    "above": 0.073,
+    "width": 4.18
+   }
+  },
+  "no auditor, quarter way to the usual result": {
+   "against_own": {
+    "gain": 0.0707,
+    "low": 0.045,
+    "high": 0.1052,
+    "total": 1.0514
+   },
+   "against_most_followed": {
+    "gain": 1.2277,
+    "low": 0.9421,
+    "high": 1.5907,
+    "total": 1.3869
+   },
+   "range_old": {
+    "inside": 0.802,
+    "below": 0.09,
+    "above": 0.108,
+    "width": 4.12
+   },
+   "range_new": {
+    "inside": 0.806,
+    "below": 0.123,
+    "above": 0.071,
+    "width": 4.23
+   }
+  },
+  "no auditor, forecast stretched by a quarter": {
+   "against_own": {
+    "gain": 0.0746,
+    "low": 0.0374,
+    "high": 0.1181,
+    "total": 1.0865
+   },
+   "against_most_followed": {
+    "gain": 1.2359,
+    "low": 0.9645,
+    "high": 1.5773,
+    "total": 1.4332
+   },
+   "range_old": {
+    "inside": 0.805,
+    "below": 0.085,
+    "above": 0.11,
+    "width": 4.23
+   },
+   "range_new": {
+    "inside": 0.798,
+    "below": 0.126,
+    "above": 0.076,
+    "width": 4.31
+   }
+  }
+ },
+ "stand_in_per_period": {
+  "e3_tune": {
+   "old: limit at 50% doubt, reject at 80%": 0.0347,
+   "limit at 80%, reject at 95%": 0.06,
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": 0.0207,
+   "value x (1 - doubt), limit at 80%, reject at 95%": 0.0394,
+   "no auditor": 0.0918,
+   "no auditor, caution 0": 0.0935,
+   "no auditor, caution 0.5": 0.0892,
+   "no auditor, half way to the usual result": 0.0531,
+   "no auditor, quarter way to the usual result": 0.0856,
+   "no auditor, forecast stretched by a quarter": 0.0988
+  },
+  "e3_test": {
+   "old: limit at 50% doubt, reject at 80%": 0.0374,
+   "limit at 80%, reject at 95%": 0.0523,
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": 0.0433,
+   "value x (1 - doubt), limit at 80%, reject at 95%": 0.052,
+   "no auditor": 0.0779,
+   "no auditor, caution 0": 0.0871,
+   "no auditor, caution 0.5": 0.074,
+   "no auditor, half way to the usual result": 0.0495,
+   "no auditor, quarter way to the usual result": 0.0668,
+   "no auditor, forecast stretched by a quarter": 0.0941
+  },
+  "e2_test": {
+   "old: limit at 50% doubt, reject at 80%": 0.053,
+   "limit at 80%, reject at 95%": 0.0609,
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": 0.0531,
+   "value x (1 - doubt), limit at 80%, reject at 95%": 0.0531,
+   "no auditor": 0.064,
+   "no auditor, caution 0": 0.0636,
+   "no auditor, caution 0.5": 0.0488,
+   "no auditor, half way to the usual result": 0.0495,
+   "no auditor, quarter way to the usual result": 0.0634,
+   "no auditor, forecast stretched by a quarter": 0.0476
+  },
+  "e1_test": {
+   "old: limit at 50% doubt, reject at 80%": 0.0476,
+   "limit at 80%, reject at 95%": 0.0548,
+   "chosen: value x (1 - doubt), limit at 50%, reject at 80%": 0.0409,
+   "value x (1 - doubt), limit at 80%, reject at 95%": 0.0418,
+   "no auditor": 0.0634,
+   "no auditor, caution 0": 0.0716,
+   "no auditor, caution 0.5": 0.0531,
+   "no auditor, half way to the usual result": 0.0517,
+   "no auditor, quarter way to the usual result": 0.0668,
+   "no auditor, forecast stretched by a quarter": 0.0583
+  }
+ },
+ "against_old": {
+  "limit at 80%, reject at 95%": {
+   "products": {
+    "gain": 0.0118,
+    "low": -0.0047,
+    "high": 0.0358,
+    "total": 1.0066
+   },
+   "stand_ins": {
+    "gain": 0.0133,
+    "low": 0.0021,
+    "high": 0.0268,
+    "total": 1.0044
+   }
+  },
+  "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+   "products": {
+    "gain": 0.0068,
+    "low": -0.0082,
+    "high": 0.0272,
+    "total": 1.0034
+   },
+   "stand_ins": {
+    "gain": -0.0036,
+    "low": -0.0183,
+    "high": 0.0094,
+    "total": 0.9975
+   }
+  },
+  "value x (1 - doubt), limit at 80%, reject at 95%": {
+   "products": {
+    "gain": 0.017,
+    "low": -0.0037,
+    "high": 0.0468,
+    "total": 1.0088
+   },
+   "stand_ins": {
+    "gain": 0.0033,
+    "low": -0.0142,
+    "high": 0.0186,
+    "total": 1.0002
+   }
+  },
+  "no auditor": {
+   "products": {
+    "gain": 0.0345,
+    "low": 0.0026,
+    "high": 0.086,
+    "total": 1.0183
+   },
+   "stand_ins": {
+    "gain": 0.0299,
+    "low": 0.011,
+    "high": 0.0493,
+    "total": 1.0112
+   }
+  },
+  "no auditor, caution 0": {
+   "products": {
+    "gain": 0.0369,
+    "low": 0.006,
+    "high": 0.0877,
+    "total": 1.0202
+   },
+   "stand_ins": {
+    "gain": 0.0343,
+    "low": 0.0153,
+    "high": 0.0533,
+    "total": 1.0194
+   }
+  },
+  "no auditor, caution 0.5": {
+   "products": {
+    "gain": 0.0347,
+    "low": -0.0002,
+    "high": 0.089,
+    "total": 1.0186
+   },
+   "stand_ins": {
+    "gain": 0.0222,
+    "low": 0.0007,
+    "high": 0.0433,
+    "total": 1.0064
+   }
+  },
+  "no auditor, half way to the usual result": {
+   "products": {
+    "gain": 0.0304,
+    "low": -0.0069,
+    "high": 0.0832,
+    "total": 1.0105
+   },
+   "stand_ins": {
+    "gain": 0.0075,
+    "low": -0.0259,
+    "high": 0.0333,
+    "total": 0.9712
+   }
+  },
+  "no auditor, quarter way to the usual result": {
+   "products": {
+    "gain": 0.0394,
+    "low": 0.0055,
+    "high": 0.092,
+    "total": 1.0214
+   },
+   "stand_ins": {
+    "gain": 0.0264,
+    "low": -0.0057,
+    "high": 0.0549,
+    "total": 0.9859
+   }
+  },
+  "no auditor, forecast stretched by a quarter": {
+   "products": {
+    "gain": 0.0469,
+    "low": 0.011,
+    "high": 0.0983,
+    "total": 1.0252
+   },
+   "stand_ins": {
+    "gain": 0.0302,
+    "low": 0.0045,
+    "high": 0.0531,
+    "total": 1.0188
+   }
+  }
+ },
+ "tampered": {
+  "old: limit at 50% doubt, reject at 80%": {
+   "against_own": {
+    "gain": 0.397,
+    "low": 0.1955,
+    "high": 0.7493,
+    "total": 1.2171
+   },
+   "against_old": {
+    "gain": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "total": 1.0
+   },
+   "paid_to_tampered": 12842
+  },
+  "limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.3917,
+    "low": 0.1874,
+    "high": 0.7205,
+    "total": 1.2172
+   },
+   "against_old": {
+    "gain": -0.0038,
+    "low": -0.0686,
+    "high": 0.0512,
+    "total": 1.0001
+   },
+   "paid_to_tampered": 28187
+  },
+  "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+   "against_own": {
+    "gain": 0.4078,
+    "low": 0.1929,
+    "high": 0.7816,
+    "total": 1.2232
+   },
+   "against_old": {
+    "gain": 0.0077,
+    "low": -0.0063,
+    "high": 0.0283,
+    "total": 1.005
+   },
+   "paid_to_tampered": 7673
+  },
+  "value x (1 - doubt), limit at 80%, reject at 95%": {
+   "against_own": {
+    "gain": 0.408,
+    "low": 0.1956,
+    "high": 0.7675,
+    "total": 1.225
+   },
+   "against_old": {
+    "gain": 0.0078,
+    "low": -0.0268,
+    "high": 0.0337,
+    "total": 1.0065
+   },
+   "paid_to_tampered": 7673
+  },
+  "no auditor": {
+   "against_own": {
+    "gain": 0.0726,
+    "low": -0.1192,
+    "high": 0.2666,
+    "total": 1.096
+   },
+   "against_old": {
+    "gain": -0.2322,
+    "low": -0.4618,
+    "high": -0.0976,
+    "total": 0.9005
+   },
+   "paid_to_tampered": 193263
+  },
+  "no auditor, caution 0": {
+   "against_own": {
+    "gain": 0.0771,
+    "low": -0.1161,
+    "high": 0.265,
+    "total": 1.1112
+   },
+   "against_old": {
+    "gain": -0.229,
+    "low": -0.4592,
+    "high": -0.0954,
+    "total": 0.913
+   },
+   "paid_to_tampered": 197193
+  },
+  "no auditor, caution 0.5": {
+   "against_own": {
+    "gain": 0.0441,
+    "low": -0.1332,
+    "high": 0.2345,
+    "total": 1.0672
+   },
+   "against_old": {
+    "gain": -0.2527,
+    "low": -0.4656,
+    "high": -0.1128,
+    "total": 0.8768
+   },
+   "paid_to_tampered": 196491
+  },
+  "no auditor, half way to the usual result": {
+   "against_own": {
+    "gain": 0.0497,
+    "low": -0.0425,
+    "high": 0.18,
+    "total": 1.0751
+   },
+   "against_old": {
+    "gain": -0.2486,
+    "low": -0.4264,
+    "high": -0.1386,
+    "total": 0.8833
+   },
+   "paid_to_tampered": 196023
+  },
+  "no auditor, quarter way to the usual result": {
+   "against_own": {
+    "gain": 0.0619,
+    "low": -0.1457,
+    "high": 0.2279,
+    "total": 1.092
+   },
+   "against_old": {
+    "gain": -0.2399,
+    "low": -0.4816,
+    "high": -0.0982,
+    "total": 0.8972
+   },
+   "paid_to_tampered": 194433
+  },
+  "no auditor, forecast stretched by a quarter": {
+   "against_own": {
+    "gain": 0.1538,
+    "low": -0.0871,
+    "high": 0.5591,
+    "total": 1.1957
+   },
+   "against_old": {
+    "gain": -0.1741,
+    "low": -0.4188,
+    "high": -0.025,
+    "total": 0.9824
+   },
+   "paid_to_tampered": 192749
+  }
+ },
+ "disagreements_per_campaign": {
+  "old: limit at 50% doubt, reject at 80%": {
+   "products": {
+    "raised": 1.53,
+    "money_held_back": 0.57
+   },
+   "tampered": {
+    "raised": 3.43,
+    "money_held_back": 3.26
+   }
+  },
+  "limit at 80%, reject at 95%": {
+   "products": {
+    "raised": 1.52,
+    "money_held_back": 0.32
+   },
+   "tampered": {
+    "raised": 3.4,
+    "money_held_back": 2.99
+   }
+  },
+  "chosen: value x (1 - doubt), limit at 50%, reject at 80%": {
+   "products": {
+    "raised": 1.53,
+    "money_held_back": 0.57
+   },
+   "tampered": {
+    "raised": 3.32,
+    "money_held_back": 3.15
+   }
+  },
+  "value x (1 - doubt), limit at 80%, reject at 95%": {
+   "products": {
+    "raised": 1.53,
+    "money_held_back": 0.32
+   },
+   "tampered": {
+    "raised": 3.32,
+    "money_held_back": 2.9
+   }
+  }
+ }
+}

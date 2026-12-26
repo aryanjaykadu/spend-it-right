@@ -1,10 +1,10 @@
 """Everything the Customise panel promises, in a real browser. Start the server first, then: python tests/customise.py [folder for pictures]"""
-import json, re, sys, time
+import json, os, re, sys, time
 from itertools import permutations
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-URL = "http://127.0.0.1:8000"
+URL = os.environ.get("APP_URL", "http://127.0.0.1:8000")
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 OWN = ("#ffff00", "#000000", "#ffffff")
 PARTS = {"result": "Expected result", "who": "Who to pay", "left": "Strongest left out", "change": "What would change it"}

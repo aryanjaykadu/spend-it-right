@@ -8,3 +8,7 @@ __pycache__/
 node_modules/
 *_encode_problem_statement_*.pdf
 dist/
+debug.log
+ChatGPT Image*
+docs/pitch.md
+sound-check/

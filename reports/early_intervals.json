@@ -1,0 +1,281 @@
+{
+  "earlier_campaigns": 415,
+  "policy": "chosen: value x (1 - doubt), limit at 50%, reject at 80%",
+  "simulation_seed": 7,
+  "horizon_days": 28,
+  "result_lag_days": 7,
+  "target_coverage": 0.8,
+  "evaluation_campaigns": 315,
+  "folds": {
+    "e3_test": {
+      "train": 80,
+      "last_train_outcome": "2018-12-16",
+      "first_test_start": "2018-12-24",
+      "last_test_outcome": "2019-02-17",
+      "test": 105,
+      "metrics": {
+        "current": {
+          "inside": 85,
+          "coverage": 0.8095238095238095,
+          "below": 15,
+          "above": 5,
+          "width_views": 6020245.557177129,
+          "score_views": 6689727.788886807,
+          "width_scaled": 1.4619843782034492,
+          "score_scaled": 1.6891956078961652
+        },
+        "pooled": {
+          "inside": 80,
+          "coverage": 0.7619047619047619,
+          "below": 24,
+          "above": 1,
+          "width_views": 7490662.29338058,
+          "score_views": 8300344.687300091,
+          "width_scaled": 1.83952242027509,
+          "score_scaled": 2.126539899991362
+        },
+        "conditional": {
+          "inside": 76,
+          "coverage": 0.7238095238095238,
+          "below": 27,
+          "above": 2,
+          "width_views": 14699647.157625057,
+          "score_views": 15865248.825837381,
+          "width_scaled": 2.204166986944321,
+          "score_scaled": 2.526576681860157
+        }
+      }
+    },
+    "e2_test": {
+      "train": 184,
+      "last_train_outcome": "2019-02-10",
+      "first_test_start": "2019-02-18",
+      "last_test_outcome": "2019-04-14",
+      "test": 105,
+      "metrics": {
+        "current": {
+          "inside": 76,
+          "coverage": 0.7238095238095238,
+          "below": 15,
+          "above": 14,
+          "width_views": 12539538.485279333,
+          "score_views": 17933279.31101548,
+          "width_scaled": 1.3124067312855754,
+          "score_scaled": 5.544438247504558
+        },
+        "pooled": {
+          "inside": 75,
+          "coverage": 0.7142857142857143,
+          "below": 16,
+          "above": 14,
+          "width_views": 12221975.133470153,
+          "score_views": 17737606.8759764,
+          "width_scaled": 1.2680302767061862,
+          "score_scaled": 5.560970507600455
+        },
+        "conditional": {
+          "inside": 76,
+          "coverage": 0.7238095238095238,
+          "below": 13,
+          "above": 16,
+          "width_views": 11456602.46149066,
+          "score_views": 17118126.982294016,
+          "width_scaled": 1.2371424151604558,
+          "score_scaled": 5.571896332998042
+        }
+      }
+    },
+    "e1_test": {
+      "train": 289,
+      "last_train_outcome": "2019-04-07",
+      "first_test_start": "2019-04-15",
+      "last_test_outcome": "2019-06-09",
+      "test": 105,
+      "metrics": {
+        "current": {
+          "inside": 79,
+          "coverage": 0.7523809523809524,
+          "below": 12,
+          "above": 14,
+          "width_views": 3008317.1836734395,
+          "score_views": 6990930.874606217,
+          "width_scaled": 1.2489919435360761,
+          "score_scaled": 3.2713475068201388
+        },
+        "pooled": {
+          "inside": 79,
+          "coverage": 0.7523809523809524,
+          "below": 12,
+          "above": 14,
+          "width_views": 3007200.2565526934,
+          "score_views": 6989537.684149194,
+          "width_scaled": 1.248785904559174,
+          "score_scaled": 3.273786771072606
+        },
+        "conditional": {
+          "inside": 80,
+          "coverage": 0.7619047619047619,
+          "below": 11,
+          "above": 14,
+          "width_views": 2969321.9640084333,
+          "score_views": 7049799.470291746,
+          "width_scaled": 1.2346702295167231,
+          "score_scaled": 3.302814217214552
+        }
+      }
+    }
+  },
+  "pooled": {
+    "current": {
+      "inside": 240,
+      "coverage": 0.7619047619047619,
+      "below": 42,
+      "above": 33,
+      "width_views": 7189367.0753766345,
+      "score_views": 10537979.324836168,
+      "width_scaled": 1.3411276843417,
+      "score_scaled": 3.5016604540736207
+    },
+    "pooled": {
+      "inside": 234,
+      "coverage": 0.7428571428571429,
+      "below": 52,
+      "above": 29,
+      "width_views": 7573279.227801141,
+      "score_views": 11009163.082475226,
+      "width_scaled": 1.4521128671801502,
+      "score_scaled": 3.653765726221474
+    },
+    "conditional": {
+      "inside": 232,
+      "coverage": 0.7365079365079366,
+      "below": 51,
+      "above": 32,
+      "width_views": 9708523.861041384,
+      "score_views": 13344391.75947438,
+      "width_scaled": 1.5586598772071667,
+      "score_scaled": 3.8004290773575837
+    }
+  },
+  "sensitivity_without_tuning_block": {
+    "earlier_campaigns": 315,
+    "policy": "chosen: value x (1 - doubt), limit at 50%, reject at 80%",
+    "simulation_seed": 7,
+    "horizon_days": 28,
+    "result_lag_days": 7,
+    "target_coverage": 0.8,
+    "evaluation_campaigns": 210,
+    "folds": {
+      "e2_test": {
+        "train": 84,
+        "last_train_outcome": "2019-02-10",
+        "first_test_start": "2019-02-18",
+        "last_test_outcome": "2019-04-14",
+        "test": 105,
+        "metrics": {
+          "current": {
+            "inside": 76,
+            "coverage": 0.7238095238095238,
+            "below": 15,
+            "above": 14,
+            "width_views": 12539538.485279333,
+            "score_views": 17933279.31101548,
+            "width_scaled": 1.3124067312855754,
+            "score_scaled": 5.544438247504558
+          },
+          "pooled": {
+            "inside": 76,
+            "coverage": 0.7238095238095238,
+            "below": 10,
+            "above": 19,
+            "width_views": 9514101.137589348,
+            "score_views": 16750749.14826137,
+            "width_scaled": 0.9533308354769033,
+            "score_scaled": 5.748492922442541
+          },
+          "conditional": {
+            "inside": 72,
+            "coverage": 0.6857142857142857,
+            "below": 8,
+            "above": 25,
+            "width_views": 6689052.983511754,
+            "score_views": 23975439.49408703,
+            "width_scaled": 1.0165293311171988,
+            "score_scaled": 5.87102654128806
+          }
+        }
+      },
+      "e1_test": {
+        "train": 189,
+        "last_train_outcome": "2019-04-07",
+        "first_test_start": "2019-04-15",
+        "last_test_outcome": "2019-06-09",
+        "test": 105,
+        "metrics": {
+          "current": {
+            "inside": 79,
+            "coverage": 0.7523809523809524,
+            "below": 12,
+            "above": 14,
+            "width_views": 3008317.1836734395,
+            "score_views": 6990930.874606217,
+            "width_scaled": 1.2489919435360761,
+            "score_scaled": 3.2713475068201388
+          },
+          "pooled": {
+            "inside": 83,
+            "coverage": 0.7904761904761904,
+            "below": 8,
+            "above": 14,
+            "width_views": 2941299.4250250645,
+            "score_views": 7009623.0980476085,
+            "width_scaled": 1.2216909670986973,
+            "score_scaled": 3.2975915864672656
+          },
+          "conditional": {
+            "inside": 83,
+            "coverage": 0.7904761904761904,
+            "below": 8,
+            "above": 14,
+            "width_views": 2992139.560817623,
+            "score_views": 7050367.704531254,
+            "width_scaled": 1.243761354180352,
+            "score_scaled": 3.3055082541237106
+          }
+        }
+      }
+    },
+    "pooled": {
+      "current": {
+        "inside": 155,
+        "coverage": 0.7380952380952381,
+        "below": 27,
+        "above": 28,
+        "width_views": 7773927.834476387,
+        "score_views": 12462105.092810849,
+        "width_scaled": 1.2806993374108255,
+        "score_scaled": 4.4078928771623485
+      },
+      "pooled": {
+        "inside": 159,
+        "coverage": 0.7571428571428571,
+        "below": 18,
+        "above": 33,
+        "width_views": 6227700.2813072065,
+        "score_views": 11880186.123154487,
+        "width_scaled": 1.0875109012878004,
+        "score_scaled": 4.523042254454903
+      },
+      "conditional": {
+        "inside": 155,
+        "coverage": 0.7380952380952381,
+        "below": 16,
+        "above": 39,
+        "width_views": 4840596.272164688,
+        "score_views": 15512903.59930914,
+        "width_scaled": 1.1301453426487753,
+        "score_scaled": 4.588267397705886
+      }
+    }
+  }
+}

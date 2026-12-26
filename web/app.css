@@ -115,3 +115,46 @@ button,md-gb-button,md-gb-icon-button,summary{touch-action:manipulation}@media p
 
 .mic{position:relative}.mic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 calc(var(--lv,0)*14px) color-mix(in srgb,var(--p) 30%,transparent);pointer-events:none}.mic[data-state=blocked]{opacity:.5}
 .say{transition:background var(--fx),opacity var(--fx)}.say.now{background:var(--pc);color:var(--opc)}.say.next{opacity:0}.row.say{display:flex;gap:16px;align-items:center}.say .av{flex:none}.av.p{background:var(--p);color:var(--op)}.say.now .av{animation:nod 900ms ease-in-out infinite alternate}@keyframes nod{from{rotate:-7deg}to{rotate:7deg;scale:1.06}}.ruling{display:flex;gap:14px;align-items:center;margin-top:12px;padding:18px 20px;border-radius:calc(24px*var(--r));background:var(--p);color:var(--op);font-size:18px}.ruling small{color:inherit}
+/* Version comparison */
+.compare-prompt,#compare-plan header,#compare-plan footer,#compare-plan li div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.compare-prompt{padding:10px 14px 10px 18px;margin-bottom:14px;background:var(--sc);color:var(--osc);border-radius:calc(20px * var(--r));font-size:15px;font-weight:550}
+.compare-prompt button,#log [data-compare],#compare-plan button{font:600 15px/1.25 var(--font);padding:10px 18px;border:0;border-radius:calc(24px * var(--r));min-height:44px;cursor:pointer;background:var(--p);color:var(--op)}
+#log [data-compare]{display:block;margin-top:10px}
+.compare-prompt button:disabled,#log [data-compare]:disabled{opacity:.5;cursor:wait}
+#compare-plan{width:min(660px,100vw - 20px);max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:calc(26px * var(--r));border:0;background:var(--s2);color:var(--on);padding:0;overflow:hidden;margin:auto;font:400 calc(16px * var(--z))/1.4 var(--font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;--pad:clamp(14px,4vw,26px)}
+#compare-plan[open]{display:flex;flex-direction:column}
+#compare-plan::backdrop{background:rgb(0 0 0 / .5)}
+#compare-plan header,#compare-plan footer{padding:14px var(--pad);flex-shrink:0}
+#compare-plan header span,#compare-plan p,#compare-plan li span,#compare-plan .same{color:var(--ov);font-size:.91em}
+#compare-plan h2,#compare-plan h3{margin:0;font:650 1.35em/1.25 var(--font)}
+#compare-plan h3{margin-top:1.3em;font-size:1.1em}
+#compare-plan p{margin:10px 0 14px}
+#compare-plan section{padding:0 var(--pad);overflow:auto;overscroll-behavior:contain;outline-offset:-3px}
+#compare-plan table{border-collapse:collapse;width:100%;text-align:right;font-size:.95em;table-layout:fixed}
+#compare-plan th,#compare-plan td{padding:10px 0 10px 4px;border-bottom:1px solid var(--olv)}
+#compare-plan th:first-child{text-align:left;padding-left:0}
+#compare-plan th{font-weight:550}
+#compare-plan thead th{position:sticky;top:0;background:var(--s2);color:var(--ov);font-size:.93em}
+#compare-plan .delta,#compare-plan li b{color:var(--p);font-weight:680}
+#compare-plan li b{font-size:.88em}
+#compare-plan ul{list-style:none;padding:0;margin:0}
+#compare-plan li{padding:12px 0}
+#compare-plan li+li{border-top:1px solid var(--olv)}
+#compare-plan footer{border-top:1px solid var(--olv)}
+#compare-plan #compare-undo{background:var(--sc);color:var(--osc)}
+#compare-plan #compare-close{margin-left:auto}
+@media(max-width:560px){
+  .compare-prompt{padding:14px;justify-content:center;text-align:center}
+  #compare-plan table{display:block;font-size:.88em}
+  #compare-plan thead,#compare-plan tbody{display:block}
+  #compare-plan thead{position:sticky;top:0}
+  #compare-plan tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5px;border-bottom:1px solid var(--olv);background:var(--s2)}
+  #compare-plan thead th:first-child{display:none}
+  #compare-plan th,#compare-plan td{border:0;padding:5px 0}
+  #compare-plan tbody th{grid-column:1/-1;padding:7px 0 0;color:var(--ov)}
+  #compare-plan td:first-of-type,#compare-plan thead th:nth-child(2){text-align:left}
+  #compare-plan td:nth-child(3),#compare-plan thead th:nth-child(3){text-align:center}
+  #compare-plan header,#compare-plan footer{padding-block:10px}
+  #compare-plan button{padding-inline:14px}
+}
+@media print{.compare-prompt,#compare-plan[open]{display:none}}

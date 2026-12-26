@@ -1,0 +1,62 @@
+{
+ "campaigns": 105,
+ "tampered": 21,
+ "policies": {
+  "no auditor": {
+   "honest_typical": 0.05135940888804491,
+   "honest_median": 0.0007726889575723206,
+   "honest_total": 1.048885082255396,
+   "tampered_typical": 0.0,
+   "wasted": 174476.19047619047
+  },
+  "act early (25% and 50%)": {
+   "honest_typical": 0.03771465511493033,
+   "honest_median": 0.0007726889575723206,
+   "honest_total": 1.0334018363768338,
+   "tampered_typical": 0.06888496891820584,
+   "wasted": 12761.904761904761
+  },
+  "steps at 50% and 80%": {
+   "honest_typical": 0.03580234511094438,
+   "honest_median": 0.0,
+   "honest_total": 1.0312438473935703,
+   "tampered_typical": 0.0856033804712597,
+   "wasted": 21523.809523809523
+  },
+  "steps at 80% and 95%": {
+   "honest_typical": 0.05264605310864212,
+   "honest_median": 0.0,
+   "honest_total": 1.0500398472336618,
+   "tampered_typical": 0.09162465342034154,
+   "wasted": 39238.09523809524
+  },
+  "chosen (value falls with doubt)": {
+   "honest_typical": 0.05157813640323172,
+   "honest_median": 0.0,
+   "honest_total": 1.050240946517682,
+   "tampered_typical": 0.08570870356512272,
+   "wasted": 17714.285714285714
+  },
+  "chosen, caution 0": {
+   "honest_typical": 0.0630140533260859,
+   "honest_median": 0.0007726889575723206,
+   "honest_total": 1.057729737754563,
+   "tampered_typical": 0.08322624414041613,
+   "wasted": 19619.04761904762
+  },
+  "chosen, caution 0.15": {
+   "honest_typical": 0.05553327934842156,
+   "honest_median": 0.0,
+   "honest_total": 1.0524357176209573,
+   "tampered_typical": 0.08389239104183255,
+   "wasted": 19619.04761904762
+  },
+  "chosen, caution 0.6": {
+   "honest_typical": 0.014874865871597365,
+   "honest_median": 0.0,
+   "honest_total": 1.0153783215538985,
+   "tampered_typical": 0.08335006922781463,
+   "wasted": 12000.0
+  }
+ }
+}

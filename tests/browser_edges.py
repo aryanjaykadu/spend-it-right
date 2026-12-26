@@ -1,7 +1,8 @@
 """Things people do to a web page by accident, in a real browser. Start the server first, then: python tests/browser_edges.py"""
+import os
 from playwright.sync_api import sync_playwright
 
-URL = "http://127.0.0.1:8000"
+URL = os.environ.get("APP_URL", "http://127.0.0.1:8000")
 
 
 def main():
