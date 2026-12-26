@@ -1,0 +1,38 @@
+{
+ "name": "Spend It Right",
+ "short_name": "Spend It Right",
+ "description": "Plan which creators to pay, question the plan, and replay what really happened.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#fffbff",
+ "theme_color": "#f4ecea",
+ "lang": "en-IN",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "static/brand/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "static/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "static/brand/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
