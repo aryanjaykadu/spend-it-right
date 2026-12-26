@@ -14,7 +14,7 @@ def main():
     assert head == git("rev-parse", "origin/main"), "push first, so that judges can open this commit"
     frozen = json.loads((ROOT / "FREEZE.json").read_text(encoding="utf8")) if (ROOT / "FREEZE.json").exists() else None
     link = f"Spend It Right\nEnCode 2027, Udgam, IIT Guwahati\n\nRepository: {url}\nCommit: {head}\n" + ("" if frozen else "\nRehearsal version: the final test has not been run yet.\n")
-    live = (f"Live prototype: {LIVE}\n\n" if LIVE else "") + """To run the prototype on your own computer (Windows, Python 3.13, 16 GB of memory):
+    live = (f"Live prototype: {LIVE}\nIt is always on and needs no account. It replays plans, answers and results recorded from the real system for a set of goals.\n\n" if LIVE else "") + """To run the full app, which plans any goal, on your own computer (Windows, Python 3.13, 16 GB of memory):
 
 1. Get the code:            git clone """ + url + """
 2. Follow "Set up" in README.md, including Ollama and the model qwen3.5:4b.

@@ -2,6 +2,8 @@
 
 An AI system for the EnCode / Live2.ai challenge. It takes a campaign brief and a budget, and returns a spending plan a brand manager can question, change and approve.
 
+**Try it now:** https://aryanjaykadu.github.io/spend-it-right/ is an always-on demo. It replays plans, answers and replays recorded from the real system for a set of goals (`scripts/make_demo.py`). To plan any goal, run the app as described below.
+
 ## Set up
 
 You need Python 3.13, about 10 GB of free disk space, 16 GB of memory and [Ollama](https://ollama.com).
