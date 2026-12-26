@@ -78,6 +78,34 @@ READ = """You turn a brand manager's brief into JSON. Copy, do not invent.
 PEOPLE = re.compile(r"beginners?|students?|adults?|teens?|teenagers?|kids?|child|children|men|women|parents?|famil(y|ies)|buyers?|customers?|professionals?|workers?|boys?|girls?|college|young|working|audiences?|people|ages?|life|channels?|creators?|content|videos?")
 
 
+MENU = ("skincare", "beauty", "fashion", "fitness", "cooking", "baking", "gaming", "technology reviews", "photography", "travel", "outdoor life", "daily routines", "cars", "motorcycle", "dogs", "cats", "pregnancy", "toddler", "diy", "woodworking",
+        "drawing", "painting", "crafts", "science", "math", "music", "guitar", "football", "cricket", "basketball", "running", "yoga", "hairstyles", "makeup", "gardening", "home decor", "comedy", "movies", "books", "study tips", "business", "personal finance", "fishing", "cycling", "food")
+RISKS = ((r"skin|sunscreen|face|serum|cream|lotion|hair|health|vitamin|supplement|medicine|wellness", "medical claims"), (r"protein|snack|diet|gym|fitness|weight|nutrition|energy bar", "extreme dieting"),
+         (r"student|teen|kid|child|school|toy|baby|toddler|game|gaming", "violent or adult content"))
+INFER = """A brand manager describes a product and its buyers. Say which kinds of YouTube creators to pay.
+use: in a few words, what the product is and when it is used.
+topics: 1 to 3 choices from the list, the closest first. Each must be about the product itself or about the moment it is used. Give one topic rather than add a weak one.
+Examples:
+running watch for joggers -> running, fitness
+lunch box for school children -> cooking, toddler
+face wash for teenagers -> skincare, beauty
+cat food for new owners -> cats
+laptop for engineering students -> technology reviews, study tips
+baby carrier for new parents -> toddler, pregnancy
+tent for families -> outdoor life, travel"""
+
+
+def infer(text, known, meter=None):
+    """Topics and content to avoid for a goal that names none. The model can only pick topics from a fixed list, so it cannot make one up; what to avoid follows written rules."""
+    menu = [t for t in MENU if known(t)]
+    d = ask(INFER, text, obj(use=STR, topics=dict(type="array", items=dict(type="string", enum=menu), minItems=1, maxItems=3)), meter, 160)
+    topics = [t for t in dict.fromkeys(d["topics"]) if t in menu][:3]
+    if len(topics) > 1:                               # a small model likes to add one that has nothing to do with it, so each is checked by itself
+        v = ask("For each kind of YouTube channel, say whether advertising this product there makes obvious sense. Be strict: false if the link needs explaining.", f"Product and buyers: {text}", obj(**{t: dict(type="boolean") for t in topics}), meter, 80)
+        topics = [t for t in topics if v[t]] or topics[:1]
+    return topics, [a for r, a in RISKS if re.search(r"\b(?:" + r + ")", text, re.I)][:1]
+
+
 def read_brief(text, meter=None):
     d = ask(READ, text, obj(brand=STR, goal=STR, audience=STR, topics=LIST, avoid=LIST), meter)
     tidy = lambda xs, n: list(dict.fromkeys(x.strip().lower() for x in xs if x.strip() and len(x.split()) <= 5))[:n]
@@ -93,8 +121,6 @@ def read_brief(text, meter=None):
     from .understand import understand
     d["avoid"] = tidy(d["avoid"] + understand(text)[0]["add_avoid"], 6)       # the rules catch "keep away from politics and drinking"
     d["budget"] = rupees(text)
-    if not d["topics"]:
-        raise LLMError("no topics found in the brief")
     return d
 
 

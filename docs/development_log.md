@@ -9,7 +9,7 @@ Results we saw while building, kept because they changed the system. They came f
 | 24 Dec 2026 | Auditor signals on 1,200 creators | Channel counters did not separate planted inflation from real surges (0.56 to 0.58 on a 0.5 to 1 scale); likes did (0.85) | Dropped the counters, built the likes test |
 | 24 Dec 2026 | Rebuilt auditor, acting at 50% and 80% | Typical tuning campaign 3.2% above our own planner | Adopted; the comparison is now `reports/dev_policy.json` |
 | 24 Dec 2026 | Ten other ways to forecast for the plan | None beat the current one on tuning campaigns | Kept the current one |
-| 24 Dec 2026 | Company labels on 39 channels labelled by hand | 37 right (missed Coffee Stain, wrongly flagged Hike Oregon) | Used them; the list is `docs/company_channels.txt` |
+| 24 Dec 2026 | Company labels on 39 channels labelled by hand | 37 right (one missed, one wrongly flagged) | Used them; the list is `docs/company_channels.txt` |
 | 23 Dec 2026 | First 871 channels in the file against the full list of 136,470 | Share in each follower band within 1.8 percentage points | Used the first 3 GB |
 | 24 Dec 2026 | Training on 5,610 more qualified creators (about 9 lakh more posts) | Error on tuning posts 0.6836 against 0.6854 | Left out: a gain of 0.3% was not worth weakening the 10% unseen rule |
 | 24 Dec 2026 | A test user tried briefs of their own | Word similarity alone let unsuitable creators in (a safari channel for baby food) | Centred the word vectors and had the language model read titles |

@@ -13,7 +13,7 @@ from .understand import DROP, bad_sum, brief_by_rules, brief_limits, brief_budge
 
 LEVELS = [0.0, CAUTION, .5, .75, .95]          # the risk dial, from boldest to most careful; the second level is the tuned default
 NAMES = ["Boldest", "Balanced", "Careful", "More careful", "Most careful"]
-CAVEAT = "Past posts suggest what may work; they do not prove what will."
+CAVEAT = "Past posts suggest what may work; they do not prove what will. Prices are simulated from follower counts."
 
 
 def inr(n):
@@ -92,7 +92,14 @@ class Session(Answers):
         clear = [t for t in clear if t not in VAGUE and not llm.PEOPLE.fullmatch(t)]
         if clear:                                                # what the manager named wins over what the model inferred
             b["topics"] = (clear + [t for t in b["topics"] if (t in SEEDS or set(t.split()) & {w for c in clear for w in c.split()}) and not any(t in c or c in t for c in clear)])[:5]
-        guess = None
+        guess, inferred = None, []
+        if not b["topics"] and self.use_llm:                     # a goal in a sentence: work out who would reach these buyers, and say what was assumed
+            try:
+                inferred, risk = llm.infer(text, lambda t: t in SEEDS or all(w in T.vocab for w in t.split()), self.meter)
+                b["topics"] = inferred
+                if not b["avoid"]: b["avoid"] = risk
+                else: risk = []
+            except llm.LLMError: pass
         if not b["topics"]:                                      # no topic named: try the most specific word the data knows, and say so
             T = self.eng.text
             trade = re.search(r"\b([a-z]{4,})\s+(?:business|shop|store|brand|start-?up|company|stall|cafe|factory)\b", text.lower())
@@ -120,6 +127,7 @@ class Session(Answers):
         if lost: self.notes.append("Our data has too few videos about " + " or ".join(f"“{t}”" for t in lost) + ", so the plan does not cover it.")
         if self.aside: self.notes.append(f"₹{inr(self.aside)} of the budget is kept aside, as your brief asks.")
         if idle: self.notes.append("I did not use " + " and ".join(f"₹{inr(v)}" for v in dict.fromkeys(idle)) + " from your brief. If it is a limit, tell me what it limits, such as “at most ₹" + inr(idle[0]) + " per creator”.")
+        if inferred: self.notes.insert(0, f"You did not name topics, so I chose creators in {' and '.join([', '.join(inferred[:-1])] * (len(inferred) > 1) + inferred[-1:])}" + (f" and will avoid {risk[0]}" if risk else "") + ". Tell me if that is not right, for example “add travel”.")
         if guess: self.notes.insert(0, f"Your brief names no topic, so I looked for creators who post about “{guess}”. Add a topic, such as skincare or gaming, if that is not right.")
 
     def build(self, note=lambda s: None):

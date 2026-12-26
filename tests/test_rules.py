@@ -304,10 +304,10 @@ def test_a_runaway_solver_is_stopped_and_replaced():
     ("remove alcohol from the avoid list", dict(remove_avoid=["alcohol"])), ("stop avoiding pranks", dict(remove_avoid=["pranks"])), ("we no longer need to avoid politics", dict(remove_avoid=["politics"])), ("allow alcohol again", dict(remove_avoid=["alcohol"])),
     ("remove gambling from the avoid list and also avoid pranks", dict(remove_avoid=["gambling"], add_avoid=["pranks"])), ("avoid politics", dict(add_avoid=["politics"])),
     ("dont spend more than 90k on anyone", dict(max_rupees_per_creator=90000)), ("kisi ko bhi 50k se zyada mat do", dict(max_rupees_per_creator=50000)), ("never give any one more than 80k", dict(max_rupees_per_creator=80000)),
-    ("add baking and drop vegetables, and keep it under 60 thousand", dict(add_topics=["baking"], remove_topics=["vegetables"], budget=60000)), ("take out TJack Survival and give the money to Bushradical", dict(remove=["TJack Survival"], include=["Bushradical"])),
+    ("add baking and drop vegetables, and keep it under 60 thousand", dict(add_topics=["baking"], remove_topics=["vegetables"], budget=60000)), ("take out DJack Survival and give the money to Bushradical", dict(remove=["DJack Survival"], include=["Bushradical"])),
 ])
 def test_what_the_strict_judge_typed(text, want):
-    r, _ = understand(text, known=["TJack Survival", "Bushradical"], limits=Limits(), topics=["camping", "vegetables"], current=7, avoids=["alcohol", "gambling", "politics", "pranks"])
+    r, _ = understand(text, known=["DJack Survival", "Bushradical"], limits=Limits(), topics=["camping", "vegetables"], current=7, avoids=["alcohol", "gambling", "politics", "pranks"])
     assert {k: v for k, v in r.items() if v not in (None, [], "same") and k not in ("kind", "creators")} == want
 
 
@@ -340,8 +340,8 @@ def test_a_product_price_is_not_the_budget(text, want):
 
 def test_what_the_final_judge_typed():
     from spendright.understand import named_topics, set_aside
-    kw = dict(known=["BCpov", "Vipin Yadav", "GizmoSlip"], limits=Limits(), topics=["tech"], current=8)
-    for q, w in {"Remove BCpov and don't spend more than 10 lakh in total": dict(remove=["BCpov"], budget=1000000), "Swap out Vipin Yadav for someone else, and give nobody more than 3 lakh": dict(remove=["Vipin Yadav"], max_rupees_per_creator=300000), "GizmoSlip feels too risky, take them out please": dict(remove=["GizmoSlip"]),
+    kw = dict(known=["BCpov", "Nitin Yadav", "GizmoSlip"], limits=Limits(), topics=["tech"], current=8)
+    for q, w in {"Remove BCpov and don't spend more than 10 lakh in total": dict(remove=["BCpov"], budget=1000000), "Swap out Nitin Yadav for someone else, and give nobody more than 3 lakh": dict(remove=["Nitin Yadav"], max_rupees_per_creator=300000), "GizmoSlip feels too risky, take them out please": dict(remove=["GizmoSlip"]),
                  "Nobody should get more than a quarter of a lakh... sorry, I mean more than 2.5 lakh": dict(max_rupees_per_creator=250000)}.items():
         assert {k: v for k, v in understand(q, **kw)[0].items() if v not in (None, [], "same") and k not in ("kind", "creators")} == w, q
     assert named_topics("We would like travel vlog and outdoor adventure creators to carry it on a real trip.") == ["travel", "outdoor adventure"]

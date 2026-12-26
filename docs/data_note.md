@@ -29,7 +29,7 @@ Total: 2,645,995 posts. By band: 3,925 creators with 10,000 to 49,999 followers,
 
 **How creators were chosen.** We checked activity and history before 15 April 2019, ahead of the main rehearsal and final scoring windows. Creators needed at least 40 posts since January 2017, at least 12 months between first and last, at least 5 in the previous 180 days, and no more than 3,000 posts in total (to leave out automated channels; this one count covers the whole period). We left out Music, News & Politics, Nonprofits & Activism, and Film & Animation, because those channels are mostly labels, broadcasters and organisations rather than creators a brand would hire.
 
-**Company channels.** 1,268 of the 8,000 channels belong to companies (MediaTek, Ducati, Parks Canada), which a brand cannot hire. A language model labelled every channel from its name, category and four titles published before 15 April 2019. It got 37 of 39 channels we checked by hand right. These channels still help train the models, but they are left out of every plan and every baseline. The list is frozen with the code.
+**Company channels.** 1,268 of the 8,000 channels belong to companies, which a brand cannot hire. A language model labelled every channel from its name, category and four titles published before 15 April 2019. It got 37 of 39 channels we checked by hand right. These channels still help train the models, but they are left out of every plan and every baseline. The list is frozen with the code.
 
 **Scored brief.** Beginner camera (goal: launch awareness; audience: first-time camera buyers; topics: photography, camera; avoid violent or adult content). We wrote it in the sample format and chose it because it was then the steadiest of 21 products on tuning and rehearsal dates, before opening the final test. Its rehearsal score is therefore a selected result.
 
@@ -48,7 +48,7 @@ Results were collected over 26 days, so we count back 30 days from the **first**
 
 - Random seed: **2027**
 - We reserved 800 creators (10%) for evaluation and listed them in `docs/unseen_creators.txt`. In rehearsal, 716 of them had eligible posts (13,751 posts in total). The other group contributed 129,497 eligible posts from 6,476 creators.
-- The final test posts (139,290) sit in a separate file that the code refuses to open until a commit is frozen on Day 12.
+- The final test posts (139,290) sit in a separate file that the code refuses to open until the code is frozen.
 - Until then we rehearse on the same pipeline moved 8 weeks earlier (train to 14 April, tune 15 April to 9 June, test 10 June to 4 August 2019).
 
 ## Known gaps

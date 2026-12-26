@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 from spendright.config import Limits
 from spendright.understand import FILL, approves, not_applied, understand
 
-NAMES = ["GamerBoy", "Mumbo Jumbo", "Living Big In A Tiny...", "MediaTek", "LeUltimateFails", "SANspotter", "Soup", "Ward", "Vipin Yadav", "TJack Survival", "Bushradical", "GizmoSlip", "5-Minute Tech"]
+NAMES = ["GamerBoy", "Bumbo Jumbo", "Hiding Pig In A Tiny...", "MediaTek", "LeUltimateFails", "SANspotter", "Soup", "Ward", "Nitin Yadav", "DJack Survival", "Bushradical", "GizmoSlip", "5-Minute Tech"]
 TOPICS = ["skincare", "beauty", "outdoor life"]
 
 # What the recogniser wrote -> what must be understood. None: nothing may change.
@@ -18,15 +18,15 @@ SPOKEN = [
     ("budget 8 lacks", dict(budget=800000)), ("budget to lakh", dict(budget=200000)), ("um budget budget six lakh please", dict(budget=600000)), ("Cut the budget by one lakh fifty thousand", dict(budget=850000)), ("increase the budget by two lakh", dict(budget=1200000)), ("reduce the budget by twenty five percent", dict(budget=750000)),
     ("at least six creators", dict(min_creators=6)), ("at most two posts per creator", dict(max_posts_per_creator=2)), ("at most one lakh fifty thousand rupees per creator", dict(max_rupees_per_creator=150000)), ("no more than ninety thousand rupees per creator", dict(max_rupees_per_creator=90000)), ("budget 10 lakh 50 thousand per creator", dict(budget=1000000, max_rupees_per_creator=50000)),
     ("nobody with more than a million followers", dict(max_big_creators=0)), ("play it safe", dict(risk="safer")), ("avoid politics", dict(add_avoid=["politics"])), ("add camping as a topic", dict(add_topics=["camping"])), ("undo that", dict(kind="undo")), ("budget five lakh and six creators", dict(budget=500000, min_creators=6)),
-    ("remove gamer boy", dict(remove=["GamerBoy"])), ("drop mambo jumbo", dict(remove=["Mumbo Jumbo"])), ("replace media tech with sans potter", dict(remove=["MediaTek"], include=["SANspotter"])), ("Why not gamer boy?", dict(kind="question", creators=["GamerBoy"])),
+    ("remove gamer boy", dict(remove=["GamerBoy"])), ("drop bambo jumbo", dict(remove=["Bumbo Jumbo"])), ("replace media tech with sans potter", dict(remove=["MediaTek"], include=["SANspotter"])), ("Why not gamer boy?", dict(kind="question", creators=["GamerBoy"])),
     ("budget aath lakh kar do", dict(budget=800000)), ("budget saadhe saat lakh kar do", dict(budget=750000)), ("budget dhai lakh kar do", dict(budget=250000)), ("kam se kam 6 creators chahiye", dict(min_creators=6)), ("gamer boy ko hata do", dict(remove=["GamerBoy"])), ("ek creator ko do lakh se zyada mat do", dict(max_rupees_per_creator=200000)), ("risk kam karo", dict(risk="safer")),
     ("बजट आठ लाख कर दो", dict(budget=800000)), ("बजट 8 लाख कर दो", dict(budget=800000)), ("बजट ₹८,००,००० कर दो", dict(budget=800000)), ("बजट दो लाख कर दो", dict(budget=200000)), ("बजट साढ़े सात लाख रुपये कर दो", dict(budget=750000)), ("बजट डेढ़ करोड़ करो", dict(budget=15000000)), ("बजट नौ लाख पचास हज़ार करो", dict(budget=950000)),
     ("बजट 2 लाख बढ़ा दो", dict(budget=1200000)), ("बजट 2 लाख कम करो", dict(budget=800000)), ("बजट 20 प्रतिशत कम करो", dict(budget=800000)), ("कम से कम छह क्रिएटर्स चाहिए", dict(min_creators=6)), ("एक क्रिएटर को दो लाख से ज़्यादा मत दो", dict(max_rupees_per_creator=200000)), ("रिस्क कम करो", dict(risk="safer")), ("बड़े क्रिएटर्स मत लो", dict(max_big_creators=0)),
-    ("गेमर बॉय को हटा दो", dict(remove=["GamerBoy"])), ("मीडियाटेक को हटाओ", dict(remove=["MediaTek"])), ("विपिन यादव को हटा दो", dict(remove=["Vipin Yadav"])), ("ज़्यादा से ज़्यादा 2 पोस्ट पर क्रिएटर", dict(max_posts_per_creator=2)), ("बजट दोगुना कर दो", dict(budget=2000000)),
+    ("गेमर बॉय को हटा दो", dict(remove=["GamerBoy"])), ("मीडियाटेक को हटाओ", dict(remove=["MediaTek"])), ("नितिन यादव को हटा दो", dict(remove=["Nitin Yadav"])), ("ज़्यादा से ज़्यादा 2 पोस्ट पर क्रिएटर", dict(max_posts_per_creator=2)), ("बजट दोगुना कर दो", dict(budget=2000000)),
     ("बजट एक लाख बाईस हज़ार कर दो", None), ("half the budget", dict(budget=500000)), ("Which creator is the riskiest?", dict(kind="question")), ("why two posts?", dict(kind="question")), ("What happens if we have fifteen lakh?", dict(budget=1500000)),
 ]
-FIX = [("remove mumbo jumbo", "remove Mumbo Jumbo", []), ("why mambo jumbo", "why Mumbo Jumbo", ["Mumbo Jumbo"]), ("tell me about ultimate fails", "tell me about LeUltimateFails", ["LeUltimateFails"]), ("drop bush radicle", "drop Bushradical", ["Bushradical"]), ("remove word", "remove Ward", ["Ward"]), ("why not gizmo's lip", "why not GizmoSlip", ["GizmoSlip"]),
-       ("Why living big in a tiny?", "Why Living Big In A Tiny?", []), ("is vipin yadav's price fair", "is Vipin Yadav's price fair", []), ("remove tee jack survival", "remove TJack Survival", ["TJack Survival"]), ("add five minute tech", "add 5-Minute Tech", []), ("remove mumbo jumbo and media tech", "remove Mumbo Jumbo and MediaTek", ["MediaTek"])]
+FIX = [("remove bumbo jumbo", "remove Bumbo Jumbo", []), ("why bambo jumbo", "why Bumbo Jumbo", ["Bumbo Jumbo"]), ("tell me about ultimate fails", "tell me about LeUltimateFails", ["LeUltimateFails"]), ("drop bush radicle", "drop Bushradical", ["Bushradical"]), ("remove word", "remove Ward", ["Ward"]), ("why not gizmo's lip", "why not GizmoSlip", ["GizmoSlip"]),
+       ("Why hiding pig in a tiny?", "Why Hiding Pig In A Tiny?", []), ("is nitin yadav's price fair", "is Nitin Yadav's price fair", []), ("remove dee jack survival", "remove DJack Survival", ["DJack Survival"]), ("add five minute tech", "add 5-Minute Tech", []), ("remove bumbo jumbo and media tech", "remove Bumbo Jumbo and MediaTek", ["MediaTek"])]
 KEEP = ["add soap as a topic", "add soup as a topic", "avoid gaming", "give me a word about the plan", "I want fewer creators", "remove beauty", "why is the budget so high", "what is the total reward", "add survival as a topic", "play it safe", "add outdoor life", "remove pewdiepie", "use media creators", "the boy in the video", "explain the group forecast", "no more than two posts each", "approve"]
 APPROVE = ["approve", "looks good approve it", "OK go ahead", "yes, approve the plan", "theek hai final kar do", "lock it in please", "approve the current plan", "अप्रूव कर दो", "मंजूर है", "confirm", "three creators, sorry I mean approve it"]
 DENY = ["don't approve this", "should I approve this?", "looks good but too expensive", "budget 8 lakh", "please confirm the posting dates", "before I approve explain the risk", "why did you approve ward", "looks good, remove Ward"]
@@ -71,14 +71,14 @@ def main():
         for q, want, names in FIX: r = fixed(q); ok(f"{q}  ->  {want}", r["text"] == want and [f["name"] for f in r["fixes"]] == names, r)
         for q in KEEP: r = fixed(q); ok(f"left alone: {q}", not r["fixes"] and not any(n in r["text"] and n not in q for n in NAMES), r)
         r = ev("Voice.repair('remove gamer toy', ['GamerBoy', 'GamerJoy'])"); ok("two names equally close: neither is chosen", not r["fixes"] and r["text"] == "remove gamer toy", r)
-        r = ev("Voice.repair('remove mambo jumbo', [])"); ok("no names on screen: nothing changes", r["text"] == "remove mambo jumbo")
+        r = ev("Voice.repair('remove bambo jumbo', [])"); ok("no names on screen: nothing changes", r["text"] == "remove bambo jumbo")
         ok("empty and odd input is harmless", ev("[Voice.normalise(''), Voice.normalise(null), Voice.normalise('constructor lakh __proto__'), Voice.speakable(null), Voice.brief('')].length") == 5)
 
         print("-- text made speakable")
         for q, want in SAID: r = ev("t => Voice.speakable(t)", q); ok(f"{q}  ->  {want}", r == want, r)
         r = ev("t => Voice.brief(t)", LONG); ok("two sentences, then the rest is on screen", r.endswith("21,00,000). The rest is on screen."), r)
         r = ev("t => Voice.brief(t)", "Added: Aa, Bb, Cc, Dd, Ee, Ff, Gg."); ok("a long list is cut", r == "Added: Aa, Bb, Cc. The rest is on screen.", r)
-        ok("a short answer is read whole", ev("Voice.brief('Nothing has changed.')") == "Nothing has changed." and "Tiny... is in. Good." in ev("Voice.brief('Living Big In A Tiny... is in. Good.')"))
+        ok("a short answer is read whole", ev("Voice.brief('Nothing has changed.')") == "Nothing has changed." and "Tiny... is in. Good." in ev("Voice.brief('Hiding Pig In A Tiny... is in. Good.')"))
 
         print("-- approving")
         for q in APPROVE: ok(f"to the dialog: {q}", ev("t => Voice.approves(Voice.normalise(t))", q))

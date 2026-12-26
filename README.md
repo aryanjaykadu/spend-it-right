@@ -23,6 +23,32 @@ $env:LLAMA_ARG_CACHE_RAM = "0"
 ollama serve
 ```
 
+## System design
+
+```mermaid
+flowchart LR
+  G[Manager's goal in a sentence] --> R[Language model reads it, picks topics from a fixed list, says what it assumed]
+  R --> F[Creators who fit]
+  F --> I[Influencer Intel: trained forecast with a range]
+  F --> T[Trend Scout: topic growth]
+  F --> A[Campaign Auditor: doubt about the numbers]
+  I & T & A --> S[Disagreements settled, reason recorded]
+  S --> P[Optimiser: who, how many posts, how much]
+  P --> C[Manager questions, changes, approves]
+  C --> P
+  C --> M[Time Machine: 28 days of real posts, debrief, next plan]
+```
+
+| Part | Code |
+|---|---|
+| Reading goals and messages | `spendright/llm.py`, `understand.py`, `brief.py`, `suits.py` |
+| Three agents | `intel.py`, `trends.py`, `auditor.py` (inputs in `features.py`) |
+| Settling and planning | `engine.py`, `planner.py`, `solver.py` |
+| Answers, debate, replay | `answers.py`, `service.py`, `debate.py`, `replay.py` |
+| Web app | `server.py`, `web/` |
+
+Every figure comes from the models, the data or the manager. Prices, brands and campaigns are simulated.
+
 ## Reproduce the results
 
 ```
@@ -37,7 +63,7 @@ This downloads the data, builds the tables, trains every agent, runs every test 
 python -m spendright.server
 ```
 
-Then open http://127.0.0.1:8000. Before the Day 12 freeze it uses rehearsal dates, whose outcomes are open, so the Time Machine works. After the freeze it uses the final test dates.
+Then open http://127.0.0.1:8000. It treats a past date as today, so the Time Machine can show what really happened. Creators' names are made up and links hidden. After the freeze it uses the final test dates.
 
 **As an app.** In Edge or Chrome, open Customise and choose *Install Spend It Right*; it then opens in its own window with its own icon. To use it on a phone on the same Wi-Fi, start it with `python -m spendright.server --phone` and open the address it prints, which holds a key that changes at every start. On an iPhone, use Share, then *Add to Home Screen*. The planning still runs on your computer. Sounds and vibration can be switched off in Customise; iPhones may not allow web apps to vibrate.
 
@@ -93,15 +119,7 @@ For a silent recording, run `python scripts/make_video.py --silent`. The recorde
 
 ## The final test
 
-The last 8 weeks (5 August to 29 September 2019) are in a separate file that the code will not open until Day 12:
-
-1. `python -m spendright.train final`
-2. Commit everything and submit the commit ID. Wait for confirmation of submission before continuing.
-3. `python scripts/freeze.py --yes`
-4. `python -m spendright.evaluate final`
-5. `python scripts/make_report.py final`
-
-After step 3, change nothing in the code or models.
+The last 8 weeks (5 August to 29 September 2019) sit in a separate file that the code will not open until the code and models are frozen. We ran it once: `python scripts/freeze.py --yes`, then `python -m spendright.evaluate final`. `FREEZE.json` holds the commit and the fingerprints of the models. Nothing in the models or scoring changed afterwards.
 
 ## Declared tools
 

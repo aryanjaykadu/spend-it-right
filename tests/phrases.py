@@ -1,5 +1,5 @@
 """How managers and judges really talk. HELD_OUT was written after the rules, to test them rather than to build them."""
-K = ["GamerBoy", "Mumbo Jumbo", "Living Big In A Tiny...", "MediaTek", "LeUltimateFails", "SANspotter", "Soup", "Ward"]
+K = ["GamerBoy", "Bumbo Jumbo", "Hiding Pig In A Tiny...", "MediaTek", "LeUltimateFails", "SANspotter", "Soup", "Ward"]
 
 BUILT = [
     ("Cut the budget to ₹6,00,000", dict(budget=600000)), ("make it 8 lakh", dict(budget=800000)), ("Budget 12 lakh kar do", dict(budget=1200000)), ("increase the budget by 2 lakh", dict(budget=1200000)),
@@ -9,8 +9,8 @@ BUILT = [
     ("buy no more than two posts from any creator", dict(max_posts_per_creator=2)), ("one post per creator", dict(max_posts_per_creator=1)), ("max 2 videos each", dict(max_posts_per_creator=2)), ("limit posts per creator to 1", dict(max_posts_per_creator=1)),
     ("spend no more than 25% of the budget on any creator", dict(max_percent_per_creator=25)), ("cap each creator at 20 percent", dict(max_percent_per_creator=20)), ("20% max per creator", dict(max_percent_per_creator=20)),
     ("don't give anyone more than ₹2 lakh", dict(max_rupees_per_creator=200000)), ("no more than 1.5 lakh per creator", dict(max_rupees_per_creator=150000)), ("Make it safer", dict(risk="safer")), ("can you take less risk?", dict(risk="safer")), ("be more aggressive", dict(risk="bolder")),
-    ("Remove Mumbo Jumbo", dict(remove=["Mumbo Jumbo"])), ("MediaTek ko hata do", dict(remove=["MediaTek"])), ("replace Mumbo Jumbo with GamerBoy", dict(remove=["Mumbo Jumbo"], include=["GamerBoy"])), ("Drop GamerBoy and use at least 6 creators", dict(remove=["GamerBoy"], min_creators=6)),
-    ("add SANspotter", dict(include=["SANspotter"])), ("drop Living Big In A Tiny", dict(remove=["Living Big In A Tiny..."])), ("Add cooking as a topic", dict(add_topics=["cooking"])), ("avoid politics and religion", dict(add_avoid=["politics", "religion"])), ("remove beauty", dict(remove_topics=["beauty"])),
+    ("Remove Bumbo Jumbo", dict(remove=["Bumbo Jumbo"])), ("MediaTek ko hata do", dict(remove=["MediaTek"])), ("replace Bumbo Jumbo with GamerBoy", dict(remove=["Bumbo Jumbo"], include=["GamerBoy"])), ("Drop GamerBoy and use at least 6 creators", dict(remove=["GamerBoy"], min_creators=6)),
+    ("add SANspotter", dict(include=["SANspotter"])), ("drop Hiding Pig In A Tiny", dict(remove=["Hiding Pig In A Tiny..."])), ("Add cooking as a topic", dict(add_topics=["cooking"])), ("avoid politics and religion", dict(add_avoid=["politics", "religion"])), ("remove beauty", dict(remove_topics=["beauty"])),
     ("Why not GamerBoy?", dict(kind="question", creators=["GamerBoy"])), ("why 3 posts?", dict(kind="question")), ("How sure are you about 10 lakh views?", dict(kind="question")), ("Is it safe?", dict(kind="question")), ("looks good, approve it", dict(kind="approve")), ("theek hai, final kar do", dict(kind="approve")),
     ("What if the budget was 5 lakh?", dict(budget=500000)), ("Budget ₹7.5 lakh, at least 5 creators, max 2 posts each", dict(budget=750000, min_creators=5, max_posts_per_creator=2)), ("Can you use more creators?", dict(min_creators="more")),
 ]
@@ -22,11 +22,11 @@ HELD_OUT = [
     ("We need a minimum of 5 influencers", dict(min_creators=5)), ("not fewer than seven creators", dict(min_creators=7)), ("I'd like at least ten different creators", dict(min_creators=10)), ("add 2 more creators", dict(min_creators=11)), ("use only 5 creators", dict(max_creators=5)), ("exactly 6 creators please", dict(min_creators=6, max_creators=6)),
     ("Not more than 1 celebrity", dict(max_big_creators=1)), ("max 1 creator above 1M followers", dict(max_big_creators=1)), ("only use small creators", dict(max_big_creators=0)), ("I don't want any big names... no huge creators", dict(max_big_creators=0)),
     ("At most 1 video per channel", dict(max_posts_per_creator=1)), ("two posts each, max", dict(max_posts_per_creator=2)), ("only one post from each creator", dict(max_posts_per_creator=1)), ("zyada se zyada 2 posts per creator", dict(max_posts_per_creator=2)),
-    ("I don't want MediaTek", dict(remove=["MediaTek"])), ("ditch LeUltimateFails", dict(remove=["LeUltimateFails"])), ("swap out Mumbo Jumbo", dict(remove=["Mumbo Jumbo"])), ("Swap MediaTek for GamerBoy", dict(remove=["MediaTek"], include=["GamerBoy"])), ("please keep SANspotter", dict(include=["SANspotter"])),
+    ("I don't want MediaTek", dict(remove=["MediaTek"])), ("ditch LeUltimateFails", dict(remove=["LeUltimateFails"])), ("swap out Bumbo Jumbo", dict(remove=["Bumbo Jumbo"])), ("Swap MediaTek for GamerBoy", dict(remove=["MediaTek"], include=["GamerBoy"])), ("please keep SANspotter", dict(include=["SANspotter"])),
     ("I'm not happy with gamerboy", dict(remove=["GamerBoy"])), ("use teen creators", dict()), ("add soup as a topic", dict(add_topics=["soup"])), ("Remove Soup", dict(remove=["Soup"])),
     ("Focus on skincare", dict(set_topics=["skincare"])), ("stay away from alcohol", dict(add_avoid=["alcohol"])), ("nothing about dieting please", dict(add_avoid=["dieting"])),
     ("Take fewer chances", dict()), ("play it safe", dict(risk="safer")), ("I'm okay with more risk", dict(risk="bolder")), ("undo that", dict(kind="undo")), ("go back to the previous plan", dict(kind="undo")),
-    ("Why not PewDiePie?", dict(kind="question", creators=["PewDiePie"])), ("why is Ward in the plan?", dict(kind="question", creators=["Ward"])), ("why didn't you pick Mumbo Jumbo", dict(kind="question", creators=["Mumbo Jumbo"])), ("Which creator is the riskiest?", dict(kind="question")), ("does this include 2 posts from Ward?", dict(kind="question", creators=["Ward"])),
+    ("Why not PewDiePie?", dict(kind="question", creators=["PewDiePie"])), ("why is Ward in the plan?", dict(kind="question", creators=["Ward"])), ("why didn't you pick Bumbo Jumbo", dict(kind="question", creators=["Bumbo Jumbo"])), ("Which creator is the riskiest?", dict(kind="question")), ("does this include 2 posts from Ward?", dict(kind="question", creators=["Ward"])),
     ("What is the chance we lose money?", dict(kind="question")), ("Should I approve this?", dict(kind="question")), ("ok go ahead", dict(kind="approve")), ("I don't approve this", dict()), ("lock it in", dict(kind="approve")),
 ]
 
