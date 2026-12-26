@@ -49,7 +49,9 @@ class Split:
 
 FINAL = Split("final", END - 55)       # test 2019-08-05 .. 2019-09-29
 DEV = Split("dev", END - 55 - 56)      # rehearsal: identical pipeline, 8 weeks earlier
-SPLITS = {"final": FINAL, "dev": DEV}
+# Earlier rehearsals, each 8 weeks before the last. Used only to choose planner settings (scripts/plan_study.py).
+EARLIER = {f"e{i}": Split(f"e{i}", DEV.test_start - 56 * i) for i in (1, 2, 3)}
+SPLITS = {"final": FINAL, "dev": DEV, **EARLIER}
 # Creators are chosen using only posts before the earliest tuning window of either split.
 ELIGIBILITY_CUT = DEV.tune_start       # 2019-04-15
 
