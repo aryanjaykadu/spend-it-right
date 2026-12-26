@@ -67,6 +67,9 @@ def test_three_post_view_really_sees_three_posts():
     old = np.flatnonzero(day <= t[0] - 7)[:-3]
     v2 = v.copy(); v2[old] = 1
     np.testing.assert_array_equal(history(day, v, l, d, t, 3)[0], history(day, v2, l, d, t, 3)[0])
+    titles = [f"video {i % 4} part {i}" for i in range(120)]
+    for x, y in zip(_posts_one(day, v, l, d, titles, None, 0, t[0], t[0], 3)[2:4], _posts_one(day, v2, l, d, titles, None, 0, t[0], t[0], 3)[2:4]):
+        np.testing.assert_array_equal(x, y)
 
 
 def test_unpublished_posts_count_as_zero():
