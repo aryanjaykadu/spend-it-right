@@ -48,7 +48,7 @@ def allowed(s, c):
     """Every figure each agent may say about this creator, worked out here from the plan and not from the debate."""
     R = s.result; x = next((x for x in R["lines"] if x["cid"] == c["cid"]), None); d = next((d for d in R["decisions"] if d["cid"] == c["cid"]), None)
     at = {q["cid"]: q for q in s.cache[2]}; k = x["posts"] if x else 1
-    worth = lambda q, k: sum(q["publish"][:k]) * ((1 - s.caution) * q["per_post"] + s.caution * min(q["low"], q["per_post"]))
+    worth = lambda q, k: (1 - q["doubt"]) * sum(q["publish"][:k]) * ((1 - s.caution) * q["per_post"] + s.caution * min(q["low"], q["per_post"]))
     planner = {inr(c["price"]), "1,000", about(worth(c, k) / (k * c["price"]) * 1000), about(sum(worth(at[q["cid"]], q["posts"]) for q in R["lines"]) / sum(q["cost"] for q in R["lines"]) * 1000)}
     if x: planner |= {str(x["posts"]), inr(x["cost"]), about(x["expected"])} | ({pct(max(x["cushion"], .01))} if x["cushion"] is not None else set())
     else: planner |= {inr(s.limits.cap)}
