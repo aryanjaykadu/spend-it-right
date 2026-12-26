@@ -129,7 +129,7 @@ def test_whole_plan_range_holds_what_it_says():
 def test_doubt_acts_at_the_written_levels():
     from spendright.engine import DISCUSS, DOUBT, LIMIT, REJECT as NEVER, Engine
     act = lambda d: Engine.rule_arbiter(dict(doubt=d), "")["action"]
-    assert [act(d) for d in (.1, .3, .6, .79, .8, .94, .95, 1.0)] == ["back"] * 4 + ["limit"] * 2 + ["reject"] * 2
+    assert [act(d) for d in (.1, .3, .49, .5, .79, .8, .95, 1.0)] == ["back"] * 3 + ["limit"] * 2 + ["reject"] * 3
     assert (llm.DISCUSS, llm.DOUBT, llm.LIMIT, llm.REJECT) == (DISCUSS, DOUBT, LIMIT, NEVER)
     c = cands(60, 1)
     for x in c: x.update(name=str(x["cid"]), doubt=0.0, trend=0.0, ratio=1.0, price=price(x["followers"]))

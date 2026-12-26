@@ -114,12 +114,12 @@ def shrink(c, k):
 
 risk = lambda c, w=.3: blend(c["per_post"], c["low"], w)
 # name: (value of one published post, posts allowed). Every other rule is the same.
-CHOSEN = "chosen: value x (1 - doubt), limit at 80%, reject at 95%"
+CHOSEN = "chosen: value x (1 - doubt), limit at 50%, reject at 80%"
 POLICIES = {
     "old: limit at 50% doubt, reject at 80%": (risk, (.5, .8)),
     "limit at 80%, reject at 95%": (risk, (.8, .95)),
     CHOSEN: (lambda c: risk(c) * (1 - c["doubt"]), (LIMIT, REJECT)),
-    "value x (1 - doubt), limit at 50%, reject at 80%": (lambda c: risk(c) * (1 - c["doubt"]), (.5, .8)),
+    "value x (1 - doubt), limit at 80%, reject at 95%": (lambda c: risk(c) * (1 - c["doubt"]), (.8, .95)),
     "no auditor": (risk, (9, 9)),
     "no auditor, caution 0": (lambda c: c["per_post"], (9, 9)),
     "no auditor, caution 0.5": (lambda c: risk(c, .5), (9, 9)),

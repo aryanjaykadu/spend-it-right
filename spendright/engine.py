@@ -12,9 +12,9 @@ from .text import TextIndex
 from .trends import TrendScout, growth
 
 # Auditor probabilities: worth discussing / more likely than not, so the manager is warned / buy at most one post / do not pay, whatever anyone says.
-# Before any of these levels, doubt already lowers what a post is worth to the planner (planner.worth). LIMIT and REJECT are chosen on 415 earlier campaigns and on tampered ones (scripts/plan_study.py): creators doubted less than this did as well as forecast on average.
-DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.80, 0.95
-CERTAIN = REJECT
+# Before any of these levels, doubt already lowers what a post is worth to the planner (planner.worth). The gradual part was chosen on 415 earlier campaigns and on tampered ones (scripts/plan_study.py). Later levels gained a little more there, but not provably, and hid disagreements from the manager.
+DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.50, 0.80
+CERTAIN = 0.95    # above this nobody can overrule a rejection
 RELATED = 0.30     # a trend topic at least this close in meaning to the brief counts as related
 
 

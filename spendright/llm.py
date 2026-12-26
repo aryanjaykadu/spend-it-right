@@ -129,7 +129,7 @@ def evidence(c):
                 fit="Nearly all recent posts match the brief." if c["fit"] >= .8 else "Most recent posts match the brief.")
 
 
-DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.80, 0.95        # same levels as the engine
+DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.50, 0.80        # same levels as the engine
 
 
 _settled = {}
