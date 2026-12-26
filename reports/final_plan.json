@@ -1,0 +1,824 @@
+{
+ "official": "camera",
+ "trend_effect": {
+  "beta": -0.0,
+  "se": 0.017659843035773573
+ },
+ "arbiter": {
+  "model": "qwen3.5:4b",
+  "calls": 52,
+  "tokens_in": 15457,
+  "tokens_out": 3352,
+  "seconds": 50.7,
+  "failed": 0,
+  "api_usd": 0.0
+ },
+ "briefs": {
+  "camera": {
+   "dates": [
+    {
+     "date": "2019-08-05",
+     "candidates": 27,
+     "ours": 1364366.0,
+     "written_rule_only": 1364366.0,
+     "most_followed": 718276.0,
+     "own_planner": 1344491.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 1203070.3797647664,
+     "settled": 6,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual and Campaign Auditor confirms the numbers are sound, which outweighs Trend Scout's observation that post numbers on their topics are shrinking. Therefore, you should back them.",
+       "by": "qwen3.5:4b",
+       "cid": 7549,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 7424,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers are real because they saw a burst of views far above normal that may have been bought, so we must limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual and Campaign Auditor confirms the numbers are sound, which outweighs Trend Scout's observation that post numbers on their topics are shrinking. Therefore, you should back them.",
+       "by": "qwen3.5:4b",
+       "cid": 8786,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 6816,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the topics are fading, but Campaign Auditor confirms the numbers look sound and Fit states the posts match the brief. Following the policy where performance forecast matters more than topic trends, we back.",
+       "by": "qwen3.5:4b",
+       "cid": 12,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      }
+     ],
+     "best_possible": 6530241.0,
+     "without_intel": 1335349.0,
+     "without_trend": 1364366.0,
+     "without_auditor": 1329858.0,
+     "altered_with_auditor": 1089990.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 985391.0,
+     "altered_without_auditor_wasted": 240000
+    },
+    {
+     "date": "2019-08-12",
+     "candidates": 29,
+     "ours": 934942.0,
+     "written_rule_only": 934942.0,
+     "most_followed": 447198.0,
+     "own_planner": 953651.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 1279555.927213046,
+     "settled": 6,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual and Campaign Auditor confirms the numbers are sound, which outweighs Trend Scout's observation that post numbers on their topics are shrinking. Therefore, you should back them.",
+       "by": "qwen3.5:4b",
+       "cid": 7549,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 10726,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual and Campaign Auditor confirms the numbers are sound, which outweighs Trend Scout's observation that post numbers on their topics are shrinking. Therefore, you should back them.",
+       "by": "qwen3.5:4b",
+       "cid": 7424,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 12073,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 6816,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      }
+     ],
+     "best_possible": 5729943.0,
+     "without_intel": 952093.0,
+     "without_trend": 934942.0,
+     "without_auditor": 961029.0,
+     "altered_with_auditor": 994447.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 905781.0,
+     "altered_without_auditor_wasted": 240000
+    },
+    {
+     "date": "2019-08-19",
+     "candidates": 28,
+     "ours": 931577.0,
+     "written_rule_only": 931577.0,
+     "most_followed": 583420.0,
+     "own_planner": 973993.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 1096110.6648740387,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 5613400.0,
+     "without_intel": 964680.0,
+     "without_trend": 931577.0,
+     "without_auditor": 914573.0,
+     "altered_with_auditor": 920363.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 911972.0,
+     "altered_without_auditor_wasted": 12000
+    },
+    {
+     "date": "2019-08-26",
+     "candidates": 31,
+     "ours": 1230712.0,
+     "written_rule_only": 1230712.0,
+     "most_followed": 681472.0,
+     "own_planner": 1210775.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 1248745.1396928844,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1332598.0,
+     "without_intel": 1231940.0,
+     "without_trend": 1230712.0,
+     "without_auditor": 1220000.0,
+     "altered_with_auditor": 726117.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 474403.0,
+     "altered_without_auditor_wasted": 480000
+    },
+    {
+     "date": "2019-09-02",
+     "candidates": 31,
+     "ours": 821474.0,
+     "written_rule_only": 821474.0,
+     "most_followed": 446943.0,
+     "own_planner": 769714.0,
+     "creators": 10,
+     "spent": 1000000,
+     "expected": 1186684.4617465031,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 10608,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 998422.0,
+     "without_intel": 814147.0,
+     "without_trend": 821474.0,
+     "without_auditor": 826585.0,
+     "altered_with_auditor": 772526.0,
+     "altered_with_auditor_wasted": 12000,
+     "altered_without_auditor": 774905.0,
+     "altered_without_auditor_wasted": 24000
+    }
+   ],
+   "total": {
+    "ours": 5283071.0,
+    "written_rule_only": 5283071.0,
+    "most_followed": 2877309.0,
+    "own_planner": 5252624.0,
+    "creators": 41.0,
+    "spent": 4988000.0,
+    "expected": 6014166.573291238,
+    "settled": 15.0,
+    "best_possible": 20204604.0,
+    "without_intel": 5298209.0,
+    "without_trend": 5283071.0,
+    "without_auditor": 5252045.0,
+    "altered_with_auditor": 4503443.0,
+    "altered_with_auditor_wasted": 12000.0,
+    "altered_without_auditor": 4052452.0,
+    "altered_without_auditor_wasted": 996000.0
+   }
+  },
+  "sunscreen": {
+   "dates": [
+    {
+     "date": "2019-08-05",
+     "candidates": 76,
+     "ours": 1226416.0,
+     "written_rule_only": 1226416.0,
+     "most_followed": 856618.0,
+     "own_planner": 1028807.0,
+     "creators": 7,
+     "spent": 992000,
+     "expected": 1686904.3859181467,
+     "settled": 3,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual and Campaign Auditor confirms the numbers are sound, which outweighs Trend Scout's observation that post numbers on their topics are shrinking. Therefore, you should back them.",
+       "by": "qwen3.5:4b",
+       "cid": 3440,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the topics are fading, but Campaign Auditor confirms the numbers look sound and Fit states the posts match the brief. Following the policy where performance forecast matters more than topic trends, we back.",
+       "by": "qwen3.5:4b",
+       "cid": 2711,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers are real due to suspiciously high views, which is a clear reason not to back them fully. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 8708,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1881049.0,
+     "without_intel": 1152244.0,
+     "without_trend": 1226416.0,
+     "without_auditor": 1242871.0,
+     "altered_with_auditor": 1226416.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1236846.0,
+     "altered_without_auditor_wasted": 36000
+    },
+    {
+     "date": "2019-08-12",
+     "candidates": 75,
+     "ours": 1323835.0,
+     "written_rule_only": 1323835.0,
+     "most_followed": 693803.0,
+     "own_planner": 1157121.0,
+     "creators": 7,
+     "spent": 992000,
+     "expected": 1528088.5278293055,
+     "settled": 3,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but Campaign Auditor confirms doubt about the numbers is very low and Fit states most recent posts match the brief. Following the policy where a growing topic brings more competing posts so growth alone is never a reason to back or reject, we proceed with the usual action.",
+       "by": "qwen3.5:4b",
+       "cid": 2711,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the conflicting signals. Following the usual policy for this level of doubt, I will limit the action.",
+       "by": "qwen3.5:4b",
+       "cid": 8708,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers are real because they saw a burst of views far above normal that may have been bought, so we must limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 3061,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 1933921.0,
+     "without_intel": 1280558.0,
+     "without_trend": 1323835.0,
+     "without_auditor": 1323835.0,
+     "altered_with_auditor": 1309466.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1129780.0,
+     "altered_without_auditor_wasted": 240000
+    },
+    {
+     "date": "2019-08-19",
+     "candidates": 79,
+     "ours": 1208040.0,
+     "written_rule_only": 1208040.0,
+     "most_followed": 768031.0,
+     "own_planner": 920767.0,
+     "creators": 8,
+     "spent": 1000000,
+     "expected": 1666211.1585538057,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Following the usual policy for this level of doubt, the decision is to limit.",
+       "by": "qwen3.5:4b",
+       "cid": 8708,
+       "conflict": "Influencer Intel expects strong results and Trend Scout sees growing topics, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2114349.0,
+     "without_intel": 944363.0,
+     "without_trend": 1208040.0,
+     "without_auditor": 1208040.0,
+     "altered_with_auditor": 1208040.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1197750.0,
+     "altered_without_auditor_wasted": 12000
+    },
+    {
+     "date": "2019-08-26",
+     "candidates": 80,
+     "ours": 1259942.0,
+     "written_rule_only": 1259942.0,
+     "most_followed": 1013196.0,
+     "own_planner": 1033207.0,
+     "creators": 5,
+     "spent": 996000,
+     "expected": 1604685.66797238,
+     "settled": 0,
+     "decisions": [],
+     "best_possible": 1846357.0,
+     "without_intel": 1085176.0,
+     "without_trend": 1259942.0,
+     "without_auditor": 1259942.0,
+     "altered_with_auditor": 1259942.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1259942.0,
+     "altered_without_auditor_wasted": 0
+    },
+    {
+     "date": "2019-09-02",
+     "candidates": 79,
+     "ours": 1404916.0,
+     "written_rule_only": 1404916.0,
+     "most_followed": 966716.0,
+     "own_planner": 1349000.0,
+     "creators": 8,
+     "spent": 1000000,
+     "expected": 1670847.6125526559,
+     "settled": 0,
+     "decisions": [],
+     "best_possible": 2073233.0,
+     "without_intel": 1355540.0,
+     "without_trend": 1404916.0,
+     "without_auditor": 1404916.0,
+     "altered_with_auditor": 1404916.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1245303.0,
+     "altered_without_auditor_wasted": 120000
+    }
+   ],
+   "total": {
+    "ours": 6423149.0,
+    "written_rule_only": 6423149.0,
+    "most_followed": 4298364.0,
+    "own_planner": 5488902.0,
+    "creators": 35.0,
+    "spent": 4980000.0,
+    "expected": 8156737.352826294,
+    "settled": 7.0,
+    "best_possible": 9848909.0,
+    "without_intel": 5817881.0,
+    "without_trend": 6423149.0,
+    "without_auditor": 6439604.0,
+    "altered_with_auditor": 6408780.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 6069621.0,
+    "altered_without_auditor_wasted": 408000.0
+   }
+  },
+  "headset": {
+   "dates": [
+    {
+     "date": "2019-08-05",
+     "candidates": 78,
+     "ours": 2221256.0,
+     "written_rule_only": 2221256.0,
+     "most_followed": 1308736.0,
+     "own_planner": 2274510.0,
+     "creators": 9,
+     "spent": 1000000,
+     "expected": 2215540.5379115515,
+     "settled": 3,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 615,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 11452,
+       "conflict": "Influencer Intel expects strong results and Trend Scout sees growing topics, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2888304.0,
+     "without_intel": 2274510.0,
+     "without_trend": 2221256.0,
+     "without_auditor": 2221256.0,
+     "altered_with_auditor": 1188252.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 738910.0,
+     "altered_without_auditor_wasted": 576000
+    },
+    {
+     "date": "2019-08-12",
+     "candidates": 79,
+     "ours": 2011357.0,
+     "written_rule_only": 2002289.0,
+     "most_followed": 2482119.0,
+     "own_planner": 1963500.0,
+     "creators": 14,
+     "spent": 1000000,
+     "expected": 2509889.422962108,
+     "settled": 3,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 615,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 11452,
+       "conflict": "Influencer Intel expects strong results and Trend Scout sees growing topics, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 3711452.0,
+     "without_intel": 1938338.0,
+     "without_trend": 2011357.0,
+     "without_auditor": 2002289.0,
+     "altered_with_auditor": 2011357.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 2002289.0,
+     "altered_without_auditor_wasted": 0
+    },
+    {
+     "date": "2019-08-19",
+     "candidates": 81,
+     "ours": 1788891.0,
+     "written_rule_only": 1788891.0,
+     "most_followed": 875141.0,
+     "own_planner": 1783317.0,
+     "creators": 13,
+     "spent": 1000000,
+     "expected": 2639377.9923636876,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence shows that Campaign Auditor doubts the numbers due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 11452,
+       "conflict": "Influencer Intel expects strong results and Trend Scout sees growing topics, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2570082.0,
+     "without_intel": 1784294.0,
+     "without_trend": 1788891.0,
+     "without_auditor": 1911756.0,
+     "altered_with_auditor": 1149351.0,
+     "altered_with_auditor_wasted": 300000,
+     "altered_without_auditor": 1026836.0,
+     "altered_without_auditor_wasted": 416000
+    },
+    {
+     "date": "2019-08-26",
+     "candidates": 85,
+     "ours": 1861344.0,
+     "written_rule_only": 1861344.0,
+     "most_followed": 1003961.0,
+     "own_planner": 1677887.0,
+     "creators": 13,
+     "spent": 1000000,
+     "expected": 2576574.619059634,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2787749.0,
+     "without_intel": 1677887.0,
+     "without_trend": 1861344.0,
+     "without_auditor": 1869964.0,
+     "altered_with_auditor": 1821226.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1782511.0,
+     "altered_without_auditor_wasted": 36000
+    },
+    {
+     "date": "2019-09-02",
+     "candidates": 84,
+     "ours": 1641180.0,
+     "written_rule_only": 1641180.0,
+     "most_followed": 1104914.0,
+     "own_planner": 1634905.0,
+     "creators": 13,
+     "spent": 1000000,
+     "expected": 2903823.7452694695,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor indicates doubt about the numbers due to a burst of views far above normal that may have been bought, which is a clear reason not to back them despite Influencer Intel's expectation of strong results. Therefore, I will limit the payment to at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 6943,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 2126569.0,
+     "without_intel": 1634905.0,
+     "without_trend": 1641180.0,
+     "without_auditor": 1651867.0,
+     "altered_with_auditor": 1771075.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1715496.0,
+     "altered_without_auditor_wasted": 36000
+    }
+   ],
+   "total": {
+    "ours": 9524028.0,
+    "written_rule_only": 9514960.0,
+    "most_followed": 6774871.0,
+    "own_planner": 9334119.0,
+    "creators": 62.0,
+    "spent": 5000000.0,
+    "expected": 12845206.31756645,
+    "settled": 10.0,
+    "best_possible": 14084156.0,
+    "without_intel": 9309934.0,
+    "without_trend": 9524028.0,
+    "without_auditor": 9657132.0,
+    "altered_with_auditor": 7941261.0,
+    "altered_with_auditor_wasted": 300000.0,
+    "altered_without_auditor": 7266042.0,
+    "altered_without_auditor_wasted": 1064000.0
+   }
+  },
+  "snack": {
+   "dates": [
+    {
+     "date": "2019-08-05",
+     "candidates": 109,
+     "ours": 11401121.0,
+     "written_rule_only": 11401121.0,
+     "most_followed": 1560093.0,
+     "own_planner": 10950229.0,
+     "creators": 7,
+     "spent": 1000000,
+     "expected": 4311168.937415188,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Therefore, the action is limit.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 12769558.0,
+     "without_intel": 10950229.0,
+     "without_trend": 11401121.0,
+     "without_auditor": 11015224.0,
+     "altered_with_auditor": 2459985.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 1856547.0,
+     "altered_without_auditor_wasted": 360000
+    },
+    {
+     "date": "2019-08-12",
+     "candidates": 104,
+     "ours": 11205389.0,
+     "written_rule_only": 11205389.0,
+     "most_followed": 8120597.0,
+     "own_planner": 11651277.0,
+     "creators": 6,
+     "spent": 1000000,
+     "expected": 4245072.222873871,
+     "settled": 1,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 8183,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      }
+     ],
+     "best_possible": 12479337.0,
+     "without_intel": 11651277.0,
+     "without_trend": 11205389.0,
+     "without_auditor": 11205389.0,
+     "altered_with_auditor": 10972718.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 10759038.0,
+     "altered_without_auditor_wasted": 80000
+    },
+    {
+     "date": "2019-08-19",
+     "candidates": 100,
+     "ours": 4163885.0,
+     "written_rule_only": 4163885.0,
+     "most_followed": 1951418.0,
+     "own_planner": 4346663.0,
+     "creators": 7,
+     "spent": 996000,
+     "expected": 4248284.432416549,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 8183,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2629,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 4864165.0,
+     "without_intel": 4346663.0,
+     "without_trend": 4163885.0,
+     "without_auditor": 4163885.0,
+     "altered_with_auditor": 3954590.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 3714845.0,
+     "altered_without_auditor_wasted": 156000
+    },
+    {
+     "date": "2019-08-26",
+     "candidates": 104,
+     "ours": 4857423.0,
+     "written_rule_only": 4857423.0,
+     "most_followed": 2199493.0,
+     "own_planner": 4231789.0,
+     "creators": 8,
+     "spent": 996000,
+     "expected": 4845875.550099089,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 8183,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      },
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high and the sign is a burst of views far above normal that may have been bought, which overrides the positive forecast from Influencer Intel. Following the usual policy for this level of doubt, I will limit the action to buying at most one post.",
+       "by": "qwen3.5:4b",
+       "cid": 2629,
+       "conflict": "Influencer Intel expects strong results, but Campaign Auditor doubts the numbers"
+      }
+     ],
+     "best_possible": 8238155.0,
+     "without_intel": 4231789.0,
+     "without_trend": 4857423.0,
+     "without_auditor": 4857423.0,
+     "altered_with_auditor": 4180116.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 3925340.0,
+     "altered_without_auditor_wasted": 120000
+    },
+    {
+     "date": "2019-09-02",
+     "candidates": 104,
+     "ours": 3920238.0,
+     "written_rule_only": 3920238.0,
+     "most_followed": 1797972.0,
+     "own_planner": 4272352.0,
+     "creators": 7,
+     "spent": 996000,
+     "expected": 4898972.109131325,
+     "settled": 2,
+     "decisions": [
+      {
+       "action": "limit",
+       "reason": "The evidence from Campaign Auditor states doubt about the numbers is very high due to a burst of views far above normal that may have been bought, which overrides the positive signals from Influencer Intel and Trend Scout. Following the usual policy for this level of doubt, the decision is to limit.",
+       "by": "qwen3.5:4b",
+       "cid": 2133,
+       "conflict": "Influencer Intel expects strong results and Trend Scout sees growing topics, but Campaign Auditor doubts the numbers"
+      },
+      {
+       "action": "back",
+       "reason": "The evidence shows that Influencer Intel expects better performance than usual while Trend Scout notes the number of posts on their topics is shrinking, but since growth alone is never a reason to reject and the campaign auditor confirms the numbers look sound, we follow the usual policy. They should be backed.",
+       "by": "qwen3.5:4b",
+       "cid": 8183,
+       "conflict": "Influencer Intel expects better than usual, but Trend Scout sees the topics fading"
+      }
+     ],
+     "best_possible": 7671510.0,
+     "without_intel": 4272352.0,
+     "without_trend": 3920238.0,
+     "without_auditor": 3920238.0,
+     "altered_with_auditor": 1905983.0,
+     "altered_with_auditor_wasted": 0,
+     "altered_without_auditor": 780240.0,
+     "altered_without_auditor_wasted": 436000
+    }
+   ],
+   "total": {
+    "ours": 35548056.0,
+    "written_rule_only": 35548056.0,
+    "most_followed": 15629573.0,
+    "own_planner": 35452310.0,
+    "creators": 35.0,
+    "spent": 4988000.0,
+    "expected": 22549373.251936022,
+    "settled": 8.0,
+    "best_possible": 46022725.0,
+    "without_intel": 35452310.0,
+    "without_trend": 35548056.0,
+    "without_auditor": 35162159.0,
+    "altered_with_auditor": 23473392.0,
+    "altered_with_auditor_wasted": 0.0,
+    "altered_without_auditor": 21036010.0,
+    "altered_without_auditor_wasted": 1152000.0
+   }
+  }
+ }
+}

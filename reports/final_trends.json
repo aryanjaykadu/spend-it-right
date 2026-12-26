@@ -1,0 +1,104 @@
+{
+ "average": {
+  "hits": 6.6,
+  "last_month": 3.0,
+  "random": 2.0
+ },
+ "dates": [
+  {
+   "date": "2019-08-05",
+   "topics": 398,
+   "hits": 7,
+   "last_month": 2,
+   "random": 2.0,
+   "picks": [
+    "halloween",
+    "logan paul",
+    "fall",
+    "santa",
+    "rant",
+    "holidays",
+    "collab",
+    "ocean",
+    "gopro",
+    "soccer"
+   ]
+  },
+  {
+   "date": "2019-08-12",
+   "topics": 398,
+   "hits": 5,
+   "last_month": 2,
+   "random": 2.0,
+   "picks": [
+    "halloween",
+    "holidays",
+    "fall",
+    "trump",
+    "santa",
+    "thanksgiving",
+    "rant",
+    "celebration",
+    "life hacks",
+    "logan paul"
+   ]
+  },
+  {
+   "date": "2019-08-19",
+   "topics": 398,
+   "hits": 7,
+   "last_month": 4,
+   "random": 2.0,
+   "picks": [
+    "halloween",
+    "fall",
+    "spiderman",
+    "holidays",
+    "mac",
+    "rant",
+    "gifts",
+    "celebration",
+    "shoes",
+    "life hacks"
+   ]
+  },
+  {
+   "date": "2019-08-26",
+   "topics": 398,
+   "hits": 6,
+   "last_month": 4,
+   "random": 2.0,
+   "picks": [
+    "fall",
+    "halloween",
+    "spiderman",
+    "holidays",
+    "gym",
+    "england",
+    "logan paul",
+    "cake",
+    "chocolate",
+    "makeup tutorial"
+   ]
+  },
+  {
+   "date": "2019-09-02",
+   "topics": 398,
+   "hits": 8,
+   "last_month": 3,
+   "random": 2.0,
+   "picks": [
+    "halloween",
+    "fall",
+    "spiderman",
+    "holidays",
+    "exercise",
+    "christmas",
+    "chocolate",
+    "cake",
+    "gym",
+    "easter"
+   ]
+  }
+ ]
+}

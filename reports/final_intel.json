@@ -1,0 +1,237 @@
+{
+ "later posts": {
+  "posts": 126141,
+  "creators": 6427,
+  "error": 0.6285792232053368,
+  "usual_error": 0.7873936175110233,
+  "gain": [
+   0.15881439430568664,
+   0.14980421803517568,
+   0.16784544366038767
+  ],
+  "better_by": 0.201696319063017,
+  "clear_win": true,
+  "inside": 0.8008974084556171,
+  "width": 2.033936852883189,
+  "baseline_width": 2.9604235318732695,
+  "baseline_inside": 0.8473137203605489
+ },
+ "errors": {
+  "by_band": {
+   "10,000 to 49,999": {
+    "posts": 52687,
+    "error": 0.6266879579619737,
+    "usual_error": 0.7913543440857693,
+    "inside": 0.7998937119213468
+   },
+   "50,000 to 249,999": {
+    "posts": 40543,
+    "error": 0.6202246366523126,
+    "usual_error": 0.7801269828323162,
+    "inside": 0.7975729472412006
+   },
+   "250,000 to 999,999": {
+    "posts": 21490,
+    "error": 0.6476560291738492,
+    "usual_error": 0.7921447975696325,
+    "inside": 0.8045602605863192
+   },
+   "1,000,000 or more": {
+    "posts": 11421,
+    "error": 0.631066267617647,
+    "usual_error": 0.785977761568083,
+    "inside": 0.810436914455827
+   }
+  },
+  "by_category": {
+   "Autos & Vehicles": {
+    "posts": 4632,
+    "error": 0.6940722029596116,
+    "usual_error": 0.834668715510485,
+    "inside": 0.7998704663212435
+   },
+   "Comedy": {
+    "posts": 2434,
+    "error": 0.5800732709746692,
+    "usual_error": 0.7464514084400056,
+    "inside": 0.8130649137222679
+   },
+   "Education": {
+    "posts": 11751,
+    "error": 0.5603005026026682,
+    "usual_error": 0.721950784314151,
+    "inside": 0.8183984341758148
+   },
+   "Entertainment": {
+    "posts": 24347,
+    "error": 0.7183460932389579,
+    "usual_error": 0.8902284901690907,
+    "inside": 0.7945948166098492
+   },
+   "Gaming": {
+    "posts": 35365,
+    "error": 0.5596781836002395,
+    "usual_error": 0.7364299412669919,
+    "inside": 0.8064470521702248
+   },
+   "Howto & Style": {
+    "posts": 11973,
+    "error": 0.5798714392685957,
+    "usual_error": 0.6855371603909589,
+    "inside": 0.8101561847490186
+   },
+   "People & Blogs": {
+    "posts": 18139,
+    "error": 0.601382212717361,
+    "usual_error": 0.741308878572603,
+    "inside": 0.805667346601246
+   },
+   "Pets & Animals": {
+    "posts": 1331,
+    "error": 0.628591792883344,
+    "usual_error": 0.6921162097109732,
+    "inside": 0.7753568745304282
+   },
+   "Science & Technology": {
+    "posts": 6517,
+    "error": 0.765830024803586,
+    "usual_error": 0.9217064895087881,
+    "inside": 0.7612398342795765
+   },
+   "Sports": {
+    "posts": 7589,
+    "error": 0.7407393483070239,
+    "usual_error": 0.9248958791301196,
+    "inside": 0.7866649097377784
+   },
+   "Travel & Events": {
+    "posts": 2063,
+    "error": 0.725048447101294,
+    "usual_error": 0.8900376319820151,
+    "inside": 0.7668444013572467
+   }
+  },
+  "by_outcome": {
+   "flop (under half of usual)": {
+    "share": 0.21861250505386828,
+    "error": 0.9121417575907854
+   },
+   "normal": {
+    "share": 0.595088036403707,
+    "error": 0.35441911864229125
+   },
+   "hit (over twice usual)": {
+    "share": 0.18629945854242475,
+    "error": 1.1715710445164804
+   }
+  },
+  "worst": [
+   {
+    "title": "Tollywood Celebrities Pay Homage To The Great Comedian Venu Madhav | iQlikmovies",
+    "usual": 51.5,
+    "got": 1333187.0,
+    "predicted": 55.151537460747505
+   },
+   {
+    "title": "Hakuna Matata (From \u201cThe Lion King\u201d)",
+    "usual": 160.0,
+    "got": 2078029.0,
+    "predicted": 290.1524398798473
+   },
+   {
+    "title": "One Punch Man: A Hero Nobody Knows | Saitama vs Saitama - TGS 2019 Gameplay",
+    "usual": 397.0,
+    "got": 2072181.0,
+    "predicted": 308.31773659027965
+   },
+   {
+    "title": "Reinvent Memories: Magician | HP Ink | HP",
+    "usual": 944.5,
+    "got": 6640482.0,
+    "predicted": 1043.521393960544
+   },
+   {
+    "title": "Cheteshwar Pujara talks about his passions",
+    "usual": 2656.5,
+    "got": 12647418.0,
+    "predicted": 2000.0285224961044
+   },
+   {
+    "title": "Citi: Power the Movement at Global Citizen Festival 2019 :30",
+    "usual": 92.0,
+    "got": 1795813.0,
+    "predicted": 367.3125902842621
+   },
+   {
+    "title": "\u0938\u0941\u0902\u0926\u0930 \u0914\u0930 \u0906\u0938\u093e\u0928 \u0917\u094b\u0932 \u091f\u093f\u0915\u094d\u0915\u0940 \u0938\u0947 \u092e\u0947\u0939\u0902\u0926\u0940 \u0932\u0917\u093e\u0928\u093e \u0938\u093f\u0916\u0947 | \u0907\u092f\u0930\u092c\u0921 \u0938\u0947 \u0938\u0930\u0932 \u092e\u0947\u0939\u0902\u0926\u0940 \u0932\u0917\u093e\u090f | Earbud Mehndi Trick",
+    "usual": 916.5,
+    "got": 4498133.0,
+    "predicted": 1015.5926659898906
+   },
+   {
+    "title": "Reinvent Memories: Proud Grandma | HP Ink | HP",
+    "usual": 944.5,
+    "got": 3179791.0,
+    "predicted": 1050.0244062749364
+   },
+   {
+    "title": "NEW BRENT RIVERA Vines & Funny Instagram Video Compilation 2019 - [creator]",
+    "usual": 13927.0,
+    "got": 11862842.0,
+    "predicted": 4015.3683430261685
+   },
+   {
+    "title": "Create Epic Moments with the Pro-grade Camera on the Galaxy Note10",
+    "usual": 278323.0,
+    "got": 22320902.0,
+    "predicted": 7629.225270738373
+   },
+   {
+    "title": "Hum Aapke Hain Koun 25 years Celebration | Salman Khan, Madhuri Dixit, Renuka Shahane, Mohnish Bahl",
+    "usual": 513.5,
+    "got": 1045348.0,
+    "predicted": 371.858245695284
+   },
+   {
+    "title": "Capture More with S Pen Remote Control on the Galaxy Note10",
+    "usual": 278323.0,
+    "got": 18750278.0,
+    "predicted": 8569.102410782933
+   }
+  ]
+ },
+ "unseen creators": {
+  "posts": 13149,
+  "creators": 714,
+  "error": 0.6034509977130406,
+  "usual_error": 0.7488775335666801,
+  "gain": [
+   0.14542653585363954,
+   0.12181851454675945,
+   0.17314171529204272
+  ],
+  "better_by": 0.19419268082595076,
+  "clear_win": true,
+  "inside": 0.8067533652749258,
+  "width": 1.9595200499824903,
+  "baseline_width": 2.9604235318732695,
+  "baseline_inside": 0.8641721803939463
+ },
+ "unseen, three posts only": {
+  "posts": 13149,
+  "creators": 714,
+  "error": 0.7342299682029219,
+  "usual_error": 0.7488775335666801,
+  "gain": [
+   0.014647565363758146,
+   -0.002409190380908538,
+   0.03311730741858647
+  ],
+  "better_by": 0.019559360118598046,
+  "clear_win": false,
+  "inside": 0.8107080386341167,
+  "width": 2.401705887696157,
+  "baseline_width": 2.9604235318732695,
+  "baseline_inside": 0.8641721803939463
+ }
+}

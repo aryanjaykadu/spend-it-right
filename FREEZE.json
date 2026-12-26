@@ -1,0 +1,11 @@
+{
+ "commit": "51b7e871f1a6e6995ee1648b6cf4d28348ce082b",
+ "frozen": "2026-12-27T01:11:07",
+ "models": {
+  "auditor_final.joblib": "76f699120b1aae236b4bd4c77b22028d22d22738e715e3c881302a6cad9508c0",
+  "fusion_final.joblib": "c9904e750c8b728d445c5bd0b3b57d55957d8161ff096cfc93092b9a780dd46d",
+  "intel_final.joblib": "321a8f78f0a27f3c72ad663880498974e9ebb18bc540df93eb31c30b6ea26cc6",
+  "text_final.joblib": "4880f800e34307d3812e66d16986617c9716c0532eeb241bd405a2356886bc1d",
+  "trends_final.joblib": "2847cbbd14169e6fc4c2ec2a350b44dba1a7502a7d0c52a49b14bb005cf79663"
+ }
+}
