@@ -33,7 +33,7 @@ def script():
             ("brief", "We give it a brief in plain words. Sunscreen, for first-time buyers, through skincare, beauty and outdoor creators."),
             ("plan", f"We get a full plan. {W[t['creators']].capitalize()} creators, {W[t['posts']]} posts, and about {lk(t['expected'])} expected views, with a low and a high estimate."),
             ("why", "Every creator comes with evidence. Their latest results, the reasons, and any doubts."),
-            ("agents", "Three agents built this. Switch one off, and you see what it was worth."),
+            ("argue", "Three agents built this, and you can hear them argue. One sees a strong forecast. One doubts the numbers. The planner rules, and the reason is on record."),
             ("fake", "Can we trust the numbers? Let's fake them. The auditor catches it, and the money moves away."),
             ("chat", "Now the manager changes a rule, just by asking. Back at least nine creators. The plan is rebuilt, inside every limit."),
             ("approve", "When it looks right, a person approves it. The plan is sealed, and nothing is spent without them."),
@@ -84,7 +84,8 @@ def main():
         scene("brief", (.15, lambda: ease("#text", "start")), (.8, lambda: g.hover("[data-a=make]"))); g.click("[data-a=make]"); roll(1.6); g.wait_for_selector("text=Who to pay", timeout=120_000); idle()
         scene("plan", (.62, lambda: ease(".who", "start")))
         scene("why", (.05, lambda: g.click("summary >> nth=0")), (.2, lambda: ease(".more")))
-        nav("agents"); idle(); scene("agents", (.45, lambda: g.click("[data-g=auditor]")))
+        nav("agents"); idle(); g.evaluate("window.Voice.debate = async (t, f) => { for (let i = 0; i < t.length; i++) { f(i); await new Promise(r => setTimeout(r, 1500)); } f(-1); }"); g.evaluate("""() => { const f = window.fetch; window.fetch = async (u, o) => { const r = await f(u, o); if (u !== '/api/debate') return r; const t = await r.text(), n = JSON.parse(t.trim().split('\\n').pop()).done?.name; return new Response(n ? t.replaceAll(n, 'this creator') : t, {headers: r.headers}); }; }""")          # the film does not name the person
+        g.click("[data-a=argue]"); g.wait_for_selector("#stage .say"); idle(); scene("argue")          # paced for the film; in the app each line is spoken
         ease(".fake"); roll(.6); g.click("[data-a=tamper]"); roll(.8); idle(); ease(".fake"); scene("fake")
         nav("plan"); g.evaluate("document.getElementById('msg').value='';document.querySelector('.snack')?.remove()"); starts["chat"] = len(frames) / FPS; n0 = len(frames); g.click("#msg")
         for ch in "back at least nine creators": g.keyboard.type(ch); roll(.07)
