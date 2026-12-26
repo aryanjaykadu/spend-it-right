@@ -24,10 +24,18 @@ def target(tab):
     return np.log((tab["views"] + 1) / (tab["true_usual"] + 1))
 
 
-def fit_quantile(X, y, Xv, yv, q, rounds=500, weight=None):
-    p = dict(BASE, objective="quantile", alpha=q, metric="quantile")
-    return lgb.train(p, lgb.Dataset(X, y, weight=weight, free_raw_data=False), rounds, valid_sets=[lgb.Dataset(Xv, yv)],
-                     callbacks=[lgb.early_stopping(30, verbose=False)])
+COPIES = {.5: 3, .1: 2, .9: 2}      # models averaged for the median, low and high; they differ only in their random draws
+
+
+def fit_quantiles(X, y, Xv, yv, weight, rounds=500):
+    """Every copy of every quantile, three at a time on one shared table, which keeps memory low."""
+    p = dict(BASE, learning_rate=0.1, objective="quantile", metric="quantile")
+    tr = lgb.Dataset(X, y, weight=weight, params=p).construct()
+    va = lgb.Dataset(Xv, yv, reference=tr, params=p).construct()
+    todo = [(q, n) for q, k in COPIES.items() for n in range(k)]
+    fit = lambda q, n: lgb.train(dict(p, alpha=q, seed=SEED + n), tr, rounds, valid_sets=[va], callbacks=[lgb.early_stopping(30, verbose=False)])
+    done = Parallel(3, prefer="threads")(delayed(fit)(*x) for x in todo)
+    return {q: [m for (a, _), m in zip(todo, done) if a == q] for q in COPIES}
 
 
 def text_scores(titles, y, groups, folds=4):
@@ -91,9 +99,8 @@ class Intel:
         self.ridge = D["ridge"]
         XX, yy, w, Xt, yt = (D[k] for k in ("X", "y", "w", "Xt", "yt"))
         log(f"  training rows {len(yy):,}, tuning rows {len(yt):,} ({time.time() - t0:.0f}s)")
-        qs = (.5, .1, .9)                                 # three models side by side: median, low and high
-        self.q = dict(zip(qs, Parallel(3, prefer="threads")(delayed(fit_quantile)(XX, yy, Xt, yt, q, weight=w) for q in qs)))
-        log(f"  post models trained, rounds {[self.q[q].best_iteration for q in qs]} ({time.time() - t0:.0f}s)")
+        self.q = fit_quantiles(XX, yy, Xt, yt, w)
+        log(f"  post models trained, rounds {[m.best_iteration for ms in self.q.values() for m in ms]} ({time.time() - t0:.0f}s)")
         # Conformal step on tuning posts so the 80% range really holds about 80%.
         lo, hi = self._raw(Xt)[1:]
         self.widen = float(np.quantile(np.maximum(lo - yt, yt - hi), .80))
@@ -107,7 +114,7 @@ class Intel:
         return with_text(store, tab, self.ridge)
 
     def _raw(self, X):
-        m, a, b = (self.q[q].predict(X) for q in (.5, .1, .9))
+        m, a, b = (np.mean([f.predict(X) for f in self.q[q]], 0) for q in (.5, .1, .9))
         return m, np.minimum(a, m), np.maximum(b, m)
 
     def predict_posts(self, store, tab):
