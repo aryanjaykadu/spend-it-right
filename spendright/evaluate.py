@@ -114,7 +114,7 @@ def plan_dates(eng, brief, dates, arbiter=None, ablate=True, seed=SEED):
                    creators=len(r["plan"]), spent=sum(full[i]["price"] * k for i, k in r["plan"]), expected=sum(full[i]["per_post"] * sum(full[i]["publish"][:k]) for i, k in r["plan"]),
                    settled=len(r["decisions"]), decisions=[{k: v for k, v in d.items() if k != "name"} for d in r["decisions"]])          # a doubt is not proof, so real people are not named in published results
         if ablate:
-            row["best_possible"] = earned(solve([dict(c, per_post=1, low=1, publish=c["actual"]) for c in full])[0], full)
+            row["best_possible"] = earned(solve([dict(c, per_post=1, low=1, publish=c["actual"], doubt=0) for c in full])[0], full)
             for name, use in (("without_intel", ("trend", "auditor")), ("without_trend", ("intel", "auditor")), ("without_auditor", ("intel", "trend"))):
                 cs = eng.candidates(brief, d, use=use, terms=terms, cids=ids)
                 row[name] = earned(eng.plan(brief, d, cands=cs, use=use, arbiter=arbiter)["plan"], cs)

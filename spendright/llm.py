@@ -124,12 +124,12 @@ def evidence(c):
     r, d = c["ratio"], c["doubt"]
     perf = "much better than their usual posts" if r >= 1.5 else "better than their usual posts" if r >= 1.15 else "about the same as their usual posts" if r > .87 else "worse than their usual posts"
     trend = "growing" if c["trend"] > .3 else "shrinking" if c["trend"] < -.3 else "steady"
-    doubt = "very low, the numbers look sound" if d < .1 else "low" if d < DISCUSS else ("small but real" if d < DOUBT else "serious, a problem is more likely than not" if d < REJECT else "very high") + f"; the sign is {kinds[k]}"
+    doubt = "very low, the numbers look sound" if d < .1 else "low" if d < DISCUSS else ("small but real" if d < DOUBT else "serious, a problem is more likely than not" if d < LIMIT else "very high") + f"; the sign is {kinds[k]}"
     return dict(influencer_intel=f"The next posts should do {perf}.", trend_scout=f"The number of posts on their topics is {trend}.", campaign_auditor=f"Doubt about the numbers is {doubt}.",
                 fit="Nearly all recent posts match the brief." if c["fit"] >= .8 else "Most recent posts match the brief.")
 
 
-DISCUSS, DOUBT, REJECT = 0.25, 0.50, 0.80        # same levels as the engine
+DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.80, 0.95        # same levels as the engine
 
 
 _settled = {}
@@ -148,7 +148,7 @@ def settle(c, why, meter=None):
 def _settle(c, why, meter=None):
     from .engine import Engine
     if c["doubt"] >= REJECT: policy, allowed = "reject", ["reject", "limit"]
-    elif c["doubt"] >= DOUBT: policy, allowed = "limit", ["limit", "reject", "back"]
+    elif c["doubt"] >= LIMIT: policy, allowed = "limit", ["limit", "reject", "back"]
     else: policy, allowed = "back", ["back", "limit"]
     try:
         d = ask(SETTLE, json.dumps(dict(disagreement=why, evidence=evidence(c), usual_policy=policy), ensure_ascii=False), obj(reason=STR, action=dict(type="string", enum=allowed)), meter, 250)

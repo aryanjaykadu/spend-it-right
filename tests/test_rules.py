@@ -11,7 +11,7 @@ from spendright import llm
 from spendright.llm import rupees, stray_digits
 from spendright.engine import REJECT
 from spendright.understand import understand
-from spendright.planner import blend, check, most_followed, solve
+from spendright.planner import best_plan, blend, check, most_followed, solve
 
 
 def series(n=80, seed=0, gap=3):
@@ -26,6 +26,8 @@ def test_dates_match_the_brief():
         assert s.test_end - s.test_start + 1 == 56 and s.test_start - s.tune_start == 56
         assert max(s.plan_dates) + 27 <= s.test_end          # every 28-day window ends inside the test weeks
     assert cf.DEV.test_end < cf.FINAL.test_start             # rehearsal never touches the final test
+    order = [cf.SPLITS[n] for n in ("e3", "e2", "e1", "dev")]
+    assert all(a.test_end < b.test_start for a, b in zip(order, order[1:]))          # settings are chosen on periods that end before the rehearsal starts
     assert cf.FIRST_CRAWL - cf.END == 30
 
 
@@ -108,6 +110,49 @@ def test_same_expected_result_prefers_lower_risk():
     rest = [dict(cid=i, followers=20_000, per_post=1, low=1, high=2, publish=[1, 1, 1]) for i in range(2, 6)]
     plan, _ = solve([b, a] + rest, Limits(budget=40_000 + 3 * 12_000 + 1000, max_share=1))
     assert 1 in [i for i, _ in plan] and 0 not in [i for i, _ in plan]          # index 1 is the safer creator
+
+
+def test_whole_plan_range_holds_what_it_says():
+    """If creators' results really are spread as forecast, about 80% of plan totals must fall inside the range."""
+    from spendright.planner import TOGETHER, draws, simulate, total
+    c = cands(40, 3)
+    for x in c: x["low"], x["high"] = x["per_post"] * .3, x["per_post"] * 2.5
+    plan = [(i, 1 + i % 3) for i in range(8)]
+    s = simulate(plan, c)
+    real = total(plan, draws([i for i, _ in plan], c, seed=99))              # other luck than the range was made with
+    assert .76 < ((real >= s["low"]) & (real <= s["high"])).mean() < .84 and s["low"] <= s["expected"] <= s["high"]
+    one = draws([0], [dict(c[0], publish=[1, 1, 1])], n=20000)[0]
+    assert abs(np.corrcoef(np.log1p(one).T)[0, 1] - TOGETHER) < .05
+    np.testing.assert_array_equal(draws([1], c)[1], draws([0, 1], c)[1])       # the same creator has the same luck in every plan
+
+
+def test_doubt_acts_at_the_written_levels():
+    from spendright.engine import DISCUSS, DOUBT, LIMIT, REJECT as NEVER, Engine
+    act = lambda d: Engine.rule_arbiter(dict(doubt=d), "")["action"]
+    assert [act(d) for d in (.1, .3, .6, .79, .8, .94, .95, 1.0)] == ["back"] * 4 + ["limit"] * 2 + ["reject"] * 2
+    assert (llm.DISCUSS, llm.DOUBT, llm.LIMIT, llm.REJECT) == (DISCUSS, DOUBT, LIMIT, NEVER)
+    c = cands(60, 1)
+    for x in c: x.update(name=str(x["cid"]), doubt=0.0, trend=0.0, ratio=1.0, price=price(x["followers"]))
+    best = solve(c)[0][0][0]; got = {}
+    for d in (.6, .85, .97):
+        w = [dict(x, doubt=d if i == best else 0.0) for i, x in enumerate(c)]
+        r = Engine.plan(Engine, None, None, cands=w); got[d] = dict(r["plan"]).get(best, 0)
+        assert check(r["plan"], w, caps=r["caps"]) == []
+    assert got[.85] <= 1 and got[.97] == 0
+
+
+def test_doubt_lowers_value_gradually():
+    """The more the auditor doubts a creator, the less the planner pays them, with no jump; what the manager is shown stays the forecast."""
+    from spendright.planner import simulate, worth
+    c = cands(60, 1); best = solve(c)[0][0][0]
+    with_doubt = lambda d: [dict(x, doubt=d if i == best else 0.0) for i, x in enumerate(c)]
+    assert [round(worth(with_doubt(d)[best], .3) / worth(c[best], .3), 6) for d in (0, .25, .5, 1)] == [1, .75, .5, 0]
+    posts = [dict(solve(with_doubt(d))[0]).get(best, 0) for d in np.linspace(0, 1, 11)]
+    assert posts == sorted(posts, reverse=True) and posts[0] > 0 and posts[-1] == 0
+    assert simulate([(best, 1)], with_doubt(.9)) == simulate([(best, 1)], c)
+    for caution in (.3, .75):
+        plan, _ = best_plan(with_doubt(.99), caution=caution)
+        assert check(plan, c) == [] and best not in dict(plan)
 
 
 def test_planted_problems():

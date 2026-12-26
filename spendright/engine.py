@@ -11,8 +11,10 @@ from .suits import suits
 from .text import TextIndex
 from .trends import TrendScout, growth
 
-# Auditor probabilities: worth discussing / buy at most one post / do not pay / never back, whatever anyone says. Chosen on tuning campaigns.
-DISCUSS, DOUBT, REJECT, CERTAIN = 0.25, 0.50, 0.80, 0.95
+# Auditor probabilities: worth discussing / more likely than not, so the manager is warned / buy at most one post / do not pay, whatever anyone says.
+# Before any of these levels, doubt already lowers what a post is worth to the planner (planner.worth). LIMIT and REJECT are chosen on 415 earlier campaigns and on tampered ones (scripts/plan_study.py): creators doubted less than this did as well as forecast on average.
+DISCUSS, DOUBT, LIMIT, REJECT = 0.25, 0.50, 0.80, 0.95
+CERTAIN = REJECT
 RELATED = 0.30     # a trend topic at least this close in meaning to the brief counts as related
 
 
@@ -235,10 +237,12 @@ class Engine:
         """The written policy. The language model may depart from it only within limits (see llm.settle)."""
         if c["doubt"] >= REJECT:
             return dict(action="reject", reason="The auditor is fairly sure something is wrong with the numbers, so the money is safer elsewhere.")
+        if c["doubt"] >= LIMIT:
+            return dict(action="limit", reason="A problem is likely, so buy at most one post.")
         if c["doubt"] >= DOUBT:
-            return dict(action="limit", reason="A problem is more likely than not, so buy at most one post.")
+            return dict(action="back", reason="A problem is more likely than not, but not certain, so their forecast counts for less than half and the money goes to them only if they are still the best value.")
         if c["doubt"] >= DISCUSS:
-            return dict(action="back", reason="There is some doubt, but in our tests acting on doubt this small cost more than it saved.")
+            return dict(action="back", reason="There is some doubt, so their forecast counts for less in the plan, but it is too small to leave them out.")
         return dict(action="back", reason="The forecast already includes the topic trend, and the numbers look sound.")
 
     def plan(self, brief, d, limits=Limits(), caution=CAUTION, arbiter=None, use=("intel", "trend", "auditor"), exclude=(), force=None, cands=None, most=None, **kw):

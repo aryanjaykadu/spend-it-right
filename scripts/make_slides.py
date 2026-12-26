@@ -19,7 +19,7 @@ sg = lambda x: f"{100 * x:+.0f}%"
 NAMES = {k: v.brand for k, v in PRODUCTS.items()}
 lp, un, W, O = I["later posts"], I["unseen creators"], T["average"], P["briefs"][P["official"]]["total"]
 R, U = C["rehearsal"], C["tuning"]
-now, none = V["chosen (50% and 80%)"], V["no auditor"]
+now, none = V["chosen (value falls with doubt)"], V["no auditor"]
 stage = "Final test, 5 August to 29 September 2019, opened once after the freeze" if S == "final" else "Rehearsal scores, 10 June to 4 August 2019. The final test weeks are still locked"
 OURS, MOST, OWN = "#5b2be0", "#c2410c", "#8a8794"
 

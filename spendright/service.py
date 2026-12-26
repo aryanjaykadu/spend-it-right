@@ -7,7 +7,7 @@ from . import llm
 from .brief import AVOID_SHARE, FIT_SHARE, SEEDS, Brief, expand
 from .config import *
 from .engine import CERTAIN, DOUBT, Engine
-from .planner import CAUTION, best_plan, blend, chance_to_beat, check, most_followed, simulate, solve, twins
+from .planner import CAUTION, best_plan, chance_to_beat, check, most_followed, simulate, solve, twins, worth
 from .replay import bought, compare_plans, lessons, replay, seal
 from .understand import DROP, bad_sum, brief_by_rules, brief_limits, brief_budget, set_aside, follower_limit, named_topics, not_applied, understand
 
@@ -150,7 +150,7 @@ class Session(Answers):
         return self.result
 
     def _value(self, c, k):
-        return sum(c["publish"][:k]) * blend(c["per_post"], c["low"], self.caution)
+        return sum(c["publish"][:k]) * worth(c, self.caution)
 
     def _total(self, plan, cands):
         return sum(self._value(cands[i], k) for i, k in plan)

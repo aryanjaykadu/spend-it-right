@@ -73,7 +73,7 @@ python tests/feel.py
 | Solver guard | `spendright/solver.py` | Runs the optimiser in a helper process and stops it if it overstays its time |
 | App | `spendright/server.py`, `web/` | The page the manager uses |
 
-**Risk.** Each post is valued at 70% of the expected result plus 30% of the low estimate. Of two creators with the same expected result, the steadier one wins. The careful end of the risk dial optimises the worst fifth of simulated outcomes for the whole plan.
+**Risk.** Each post is valued at 70% of the expected result plus 30% of the low estimate, times one minus the auditor's doubt. Of two creators with the same expected result, the steadier one wins. The careful end of the risk dial optimises the worst fifth of simulated outcomes for the whole plan.
 
 **Interface.** Material 3, using Google's own web components, icons, colour engine and Roboto Flex, bundled in `web/` so it works offline. **Customise** (top right) changes colour, light or dark, contrast, text size, spacing, corners, movement, the question panel and the order of the plan page; choices stay in the browser. To rebuild the bundle: `cd web/src`, `npm install`, `npm run build`.
 

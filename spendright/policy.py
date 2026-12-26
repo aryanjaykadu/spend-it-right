@@ -8,21 +8,22 @@ from joblib import Parallel, delayed
 from .brief import expand
 from .campaigns import PRODUCTS
 from .config import *
-from .engine import DOUBT, REJECT, Engine
+from .engine import LIMIT, REJECT, Engine
 from .evaluate import altered_store, out
 from .planner import CAUTION, most_followed, solve
 from .store import load
 from .engine import earned
 
-POLICIES = {"no auditor": (9, 9, CAUTION), "act early (25% and 50%)": (.25, .5, CAUTION), "chosen (50% and 80%)": (DOUBT, REJECT, CAUTION), "act late (80% and 95%)": (.8, .95, CAUTION),
-            "chosen, caution 0": (DOUBT, REJECT, 0.0), "chosen, caution 0.15": (DOUBT, REJECT, .15), "chosen, caution 0.6": (DOUBT, REJECT, .6)}
+# most one post from, no money from, caution, whether doubt also lowers the value of every post
+POLICIES = {"no auditor": (9, 9, CAUTION, False), "act early (25% and 50%)": (.25, .5, CAUTION, False), "steps at 50% and 80%": (.5, .8, CAUTION, False), "steps at 80% and 95%": (.8, .95, CAUTION, False), "chosen (value falls with doubt)": (LIMIT, REJECT, CAUTION, True),
+            "chosen, caution 0": (LIMIT, REJECT, 0.0, True), "chosen, caution 0.15": (LIMIT, REJECT, .15, True), "chosen, caution 0.6": (LIMIT, REJECT, .6, True)}
 
 
 def job(h):
     res = []
-    for lim, rej, ca in POLICIES.values():
+    for lim, rej, ca, soft in POLICIES.values():
         caps = {c["cid"]: (0 if c["doubt"] >= rej else 1) for c in h["full"] if c["doubt"] >= lim}
-        p = solve(h["full"], caution=ca, caps=caps)[0]
+        p = solve(h["full"] if soft else [dict(c, trust=1) for c in h["full"]], caution=ca, caps=caps)[0]
         res.append((earned(p, h["full"]), sum(h["full"][i]["price"] * k for i, k in p if h["full"][i].get("bad"))))
     return res
 

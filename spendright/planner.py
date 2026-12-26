@@ -5,11 +5,22 @@ from .config import Limits, band, price
 from .solver import milp
 
 CAUTION = 0.3      # 0 = only the expected result matters, 1 = only the low estimate matters. Chosen on 105 tuning campaigns.
+TOGETHER = 0.2     # correlation between surprises in one creator's posts, measured on earlier campaigns (scripts/plan_study.py)
 
 
 def blend(expected, low, caution):
     """Risk-adjusted value of a post. Two creators with the same expected result differ if one can fall much lower."""
     return (1 - caution) * expected + caution * np.minimum(low, expected)
+
+
+def trust(c):
+    """The share of a forecast the money is based on: one minus the auditor's chance of a problem. Tests may set it themselves."""
+    return c.get("trust", 1 - c.get("doubt", 0))
+
+
+def worth(c, caution):
+    """What the planner thinks one published post is worth. Doubt lowers it gradually; the forecast shown to the manager is not changed."""
+    return trust(c) * blend(c["per_post"], c["low"], caution)
 
 
 def solve(cands, limits=Limits(), caution=CAUTION, caps=None, force=None):
@@ -26,7 +37,7 @@ def solve(cands, limits=Limits(), caution=CAUTION, caps=None, force=None):
         top = min(limits.max_posts, 3, caps.get(c["cid"], 3))
         for k in range(1, top + 1):
             if p * k <= limits.cap + 1e-6:
-                v = sum(c["publish"][:k]) * blend(c["per_post"], c["low"], caution)
+                v = sum(c["publish"][:k]) * worth(c, caution)
                 var.append((i, k, p * k, v, band(c["followers"]) == 4))
     if not var:
         return [], "No creator is affordable within these limits. Try a larger budget."
@@ -55,7 +66,7 @@ def solve_spread(cands, limits=Limits(), weight=.3, caps=None, force=None, futur
     if not start or weight <= 0:
         return (start, status) if weight > 0 or not start else solve(cands, limits, 0.0, caps, force)
     # Only creators with a realistic chance are worth simulating: the best value at every price, plus the simple answer.
-    rate = np.array([c["publish"][0] * blend(c["per_post"], c["low"], .3) / price(c["followers"]) for c in cands])
+    rate = np.array([c["publish"][0] * worth(c, .3) / price(c["followers"]) for c in cands])
     b = np.array([band(c["followers"]) for c in cands])
     keep = {i for i, _ in start} | {i for i, c in enumerate(cands) if force.get(c["cid"])}
     for q in range(5):
@@ -67,7 +78,7 @@ def solve_spread(cands, limits=Limits(), weight=.3, caps=None, force=None, futur
         c = cands[i]; p = price(c["followers"])
         for k in range(1, min(limits.max_posts, 3, caps.get(c["cid"], 3)) + 1):
             if p * k <= limits.cap + 1e-6:
-                ex = c["per_post"] * sum(c["publish"][:k])
+                ex = trust(c) * c["per_post"] * sum(c["publish"][:k])
                 r = sims[i][:, :k].sum(1)
                 var.append((i, k, p * k, ex, b[i] == 4, r * (ex / max(r.mean(), 1e-9))))
     I, K, cost, ex, mega = (np.array([v[q] for v in var]) for q in range(5))
@@ -129,8 +140,8 @@ def most_followed(cands, limits=Limits()):
 def draws(who, cands, n=4000, seed=7):
     """Simulated results of up to three posts for each creator in `who`: {index: array[n, 3]}.
 
-    Posts may not appear, a creator's posts tend to do well or badly together, and the average equals the forecast.
-    The same creator gets the same luck in every plan, so two plans can be compared fairly.
+    Posts may not appear, and a creator's posts tend to do well or badly together. Each result is spread around the middle of the creator's own
+    low and high estimates. The same creator gets the same luck in every plan, so two plans can be compared fairly.
     """
     out = {}
     for i in who:
@@ -138,9 +149,8 @@ def draws(who, cands, n=4000, seed=7):
         rng = np.random.default_rng([seed, c["cid"]])
         lo, hi = np.log1p(max(c["low"], 0)), np.log1p(max(c["high"], c["low"], 1))
         mid, s = (lo + hi) / 2, max((hi - lo) / 2.563, 1e-3)
-        z = .6 * rng.normal(size=(n, 1)) + .8 * rng.normal(size=(n, 3))
-        x = np.expm1(mid + s * z) * (c["per_post"] / max(np.expm1(mid + s * s / 2), 1))
-        out[i] = x * (rng.random((n, 1)) < np.array(c["publish"])[None, :])
+        z = TOGETHER ** .5 * rng.normal(size=(n, 1)) + (1 - TOGETHER) ** .5 * rng.normal(size=(n, 3))
+        out[i] = np.expm1(mid + s * z) * (rng.random((n, 1)) < np.array(c["publish"])[None, :])
     return out
 
 
@@ -151,7 +161,8 @@ def total(plan, sims):
 def simulate(plan, cands, n=4000, seed=7):
     """Expected result and 80% range for a whole plan."""
     t = total(plan, draws([i for i, _ in plan], cands, n, seed))
-    return dict(expected=float(sum(cands[i]["per_post"] * sum(cands[i]["publish"][:k]) for i, k in plan)), low=float(np.quantile(t, .1)), high=float(np.quantile(t, .9)))
+    mean = float(sum(cands[i]["per_post"] * sum(cands[i]["publish"][:k]) for i, k in plan))
+    return dict(expected=mean, low=min(float(np.quantile(t, .1)), mean), high=max(float(np.quantile(t, .9)), mean))
 
 
 def chance_to_beat(plan, other, cands, n=4000, seed=7):
