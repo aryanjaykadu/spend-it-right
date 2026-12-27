@@ -128,6 +128,6 @@ The last 8 weeks (5 August to 29 September 2019) sit in a separate file that the
 - **Data:** YouNiverse by Manoel Horta Ribeiro and Robert West, CC BY 4.0, doi:10.5281/zenodo.4650046. See `docs/data_note.md`.
 - **Models:** LightGBM, scikit-learn ridge regression and truncated SVD, all trained by us; Qwen 3.5 4B (Apache 2.0) through Ollama.
 - **Libraries:** see `requirements.txt`; Material Web, Material Color Utilities and Material Symbols (Apache 2.0), Roboto Flex (OFL), Lit (BSD).
-- **AI assistance** from Claude Code and ChatGPT (OpenAI Codex) for code, tests, documentation and presentation materials. OpenAI ImageGen created the cover illustration. The team provided the template, headshots and IIT Patna seal.
+- **AI assistance:** Claude Code and ChatGPT (OpenAI Codex) for code assistance and help with the written materials; OpenAI ImageGen for the cover image. The team provided the slide template, photos and IIT Patna seal, and recorded the demo video.
 
 Past posts suggest what may work; they do not prove what will.
