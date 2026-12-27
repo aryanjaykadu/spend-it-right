@@ -129,6 +129,5 @@ The last 8 weeks (5 August to 29 September 2019) sit in a separate file that the
 - **Models:** LightGBM, scikit-learn ridge regression and truncated SVD, all trained by us; Qwen 3.5 4B (Apache 2.0) through Ollama.
 - **Libraries:** see `requirements.txt`; Material Web, Material Color Utilities and Material Symbols (Apache 2.0), Roboto Flex (OFL), Lit (BSD).
 - **AI tools used:** Claude Code, ChatGPT (OpenAI Codex) and OpenAI ImageGen (cover image).
-- **From the team:** slide template, photos, IIT Patna seal and the recorded demo video.
 
 Past posts suggest what may work; they do not prove what will.
